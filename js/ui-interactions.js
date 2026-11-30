@@ -48,14 +48,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-01-01T11:00:00-03:00',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
                 title: 'Abertura das Inscrições (PASSUFF)',
-                desc: 'Exclusivamente via <strong class="text-white">PASSUFF</strong> (<span class="font-mono text-slate-200">app.uff.br/pasuff</span>), de <strong class="text-white">01/01/2027 (11h)</strong> a <strong class="text-white">22/01/2027 (16h)</strong>.'
+                desc: 'Exclusivamente via <strong class="text-white">PASSUFF</strong> (<span class="font-mono text-slate-200">app.uff.br/pasuff</span>), de <strong class="text-white">01/01/2027 (11h)</strong> a <strong class="text-white">22/01/2027 (16h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
             },
             {
                 until: '2027-01-22T16:00:00-03:00',
                 target: '2027-01-22T16:00:00-03:00',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Período de Inscrições e Pagamento',
-                desc: 'Inscrições abertas no <strong class="text-white">PASSUFF</strong> (<span class="font-mono text-slate-200">app.uff.br/pasuff</span>). Pagamento obrigatório até <strong class="text-white">22/01/2027 (16h)</strong>.'
+                desc: 'Inscrições abertas no <strong class="text-white">PASSUFF</strong> (<span class="font-mono text-slate-200">app.uff.br/pasuff</span>). Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16h)</strong>.'
             },
             {
                 until: '2027-01-26T17:00:00-03:00',
