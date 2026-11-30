@@ -98,6 +98,32 @@ def collect_referenced_assets():
     return sorted(assets)
 
 
+GITHUB_PAGES_BASE = 'https://leomaiap.github.io/uff-medicina-2027/'
+
+PHP_BASE_URL_HEADER = """<?php
+$uffProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
+    ? explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]
+    : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
+$uffHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$uffDir = rtrim(str_replace('\\\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+$uffBaseUrl = trim($uffProto) . '://' . $uffHost . ($uffDir ? $uffDir . '/' : '/');
+$uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
+?>
+"""
+
+
+def write_php_index():
+    src = os.path.join(BASE_DIR, 'index.html')
+    dst = os.path.join(OUT_DIR, 'index.php')
+    with open(src, 'r', encoding='utf-8') as fh:
+        html_content = fh.read()
+    php_content = PHP_BASE_URL_HEADER + html_content.replace(
+        GITHUB_PAGES_BASE, '<?= $uffBaseUrlEsc ?>'
+    )
+    with open(dst, 'w', encoding='utf-8') as out:
+        out.write(php_content)
+
+
 def main():
     rebuild_js_bundle()
 
@@ -105,8 +131,8 @@ def main():
         shutil.rmtree(OUT_DIR)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    # 1. Entrada PHP (HTML puro funciona nativamente dentro de index.php)
-    copy_file('index.html', 'index.php')
+    # 1. Entrada PHP com detecção automática da URL absoluta para preview do WhatsApp/OG
+    write_php_index()
 
     # 2. Arquivos de raiz (PWA + Web Push OneSignal + Apache .htaccess)
     copy_file('manifest.webmanifest')

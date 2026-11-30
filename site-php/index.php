@@ -1,3 +1,12 @@
+<?php
+$uffProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
+    ? explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]
+    : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
+$uffHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$uffDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+$uffBaseUrl = trim($uffProto) . '://' . $uffHost . ($uffDir ? $uffDir . '/' : '/');
+$uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -15,10 +24,27 @@
     <link rel="apple-touch-icon" href="assets/img/icons/icon-192.png">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23006843'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='14' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E">
     
-    <meta property="og:title" content="Concurso Unificado Lato Sensu 2027 | Faculdade de Medicina UFF" />
-    <meta property="og:description" content="Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF. 14 cursos • Minuta Edital CMM nº 01/2026 (Turmas 2027)." />
-    <meta property="og:image" content="assets/img/hero-medicos-brasileiros.jpg" />
+    <!-- Preview de Link (WhatsApp, Telegram, Facebook, LinkedIn, X/Twitter, iMessage) -->
+    <link rel="canonical" href="<?= $uffBaseUrlEsc ?>" />
+    <meta property="og:site_name" content="Faculdade de Medicina da UFF" />
+    <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="<?= $uffBaseUrlEsc ?>" />
+    <meta property="og:title" content="Concurso Unificado Lato Sensu 2027 | Faculdade de Medicina UFF" />
+    <meta property="og:description" content="Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF. 14 cursos, 104+ vagas, cronograma e edital (Turmas 2027)." />
+    <meta property="og:image" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
+    <meta property="og:image:secure_url" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Concurso Unificado 27 — Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF" />
+    <meta itemprop="image" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Concurso Unificado Lato Sensu 2027 | Faculdade de Medicina UFF" />
+    <meta name="twitter:description" content="Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF. 14 cursos, 104+ vagas, cronograma e edital (Turmas 2027)." />
+    <meta name="twitter:image" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
+    <meta name="twitter:image:alt" content="Concurso Unificado 27 — Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF" />
 
     <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, Oswald & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
