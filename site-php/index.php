@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Concurso Unificado Lato Sensu 2027 | Faculdade de Medicina UFF</title>
+    
+    <!-- SEO & Metadata -->
+    <meta name="description" content="Concurso Unificado de Pós-Graduação Lato Sensu 2027 da Faculdade de Medicina da UFF (Minuta CMM nº 01/2026). 14 cursos de especialização gratuitos na Universidade Federal Fluminense.">
+    <meta name="theme-color" content="#006843">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Medicina UFF">
+    <link rel="apple-touch-icon" href="assets/img/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23006843'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='14' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E">
+    
+    <meta property="og:title" content="Concurso Unificado Lato Sensu 2027 | Faculdade de Medicina UFF" />
+    <meta property="og:description" content="Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF. 14 cursos • Minuta Edital CMM nº 01/2026 (Turmas 2027)." />
+    <meta property="og:image" content="assets/img/hero-medicos-brasileiros.jpg" />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, Oswald & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            base: '#08382b',        // Fundo Verde Esmeralda Editorial Mais Claro
+                            surface: '#0d4838',     // Superfície de Cards Harmonizada
+                            surfaceLight: '#125845',
+                            primary: '#006843',     // Verde Institucional Oficial UFF
+                            emerald: '#009E5E',     // Verde Esmeralda Vibrante
+                            accent: '#10B981',      // Acento Luminoso
+                            glow: '#34D399',        // Brilho de Destaque
+                            gold: '#FACC15',        // Dourado Nobre
+                            cream: '#F4EFEA',       // Texto Off-White Editorial
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        mono: ['"Space Grotesk"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'glow-emerald': '0 0 45px -5px rgba(16, 185, 129, 0.4)',
+                        'glow-gold': '0 0 35px -5px rgba(250, 204, 21, 0.35)',
+                        'glow-card': '0 20px 50px -10px rgba(0, 0, 0, 0.7)',
+                        'avenora-card': '0 30px 60px -12px rgba(0, 0, 0, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Preload de Alta Prioridade dos Assets do Hero -->
+    <link rel="preload" as="image" href="assets/img/medicos-cutout.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/hero-bg-predio-facmed.webp">
+
+    <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (non-blocking defer) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+    <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
+    <link rel="stylesheet" href="css/bundle.min.css">
+
+    <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config Cloudflare -->
+    <script src="js/site-config.js"></script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zj8j2nwiff");
+    </script>
+</head>
+<body class="selection:bg-brand-emerald selection:text-white">
+
+    <!-- Background WebGL2 Aurora (fixo atrás do conteúdo principal, z-0) -->
+    <div id="aurora-bg" class="aurora-container" aria-hidden="true">
+        <canvas id="aurora-canvas" class="aurora-canvas"></canvas>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- 1. HERO PRINCIPAL (SAÍDA COM PARALAXE AO ROLAR)               -->
+    <!-- ============================================================== -->
+    <section id="hero" class="home-hero-area flex flex-col justify-between">
+        
+        <!-- CAMADA 1 (Fundo): Imagem do Átrio da Faculdade sem médicos + Luz Esmeralda -->
+        <div id="hero-bg-layer" class="hero-layer-bg"></div>
+        <div class="hero-color-glow"></div>
+
+        <!-- CABEÇALHO INSTITUCIONAL LIMPO (z-50: Logos + Links discretos, sem barra/pílula) -->
+        <header id="main-nav" class="hero-top-header relative z-50 w-full pt-[max(1rem,env(safe-area-inset-top))] sm:pt-[max(1.25rem,env(safe-area-inset-top))] md:pt-7 px-5 sm:px-8 md:px-12 lg:px-16">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                
+                <!-- Logos FacMed & UFF -->
+                <a href="#hero" class="hero-top-logos">
+                    <img src="assets/img/logo facmedwhite.svg" alt="Faculdade de Medicina da UFF" class="hero-top-logo-facmed" decoding="async">
+                    <span class="hero-top-divider" aria-hidden="true"></span>
+                    <img src="assets/img/logo-uff-white.png" alt="Universidade Federal Fluminense" class="hero-top-logo-uff" decoding="async">
+                </a>
+
+                <!-- Links discretos em texto (sem botão CTA concorrente) -->
+                <nav aria-label="Acesso rápido" class="hero-top-links">
+                    <a href="#lista-espera" class="hero-top-link" data-mode-only="waiting">
+                        Lista de Espera
+                    </a>
+                    <a href="#cronograma" class="hero-top-link" data-mode-only="published">
+                        Cronograma
+                    </a>
+                    <a href="#faq" class="hero-top-link hero-top-link-faq">
+                        Dúvidas
+                    </a>
+                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="hero-top-link">
+                        <span>Editais</span>
+                        <svg class="hero-top-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- CAMADA 2 (Meio - z-10): Texto Monumental "CONCURSO UNIFICADO 27" -->
+        <div id="hero-text-layer" class="hero-layer-text mt-1 md:mt-4">
+            <h1 class="hero-title"><span class="hero-title-line-1">CONCURSO</span><span class="hero-title-space"> </span><span class="hero-title-line-2">UNIFICADO 27</span></h1>
+        </div>
+
+        <!-- CAMADA 3 (Frente - z-20): Médicos Brasileiros Recortados em WebP Transparente (Sobrepostos ao Texto!) -->
+        <div id="hero-doctors-layer" class="hero-layer-doctors">
+            <img src="assets/img/medicos-cutout.webp" 
+                 width="960"
+                 height="652"
+                 fetchpriority="high"
+                 decoding="async"
+                 alt="Equipe de Médicos Brasileiros da Faculdade de Medicina da UFF" 
+                 class="hero-doctors-img">
+        </div>
+
+        <!-- Vinheta Suave na Base para leitura perfeita dos textos inferiores -->
+        <div class="hero-bottom-vignette"></div>
+
+        <!-- CAMADA 4 (UI Frontal Inferior - z-30): Chamada Principal com Botão Centralizado -->
+        <div class="relative z-30 max-w-7xl w-full mx-auto px-6 md:px-12 lg:px-16 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:pb-12 pt-24 md:pt-44 hero-bottom-ui flex flex-col items-center justify-end text-center">
+            <div class="max-w-3xl lg:max-w-4xl mx-auto flex flex-col items-center text-center">
+                
+                <h2 class="font-sans font-bold text-[1.85rem] sm:text-5xl md:text-[3.25rem] text-white tracking-tight leading-[1.1] drop-shadow-2xl text-center">
+                    Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF.
+                </h2>
+                
+                <!-- CTA Modo Aguardando Edital (editalPublicado: false) -->
+                <div class="mt-6 md:mt-7 flex items-center justify-center" data-mode-only="waiting">
+                    <a href="#lista-espera" class="avenora-btn text-sm sm:text-base">
+                        <span>Entrar na Lista de Espera</span>
+                        <span class="avenora-btn-circle">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- CTA Modo Edital Publicado (editalPublicado: true) -->
+                <div class="mt-6 md:mt-7 flex items-center justify-center" data-mode-only="published">
+                    <a href="#especialidades" class="avenora-btn text-sm sm:text-base">
+                        <span>Explorar 14 Cursos</span>
+                        <span class="avenora-btn-circle">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <!-- FIM DO #hero -->
+
+    <!-- ============================================================== -->
+    <!-- 2. PALCO PINADO DO MÉDICO (JALECO + CONTORNO + 4 PILARES)      -->
+    <!-- ============================================================== -->
+    <section id="scrolly-stage" class="relative z-20 w-full h-[100svh] overflow-hidden flex flex-col justify-between">
+
+        <!-- 3. A FACULDADE DE MEDICINA DA UFF (SOBRE - PINADO COM JALECO ANIMADO) -->
+        <div id="sobre" class="relative w-full flex-1 flex flex-col justify-between overflow-hidden">
+
+            <!-- CAMADA 1 (SILHUETA DO MÉDICO): Canvas 2D Ultra-Leve de Fita Contornando o Médico -->
+            <div id="scrolly-contour-wrap" class="absolute pointer-events-none z-15 overflow-visible">
+                <canvas id="scrolly-contour-canvas" class="w-full h-full pointer-events-none"></canvas>
+            </div>
+
+            <!-- CAMADA 2 (TOPO): Título Principal Centralizado -->
+            <div class="relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-4 sm:pt-6 md:pt-8 text-center">
+                <h2 id="sobre-heading" class="font-sans font-black text-2xl sm:text-3xl md:text-4xl lg:text-[2.85rem] text-white tracking-tight leading-tight drop-shadow-lg">
+                    Tradição Centenária, Ciência de Vanguarda.
+                </h2>
+            </div>
+
+            <!-- CAMADA 3 (CENTRO/BASE): Canvas da Médica / Médico Vestindo o Jaleco (Ancorado na base) -->
+            <div class="absolute inset-0 z-20 flex items-end justify-center pointer-events-none">
+                <canvas id="scrolly-canvas" class="w-full h-full object-contain pointer-events-none"></canvas>
+            </div>
+
+            <!-- CAMADA 4 (FRENTE): Os 4 Cards Informativos Flutuantes -->
+            <div class="absolute inset-0 z-30 pointer-events-none max-w-7xl mx-auto w-full h-full">
+                
+                <!-- Card 01 (Esquerda Superior) -->
+                <div id="scrolly-card-1" class="scrolly-pillar-card glass-card absolute p-3.5 sm:p-4 md:p-5 rounded-2xl max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
+                    <div class="pillar-num text-brand-gold text-lg sm:text-xl md:text-2xl font-black font-mono leading-none">01</div>
+                    <h3 class="font-bold text-sm sm:text-base md:text-lg text-white mt-1.5">Zero Mensalidades</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed">
+                        Conforme o Item 1.5 do Edital, os cursos são gratuitos e sem mensalidades, com taxa única de inscrição (R$ 400,00) e isenção prevista.
+                    </p>
+                </div>
+
+                <!-- Card 02 (Esquerda Inferior) -->
+                <div id="scrolly-card-2" class="scrolly-pillar-card glass-card absolute p-3.5 sm:p-4 md:p-5 rounded-2xl max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
+                    <div class="pillar-num text-brand-gold text-lg sm:text-xl md:text-2xl font-black font-mono leading-none">02</div>
+                    <h3 class="font-bold text-sm sm:text-base md:text-lg text-white mt-1.5">14 Cursos e 104+ Vagas</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed">
+                        104 vagas imediatas + Cadastro Reserva em cursos selecionados, com 10% reservados a servidores técnico-administrativos e docentes da UFF.
+                    </p>
+                </div>
+
+                <!-- Card 03 (Direita Superior) -->
+                <div id="scrolly-card-3" class="scrolly-pillar-card glass-card absolute p-3.5 sm:p-4 md:p-5 rounded-2xl max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
+                    <div class="pillar-num text-brand-gold text-lg sm:text-xl md:text-2xl font-black font-mono leading-none">03</div>
+                    <h3 class="font-bold text-sm sm:text-base md:text-lg text-white mt-1.5">Sede em Niterói</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed">
+                        Todas as fases da seleção ocorrem na Faculdade de Medicina da UFF, na Rua Ataíde Parreiras, nº 100, Bairro de Fátima.
+                    </p>
+                </div>
+
+                <!-- Card 04 (Direita Inferior) -->
+                <div id="scrolly-card-4" class="scrolly-pillar-card glass-card absolute p-3.5 sm:p-4 md:p-5 rounded-2xl max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
+                    <div class="pillar-num text-brand-gold text-lg sm:text-xl md:text-2xl font-black font-mono leading-none">04</div>
+                    <h3 class="font-bold text-sm sm:text-base md:text-lg text-white mt-1.5">Certificação UFF</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 leading-relaxed">
+                        Cursos regidos pela Resolução CEPEX nº 838/2022, com certificação condicionada à integralização das disciplinas no prazo máximo.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CAMADA 3 (OVERLAY DO PALCO PINADO - z-40): CHEVRON DISCRETO BRANCO PARA ROLAR -->
+        <div id="scrolly-hud" class="scrolly-hud-wrap" style="opacity: 0;">
+            <button type="button" id="scrolly-scroll-cue" class="scroll-chevron-cue" aria-label="Rolar para continuar" title="Rolar para continuar">
+                <svg class="scroll-chevron-svg" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path class="scroll-chevron-line scroll-chevron-top" d="M7.5 13L14 6.5L20.5 13" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="scroll-chevron-line scroll-chevron-bottom" d="M7.5 20.5L14 14L20.5 20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+
+    </section>
+    <!-- FIM DO #scrolly-stage -->
+
+    <!-- RESTANTE DA PÁGINA (SCROLL NORMAL CONTÍNUO A PARTIR DE #vagas) -->
+    <main id="main-content" class="relative z-10">
+
+        <!-- ============================================================== -->
+        <!-- 3.5. INDICADORES & VAGAS DO CONCURSO (CMM Nº 01/2026)          -->
+        <!-- ============================================================== -->
+        <section id="vagas" class="py-6 md:py-8 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto relative" aria-label="Indicadores e Vagas do Concurso Unificado CMM Nº 01/2026">
+
+            <!-- 3-Card Metrics Grid (Clean, Direct & Sem Linhas Cinzas / Sem Sombras Coloridas) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto relative z-10">
+                
+                <!-- Card 1: 104 VAGAS -->
+                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/60 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+                    <div class="flex items-baseline">
+                        <span id="counter-vagas" class="font-mono font-black text-5xl sm:text-6xl text-white tracking-tight" aria-label="104 vagas">0</span>
+                        <span class="font-mono font-black text-3xl sm:text-4xl text-white ml-1">+</span>
+                    </div>
+
+                    <h3 class="font-bold text-xl sm:text-2xl text-white mt-3">Vagas Oferecidas</h3>
+                </div>
+
+                <!-- Card 2: 14 CURSOS DE ESPECIALIZAÇÃO -->
+                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/60 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+                    <div class="flex items-baseline">
+                        <span id="counter-especialidades" class="font-mono font-black text-5xl sm:text-6xl text-white tracking-tight" aria-label="14 cursos de especialização">0</span>
+                    </div>
+
+                    <h3 class="font-bold text-xl sm:text-2xl text-white mt-3">Cursos de Especialização</h3>
+                </div>
+
+                <!-- Card 3: 100% PÚBLICA E GRATUITA -->
+                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/60 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+                    <div class="flex items-baseline">
+                        <span id="counter-gratuito" class="font-mono font-black text-5xl sm:text-6xl text-white tracking-tight" aria-label="100 por cento gratuito">0</span>
+                        <span class="font-mono font-black text-3xl sm:text-4xl text-white ml-0.5">%</span>
+                    </div>
+
+                    <h3 class="font-bold text-xl sm:text-2xl text-white mt-3">Pública e Gratuita</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 3.7. LISTA DE ESPERA — AGUARDANDO PUBLICAÇÃO DO EDITAL 2027    -->
+        <!-- ============================================================== -->
+        <section id="lista-espera" class="waitlist-section" data-mode-only="waiting" aria-labelledby="waitlist-heading">
+            <div class="glass-card waitlist-card">
+                <div class="waitlist-grid">
+
+                    <!-- Título e formulário em coluna única -->
+                    <div class="waitlist-info">
+                        <h2 id="waitlist-heading" class="waitlist-title">
+                            O Edital Oficial 2027 ainda será publicado. Cadastre-se para receber um aviso assim que sair.
+                        </h2>
+                    </div>
+
+                    <!-- Coluna Tally Embed -->
+                    <div class="waitlist-embed-shell" data-lenis-prevent>
+                        <div id="waitlist-embed-container" class="waitlist-embed-container">
+                            <div id="waitlist-embed-placeholder" class="waitlist-embed-placeholder">
+                                <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="waitlist-placeholder-icon" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <p class="waitlist-placeholder-title">Formulário pronto para conectar</p>
+                                <p class="waitlist-placeholder-desc">
+                                    Cole o link do Tally em <code class="font-mono text-slate-200">js/site-config.js</code> (<code class="font-mono text-slate-200">tallyUrl</code>) para exibir o cadastro transparente aqui.
+                                </p>
+                            </div>
+
+                            <div id="waitlist-success-box" class="waitlist-success-box" role="status" aria-live="polite" hidden>
+                                <div class="waitlist-success-icon-wrap" aria-hidden="true">
+                                    <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <p class="waitlist-success-title">Cadastro recebido e confirmado!</p>
+                                <button type="button" id="waitlist-reset-btn" class="waitlist-success-reset">
+                                    Cadastrar outro interessado
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 4. CURSOS DE ESPECIALIZAÇÃO (Cards com Cor Predominante)       -->
+        <!-- ============================================================== -->
+        <section id="especialidades" class="pt-6 md:pt-8 pb-0" aria-label="14 Cursos de Especialização Oficiais">
+            
+            <!-- Section Header + Carousel Controls (Aligned with Navbar max-w-7xl) -->
+            <div class="max-w-7xl mx-auto px-4 md:px-12 lg:px-16 mb-4 md:mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+                <div>
+                    <h2 class="font-sans font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
+                        14 Cursos de Especialização
+                    </h2>
+                  
+                </div>
+
+                <!-- Navigation Controls + Loop Status -->
+                <div class="flex items-center gap-3 self-start sm:self-end shrink-0">
+                    <button id="spec-loop-toggle" class="px-3.5 py-2 rounded-full text-xs font-mono font-semibold text-slate-300 hover:text-white bg-white/5 transition-all flex items-center gap-2" aria-label="Pausar ou Retomar Giro Automático">
+                        <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse" id="loop-indicator"></span>
+                        <span id="loop-label">Auto-Loop</span>
+                    </button>
+                    <button id="spec-prev" class="spec-nav-btn" aria-label="Curso Anterior">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                    </button>
+                    <button id="spec-next" class="spec-nav-btn" aria-label="Próximo Curso">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Cards Track Container (Enclosed strictly within max-w-7xl navbar bounds!) -->
+            <div class="max-w-7xl mx-auto px-4 md:px-12 lg:px-16 overflow-hidden">
+                <div id="spec-cards-track" class="spec-carousel-track" data-native-scroll>
+                    <!-- Cards injected via JS -->
+                </div>
+            </div>
+
+            <!-- ============================================================== -->
+            <!-- CURSOS EM RODA ORBITAL (OPTION WHEEL + SELO FACMED UFF)        -->
+            <!-- ============================================================== -->
+            <div id="disciplinas-section" class="disciplines-wheel-section relative w-full mt-4 md:mt-5 pt-0 overflow-hidden">
+
+                <div class="max-w-7xl mx-auto px-4 md:px-12 lg:px-16 relative z-20 mb-1 sm:mb-2 text-center">
+                    <h3 class="font-sans font-black text-2xl sm:text-4xl text-white tracking-tight">
+                        Especializações Ofertadas no Concurso
+                    </h3>
+                </div>
+
+                <!-- Palco Full-Bleed: Selo Redondo Marca d'Água à Esquerda + OptionWheel Curvando Ao Redor -->
+                <div id="credits-viewport" class="credits-viewport relative w-full h-[280px] sm:h-[410px] lg:h-[530px] overflow-hidden select-none">
+
+                    <!-- Selo Redondo FacMed UFF Branco (80% opacidade) à Esquerda -->
+                    <div id="wheel-emblem-wrap" class="wheel-emblem-wrap pointer-events-none" aria-hidden="true">
+                        <img src="assets/img/facmed-redondo.svg"
+                             alt=""
+                             class="wheel-emblem-img"
+                             loading="eager"
+                             decoding="async">
+                    </div>
+
+                    <!-- Roda Interativa de Opções Orbitais (Draggable OptionWheel) -->
+                    <div id="disciplines-wheel"
+                         class="option-wheel"
+                         role="listbox"
+                         tabindex="0"
+                         aria-label="Cursos ofertados no concurso em seletor orbital">
+                        <!-- Itens injetados dinamicamente via JS -->
+                    </div>
+
+                </div>
+
+                <!-- Lista Semântica Invisível para Leitores de Tela (TalkBack, VoiceOver, NVDA) -->
+                <ul id="spec-accessible-list" class="sr-only" aria-label="Relação completa em texto dos 14 cursos de especialização da Minuta do Edital Unificado CMM Nº 01/2026 da UFF">
+                    <!-- Populado via JS para leitura linear acessível -->
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 5. CRONOGRAMA 2027 (MINUTA EDITAL UNIFICADO CMM Nº 01/2026)    -->
+        <!-- ============================================================== -->
+        <section id="cronograma" class="pt-2 md:pt-3 pb-8 md:pb-10 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto" data-mode-only="published">
+            
+            <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+                <h2 class="font-sans font-black text-3xl sm:text-5xl text-white">
+                    Cronograma 2027
+                </h2>
+            </div>
+
+            <!-- Countdown HUD Panel + PASSUFF -->
+            <div class="glass-card rounded-3xl p-5 md:p-8 shadow-2xl relative overflow-hidden mb-8 sm:mb-10">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 relative z-10">
+                    <div class="w-full lg:w-auto text-center lg:text-left">
+                        <h3 id="hud-title" class="font-sans font-black text-2xl sm:text-3xl text-white">
+                            Período de Isenção da Taxa
+                        </h3>
+                        <p id="hud-desc" class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            De <strong class="text-white">07/12</strong> a <strong class="text-white">11/12/2026</strong>, para inscritos no CadÚnico e servidores da UFF. Resultado em <strong class="text-white">16/12/2026</strong>.
+                        </p>
+                        <div class="push-notify-wrap">
+                            <button type="button" id="push-notify-btn" class="push-notify-btn" aria-live="polite">
+                                <svg class="push-notify-bell" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                </svg>
+                                <span id="push-notify-label">Receber notificações</span>
+                            </button>
+                            <span class="push-notify-hint">Alertas no Chrome e Safari</span>
+                        </div>
+                        <p id="push-notify-status" class="push-notify-status" role="status" hidden></p>
+                    </div>
+
+                    <!-- Digits Counter -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center w-full sm:w-auto shrink-0">
+                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                            <span id="hud-days" class="font-mono font-black text-2xl sm:text-4xl text-white">50</span>
+                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Dias</span>
+                        </div>
+                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                            <span id="hud-hours" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
+                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Horas</span>
+                        </div>
+                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                            <span id="hud-minutes" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
+                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Min</span>
+                        </div>
+                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                            <span id="hud-seconds" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
+                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Seg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Edital Unificado CMM 01/2026 (Item 13) -->
+            <div class="relative border-l-2 border-brand-emerald/30 ml-3 sm:ml-8 space-y-5 sm:space-y-6">
+                
+                <!-- Passo 1: Isenção -->
+                <div class="timeline-step relative pl-6 sm:pl-10 group"
+                     data-step-start="2026-12-07T00:00:00-03:00"
+                     data-step-end="2026-12-16T23:59:59-03:00">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
+                    <div class="timeline-step-card">
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">07/12 a 11/12/2026</span>
+                        <h4 class="font-bold text-lg sm:text-xl text-white mt-1">Período de Isenção da Taxa</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                            Para inscritos no CadÚnico e servidores da UFF.
+                        </p>
+                        <ul class="timeline-subdates">
+                            <li><span class="timeline-subdate">16/12/2026</span><span>Resultado da análise de isenção</span></li>
+                        </ul>
+                        <div class="cal-wrap" data-cal-event="isencao"></div>
+                    </div>
+                </div>
+
+                <!-- Passo 2: Inscrições e Homologação -->
+                <div class="timeline-step relative pl-6 sm:pl-10 group"
+                     data-step-start="2027-01-01T11:00:00-03:00"
+                     data-step-end="2027-01-26T23:59:59-03:00">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
+                    <div class="timeline-step-card">
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">01/01 (11h) a 22/01/2027 (16h)</span>
+                        <h4 class="font-bold text-lg sm:text-xl text-white mt-1">Período de Inscrições e Pagamento (PASSUFF)</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                            Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16h de 22/01/2027.
+                        </p>
+                        <ul class="timeline-subdates">
+                            <li><span class="timeline-subdate">26/01/2027</span><span>Homologação das inscrições e locais de prova (<span class="font-mono text-slate-200">www.editais.uff.br</span>)</span></li>
+                        </ul>
+                        <div class="cal-wrap" data-cal-event="inscricoes"></div>
+                    </div>
+                </div>
+
+                <!-- Passo 3: Fase 1 -->
+                <div class="timeline-step relative pl-6 sm:pl-10 group"
+                     data-step-start="2027-01-31T00:00:00-03:00"
+                     data-step-end="2027-02-12T23:59:59-03:00">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
+                    <div class="timeline-step-card">
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">31/01/2027 · Portões 9h · Prova 10h–13h</span>
+                        <h4 class="font-bold text-lg sm:text-xl text-white mt-1">1ª Etapa: Prova Escrita Presencial</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                            Na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói).
+                        </p>
+                        <ul class="timeline-subdates">
+                            <li><span class="timeline-subdate">04/02/2027</span><span>Resultado da prova escrita</span></li>
+                            <li><span class="timeline-subdate">04/02 a 05/02/2027</span><span>Recurso da prova escrita</span></li>
+                            <li><span class="timeline-subdate">12/02/2027</span><span>Resultado do recurso e convocação para a 2ª etapa</span></li>
+                        </ul>
+                        <div class="cal-wrap" data-cal-event="fase1"></div>
+                    </div>
+                </div>
+
+                <!-- Passo 4: Fase 2 -->
+                <div class="timeline-step relative pl-6 sm:pl-10 group"
+                     data-step-start="2027-02-15T00:00:00-03:00"
+                     data-step-end="2027-02-26T23:59:59-03:00">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
+                    <div class="timeline-step-card">
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">15/02 a 17/02/2027 · 9h às 15h</span>
+                        <h4 class="font-bold text-lg sm:text-xl text-white mt-1">2ª Etapa: Análise Curricular (SGPG)</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                            Entrega presencial de comprovantes pelos candidatos habilitados (exceto cursos em etapa única).
+                        </p>
+                        <ul class="timeline-subdates">
+                            <li><span class="timeline-subdate">25/02/2027</span><span>Resultado da análise curricular</span></li>
+                            <li><span class="timeline-subdate">25/02 a 26/02/2027</span><span>Recurso da análise curricular</span></li>
+                        </ul>
+                        <div class="cal-wrap" data-cal-event="fase2"></div>
+                    </div>
+                </div>
+
+                <!-- Passo 5: Resultado Final, Matrícula e Integração -->
+                <div class="timeline-step relative pl-6 sm:pl-10 group"
+                     data-step-start="2027-03-01T00:00:00-03:00"
+                     data-step-end="2027-03-05T23:59:59-03:00">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
+                    <div class="timeline-step-card">
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">01/03 a 05/03/2027</span>
+                        <h4 class="font-bold text-lg sm:text-xl text-white mt-1">Resultado Final, Matrícula e Integração</h4>
+                        <ul class="timeline-subdates mt-2">
+                            <li><span class="timeline-subdate">01/03/2027</span><span>Resultado dos recursos e resultado final</span></li>
+                            <li><span class="timeline-subdate">01/03 a 04/03/2027</span><span>Matrícula dos candidatos classificados</span></li>
+                            <li><span class="timeline-subdate">05/03/2027</span><span>Curso de Integração Acadêmica (obrigatório)</span></li>
+                        </ul>
+                        <div class="cal-wrap" data-cal-event="integracao"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-6 ml-3 sm:ml-8 pl-6 sm:pl-10 text-[11px] sm:text-xs text-slate-400 leading-relaxed max-w-2xl">
+                <p>
+                    * Os cursos são integralmente gratuitos (sem mensalidades); apenas a inscrição para candidatos que não se enquadram na isenção possui taxa única de R$ 400,00.
+                </p>
+                <p class="mt-1.5">
+                    ** As datas previstas poderão ser alteradas por necessidade administrativa, mediante divulgação oficial em <span class="font-mono text-slate-300">www.editais.uff.br</span>.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 6. PROCESSO SELETIVO (ITENS 5, 6, 7 E 9 DA MINUTA)             -->
+        <!-- ============================================================== -->
+        <section id="selecao" class="py-8 md:py-10 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+                <h2 class="font-sans font-black text-3xl sm:text-5xl text-white">
+                    Como Funciona a Seleção
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Fase 1 Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
+                    <div class="img-reveal-wrap h-52 rounded-2xl mb-6 overflow-hidden">
+                        <img src="assets/img/etapa-prova-escrita.webp" 
+                             loading="lazy"
+                             decoding="async"
+                             alt="Candidato preenchendo cartão de respostas da prova escrita do concurso, vista de cima" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <span class="text-xs font-medium text-emerald-400 block mb-2">
+                        Fase 1
+                    </span>
+                    <h3 class="font-bold text-2xl text-white">Prova Escrita Presencial</h3>
+                    <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                        Prova em Niterói, eliminatória e classificatória.
+                    </p>
+                </div>
+
+                <!-- Fase 2 Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
+                    <div class="img-reveal-wrap h-52 rounded-2xl mb-6 overflow-hidden">
+                        <img src="assets/img/etapa-entrevista-lattes.webp" 
+                             loading="lazy"
+                             decoding="async"
+                             alt="Conferência presencial de Currículo Lattes e documentos para análise curricular" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <span class="text-xs font-medium text-emerald-400 block mb-2">
+                        Fase 2
+                    </span>
+                    <h3 class="font-bold text-2xl text-white">Análise Curricular (SGPG)</h3>
+                    <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                        Entrega de Currículo Lattes e comprovantes.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 7. FAQ ACCORDION                                               -->
+        <!-- ============================================================== -->
+        <section id="faq" class="py-8 md:py-10 px-6 md:px-12 lg:px-20 max-w-4xl mx-auto">
+            
+            <div class="text-center mb-6 sm:mb-8">
+                <h2 class="font-sans font-black text-[1.7rem] sm:text-5xl text-white">
+                    Perguntas Frequentes
+                </h2>
+            </div>
+
+            <div class="space-y-4" id="faq-list">
+                
+                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
+                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
+                        <span>O curso possui alguma mensalidade ou taxa após a matrícula?</span>
+                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
+                        Não. Conforme o Item 1.5 da Minuta do Edital Unificado CMM nº 01/2026, os cursos oferecidos são gratuitos, sem mensalidades aos alunos ingressantes. O único valor previsto é a taxa de inscrição de R$ 400,00 no PASSUFF (Item 3.1, obrigatoriamente no CPF do candidato), com isenção para inscritos no CadÚnico (Decretos nº 6.593/2008 e nº 11.016/2022) e servidores ativos ou aposentados da UFF, mediante pedido assinado via GOV.BR com PDFs de até 5 MB (Item 2).
+                    </div>
+                </div>
+
+                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
+                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
+                        <span>Como é emitido o certificado de Pós-Graduação pela UFF?</span>
+                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
+                        Conforme os Itens 15.2 e 15.5 da Minuta do Edital, os cursos seguem o Regulamento Geral dos Cursos de Pós-Graduação Lato Sensu da UFF (Resolução CEPEX nº 838, de 30 de março de 2022). A emissão do certificado é condicionada à integralização de todas as disciplinas dentro do prazo máximo permitido (Anexo V), incluído o período de trancamento.
+                    </div>
+                </div>
+
+                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
+                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
+                        <span>Candidatos estrangeiros ou com diploma no exterior podem participar?</span>
+                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
+                        Sim. Conforme os Itens 1.2 e 14.3, podem concorrer brasileiros e estrangeiros, exigindo-se na matrícula visto permanente ou visto temporário de estudante expedido pelo Consulado do Brasil em seu país e o Certificado CELPE-Bras (nível intermediário superior). Pelo Item 1.4, diplomas obtidos no exterior exigem comprovação de revalidação no Brasil na pré-matrícula (<span class="font-mono text-slate-200">CANDIDATURAPOS</span>) para 8 cursos: Análises Clínicas, Anestesiologia, Dermatologia, Gerontologia e Geriatria Interdisciplinar, Hematologia Clínica, Neurologia, Otorrinolaringologia e Psiquiatria.
+                    </div>
+                </div>
+
+                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
+                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
+                        <span>Profissionais não médicos podem concorrer?</span>
+                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
+                        Sim, em dois cursos previstos no Item 1.1: <strong>Gerontologia e Geriatria Interdisciplinar</strong> reserva 20 vagas para não médicos distribuídas entre Nutrição (3), Fonoaudiologia (3), Fisioterapia (2), Educação Física (2), Enfermagem (2), Farmácia (2), Terapia Ocupacional (2), Serviço Social (2) e Demais áreas (2), com redistribuição de vagas ociosas (§ único do Item 1.3); e <strong>Análises Clínicas</strong> oferece 25 vagas (22 AC + 3 para estrangeiros) para Medicina, Farmácia, Farmácia-Bioquímica, Biologia e Biomedicina.
+                    </div>
+                </div>
+
+                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
+                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
+                        <span>Quais regras existem sobre reserva de vagas, mínimo de alunos e integração?</span>
+                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
+                        O Item 15.3 reserva 10% das vagas para servidores técnico-administrativos e docentes da UFF aprovados. O início de cada turma exige número mínimo de matriculados (Item 1.3): 05 alunos em Análises Clínicas, 10 em Cardiologia, 12 em Gerontologia e 1 nos demais 11 cursos. Após a pré-matrícula no CANDIDATURAPOS (que exige RG ou CIN — CNH não aceita), a participação no Curso de Integração Acadêmica em 05/03/2027 é obrigatória e eliminatória (Item 11.2).
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 8. FINAL RESOLUTE CTA                                          -->
+        <!-- ============================================================== -->
+        <section class="pt-6 pb-8 md:pt-8 md:pb-10 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto text-center relative">
+            <div class="glass-card rounded-[28px] sm:rounded-[40px] p-6 sm:p-16 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/30 via-transparent to-brand-emerald/20 pointer-events-none"></div>
+                
+                <h2 class="font-sans font-black text-2xl sm:text-5xl md:text-6xl text-white tracking-tight leading-tight max-w-3xl mx-auto">
+                    Especialize-se na Faculdade de Medicina da UFF.
+                </h2>
+                
+                <p class="mt-5 sm:mt-6 text-sm sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed" data-mode-only="waiting">
+                    Cadastre-se na lista de espera para ser avisado assim que o Edital Unificado CMM Nº 01/2026 for publicado oficialmente no Portal de Editais da UFF.
+                </p>
+                <p class="mt-5 sm:mt-6 text-sm sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed" data-mode-only="published">
+                    Consulte todas as regras, critérios de avaliação, horários (Anexo VI) e conteúdos programáticos no Edital Unificado CMM Nº 01/2026 e no Portal de Editais da UFF.
+                </p>
+
+                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" data-mode-only="waiting">
+                    <a href="#lista-espera" class="avenora-btn text-xs sm:text-lg whitespace-nowrap">
+                        <span>Entrar na Lista de Espera</span>
+                        <span class="avenora-btn-circle">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </span>
+                    </a>
+                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" 
+                       class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base text-slate-200 hover:text-white glass-pill hover:bg-white/10 transition-all">
+                        Consultar Portal de Editais (UFF)
+                    </a>
+                </div>
+
+                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" data-mode-only="published">
+                    <a href="#cronograma" class="avenora-btn text-xs sm:text-lg whitespace-nowrap">
+                        <span>Ver Cronograma 2027</span>
+                        <span class="avenora-btn-circle">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </span>
+                    </a>
+                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" 
+                       class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base text-slate-200 hover:text-white glass-pill hover:bg-white/10 transition-all">
+                        Consultar Edital Oficial (UFF)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- 9. RODAPÉ INSTITUCIONAL (FACMED UFF • SGPG • UFF + NOTA EDITAL)-->
+    <!-- ============================================================== -->
+    <footer class="site-footer relative z-10">
+        <div class="site-footer-inner">
+
+            <!-- Logos Institucionais Unidas: Faculdade de Medicina UFF + SGPG + UFF -->
+            <div class="site-footer-bottom">
+                <div class="site-footer-logos">
+                    <img src="assets/img/logo facmedwhite.svg" alt="Faculdade de Medicina da UFF" class="site-footer-logo-facmed" loading="lazy" decoding="async">
+                    <div class="site-footer-divider"></div>
+                    <img src="assets/img/logo-sgpg.svg" alt="SGPG - Secretaria Geral de Pós-graduação da UFF" width="744" height="508" class="site-footer-logo-sgpg" loading="lazy" decoding="async">
+                    <div class="site-footer-divider"></div>
+                    <img src="assets/img/logo-uff-white.png" alt="Universidade Federal Fluminense" class="site-footer-logo-uff" loading="lazy" decoding="async">
+                </div>
+
+                <div class="site-footer-meta">
+                    <p class="site-footer-title">Faculdade de Medicina, SGPG e Universidade Federal Fluminense</p>
+                    <a href="mailto:concursos.cmm@id.uff.br" class="site-footer-link">Dúvidas e suporte: concursos.cmm@id.uff.br</a>
+                </div>
+            </div>
+
+            <!-- Nota Institucional + Reconhecimento específico do curso de Cardiologia -->
+            <div class="site-footer-subrow">
+                <p class="site-footer-disclaimer" data-mode-only="waiting">
+                    As informações desta página seguem a Minuta do Edital Unificado CMM Nº 01/2026 (Turmas 2027), aguardando publicação definitiva no Portal de Editais da UFF, e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
+                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Portal de Editais (UFF)</a>
+                </p>
+                <p class="site-footer-disclaimer" data-mode-only="published">
+                    As regras, vagas, datas e critérios desta página resumem o Edital Unificado CMM Nº 01/2026 (Turmas 2027) e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
+                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Edital Oficial (UFF)</a>
+                </p>
+
+                <div class="site-footer-recognition">
+                    <span class="site-footer-recognition-label">Curso de Cardiologia reconhecido pela</span>
+                    <a href="https://www.portal.cardiol.br/credenciamento?tab=Credenciamento+Provis%C3%B3rio"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       title="Consultar credenciamento do curso de Cardiologia no portal da SBC"
+                       class="site-footer-logo-link">
+                        <img src="assets/img/logo-sbc-white.svg" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-logo-sbc" loading="lazy" decoding="async">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Modal de Detalhes da Especialidade (Tela Cheia) -->
+    <div id="specialty-modal"
+         class="spec-modal-backdrop fixed inset-0 z-50 pointer-events-none"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="spec-modal-title">
+        <div id="specialty-modal-panel" data-lenis-prevent class="spec-modal-panel">
+            <div class="spec-modal-topbar">
+                <div class="spec-modal-nav-pill" role="group" aria-label="Navegar entre disciplinas">
+                    <button id="modal-prev" type="button" class="spec-modal-nav-btn" aria-label="Disciplina anterior">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <span id="modal-counter" class="spec-modal-counter">1 / 14</span>
+                    <button id="modal-next" type="button" class="spec-modal-nav-btn" aria-label="Próxima disciplina">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="modal-close" type="button" class="spec-modal-close" aria-label="Fechar detalhes da especialidade">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <button id="modal-side-prev" type="button" class="spec-modal-side-nav spec-modal-side-nav--prev" aria-label="Disciplina anterior">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <button id="modal-side-next" type="button" class="spec-modal-side-nav spec-modal-side-nav--next" aria-label="Próxima disciplina">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+
+            <div id="modal-content" class="spec-modal-scroll" data-lenis-prevent></div>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS 8 MÓDULOS)    -->
+    <!-- ============================================================== -->
+    <script defer src="js/bundle.min.js"></script>
+</body>
+</html>
