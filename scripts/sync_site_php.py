@@ -134,9 +134,8 @@ def main():
     # 1. Entrada PHP com detecção automática da URL absoluta para preview do WhatsApp/OG
     write_php_index()
 
-    # 2. Arquivos de raiz (PWA + Web Push OneSignal + Apache .htaccess)
+    # 2. Arquivos de raiz (PWA manifest + Apache .htaccess)
     copy_file('manifest.webmanifest')
-    copy_file('OneSignalSDKWorker.js')
     with open(os.path.join(OUT_DIR, '.htaccess'), 'w', encoding='utf-8') as fh:
         fh.write(HTACCESS_CONTENT)
 
