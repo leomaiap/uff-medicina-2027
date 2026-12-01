@@ -717,11 +717,11 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
                 <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
                     <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
-                        <span>Profissionais não médicos podem concorrer?</span>
+                        <span>Demais profissionais podem concorrer?</span>
                         <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
                     </button>
                     <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
-                        Sim, em dois cursos previstos no Item 1.1: <strong>Gerontologia e Geriatria Interdisciplinar</strong> reserva 20 vagas para não médicos distribuídas entre Nutrição (3), Fonoaudiologia (3), Fisioterapia (2), Educação Física (2), Enfermagem (2), Farmácia (2), Terapia Ocupacional (2), Serviço Social (2) e Demais áreas (2), com redistribuição de vagas ociosas (§ único do Item 1.3); e <strong>Análises Clínicas</strong> oferece 25 vagas (22 AC + 3 para estrangeiros) para Medicina, Farmácia, Farmácia-Bioquímica, Biologia e Biomedicina.
+                        Sim, em dois cursos previstos no Item 1.1: <strong>Gerontologia e Geriatria Interdisciplinar</strong> reserva 20 vagas para demais profissionais distribuídas entre Nutrição (3), Fonoaudiologia (3), Fisioterapia (2), Educação Física (2), Enfermagem (2), Farmácia (2), Terapia Ocupacional (2), Serviço Social (2) e Demais áreas (2), com redistribuição de vagas ociosas (§ único do Item 1.3); e <strong>Análises Clínicas</strong> oferece 25 vagas (22 AC + 3 para estrangeiros) para Medicina, Farmácia, Farmácia-Bioquímica, Biologia e Biomedicina.
                     </div>
                 </div>
 
