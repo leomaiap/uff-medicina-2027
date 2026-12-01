@@ -21,6 +21,7 @@ JS_MODULES = [
     'js/scrolly-jaleco.js',
     'js/specialties-carousel.js',
     'js/kinetic-typography.js',
+    'js/faq-grid.js',
     'js/ui-interactions.js',
     'js/waitlist.js',
     'js/aurora-bg.js',

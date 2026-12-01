@@ -673,69 +673,20 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
         </section>
 
         <!-- ============================================================== -->
-        <!-- 7. FAQ ACCORDION                                               -->
+        <!-- 7. FAQ EM GRID NUMERADO POR CATEGORIA (SEM CONTORNOS / PÍLULAS)-->
         <!-- ============================================================== -->
-        <section id="faq" class="py-8 md:py-10 px-6 md:px-12 lg:px-20 max-w-4xl mx-auto">
+        <section id="faq" class="py-10 md:py-14 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto">
             
-            <div class="text-center mb-6 sm:mb-8">
-                <h2 class="font-sans font-black text-[1.7rem] sm:text-5xl text-white">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+                <h2 class="font-sans font-black text-3xl sm:text-5xl text-white tracking-tight">
                     Perguntas Frequentes
                 </h2>
+                <p class="mt-3 text-xs sm:text-sm text-slate-300/85 leading-relaxed">
+                    <strong class="text-white">8 categorias · 55 respostas oficiais</strong> do Edital Unificado CMM nº 01/2026 — toque em qualquer tema abaixo para expandir.
+                </p>
             </div>
 
-            <div class="space-y-4" id="faq-list">
-                
-                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
-                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
-                        <span>O curso possui alguma mensalidade ou taxa após a matrícula?</span>
-                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
-                    </button>
-                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
-                        Não. Conforme o Item 1.5 da Minuta do Edital Unificado CMM nº 01/2026, os cursos oferecidos são gratuitos, sem mensalidades aos alunos ingressantes. O único valor previsto é a taxa de inscrição de R$ 400,00 no PASSUFF (Item 3.1, obrigatoriamente no CPF do candidato), com isenção para inscritos no CadÚnico (Decretos nº 6.593/2008 e nº 11.016/2022) e servidores ativos ou aposentados da UFF, mediante pedido assinado via GOV.BR com PDFs de até 5 MB (Item 2).
-                    </div>
-                </div>
-
-                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
-                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
-                        <span>Como é emitido o certificado de Pós-Graduação pela UFF?</span>
-                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
-                    </button>
-                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
-                        Conforme os Itens 15.2 e 15.5 da Minuta do Edital, os cursos seguem o Regulamento Geral dos Cursos de Pós-Graduação Lato Sensu da UFF (Resolução CEPEX nº 838, de 30 de março de 2022). A emissão do certificado é condicionada à integralização de todas as disciplinas dentro do prazo máximo permitido (Anexo V), incluído o período de trancamento.
-                    </div>
-                </div>
-
-                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
-                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
-                        <span>Candidatos estrangeiros ou com diploma no exterior podem participar?</span>
-                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
-                    </button>
-                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
-                        Sim. Conforme os Itens 1.2 e 14.3, podem concorrer brasileiros e estrangeiros, exigindo-se na matrícula visto permanente ou visto temporário de estudante expedido pelo Consulado do Brasil em seu país e o Certificado CELPE-Bras (nível intermediário superior). Pelo Item 1.4, diplomas obtidos no exterior exigem comprovação de revalidação no Brasil na pré-matrícula (<span class="font-mono text-slate-200">CANDIDATURAPOS</span>) para 8 cursos: Análises Clínicas, Anestesiologia, Dermatologia, Gerontologia e Geriatria Interdisciplinar, Hematologia Clínica, Neurologia, Otorrinolaringologia e Psiquiatria.
-                    </div>
-                </div>
-
-                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
-                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
-                        <span>Demais profissionais podem concorrer?</span>
-                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
-                    </button>
-                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
-                        Sim, em dois cursos previstos no Item 1.1: <strong>Gerontologia e Geriatria Interdisciplinar</strong> reserva 20 vagas para demais profissionais distribuídas entre Nutrição (3), Fonoaudiologia (3), Fisioterapia (2), Educação Física (2), Enfermagem (2), Farmácia (2), Terapia Ocupacional (2), Serviço Social (2) e Demais áreas (2), com redistribuição de vagas ociosas (§ único do Item 1.3); e <strong>Análises Clínicas</strong> oferece 25 vagas (22 AC + 3 para estrangeiros) para Medicina, Farmácia, Farmácia-Bioquímica, Biologia e Biomedicina.
-                    </div>
-                </div>
-
-                <div class="faq-card glass-card rounded-2xl overflow-hidden transition-all">
-                    <button class="faq-btn w-full text-left p-6 font-bold text-base md:text-lg text-white flex items-center justify-between gap-4">
-                        <span>Quais regras existem sobre reserva de vagas, mínimo de alunos e integração?</span>
-                        <span class="faq-icon text-slate-400 text-2xl font-mono transition-transform duration-300">+</span>
-                    </button>
-                    <div class="faq-answer hidden px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
-                        O Item 15.3 reserva 10% das vagas para servidores técnico-administrativos e docentes da UFF aprovados. O início de cada turma exige número mínimo de matriculados (Item 1.3): 05 alunos em Análises Clínicas, 10 em Cardiologia, 12 em Gerontologia e 1 nos demais 11 cursos. Após a pré-matrícula no CANDIDATURAPOS (que exige RG ou CIN — CNH não aceita), a participação no Curso de Integração Acadêmica em 05/03/2027 é obrigatória e eliminatória (Item 11.2).
-                    </div>
-                </div>
-
-            </div>
+            <div id="faq-grid" class="faq-cat-grid" aria-label="Categorias de perguntas frequentes"></div>
 
         </section>
 
