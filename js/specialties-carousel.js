@@ -689,24 +689,23 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-            function goToShortestIndex(itemIdx, openIfCentered) {
+            function goToShortestIndex(itemIdx, openModalNow) {
                 const curIdx = modIdx(Math.round(target));
                 let diff = itemIdx - curIdx;
                 if (diff > n / 2) diff -= n;
                 else if (diff < -n / 2) diff += n;
 
-                if (diff === 0 && openIfCentered) {
-                    pauseAutoUntil = Date.now() + 4500;
-                    openSpecialtyModal(specialties[itemIdx]);
-                    return;
+                if (diff !== 0) {
+                    target = Math.round(target) + diff;
+                    ensureLoop();
                 }
-
-                target = Math.round(target) + diff;
                 pauseAutoUntil = Date.now() + 4500;
-                ensureLoop();
+                if (openModalNow) {
+                    openSpecialtyModal(specialties[itemIdx]);
+                }
             }
 
-            // Cliques diretos nas opções da roda
+            // Cliques diretos nas opções da roda -> centraliza e abre o modal de informações
             wheelEl.addEventListener('click', (e) => {
                 if (dragMoved) {
                     dragMoved = false;
@@ -720,23 +719,33 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             // Arraste vertical direto com mouse/caneta (mantém scroll vertical nativo da página no toque mobile)
+            let activePointerId = null;
+            let capturedPointer = false;
             wheelEl.addEventListener('pointerdown', (e) => {
                 if (e.pointerType === 'touch') return;
                 if (e.button && e.button !== 0) return;
                 isDragging = true;
                 dragMoved = false;
+                capturedPointer = false;
+                activePointerId = e.pointerId;
                 dragStartY = e.clientY;
                 dragStartTarget = target;
                 pauseAutoUntil = Date.now() + 5000;
-                wheelEl.classList.add('option-wheel--dragging');
-                try { wheelEl.setPointerCapture(e.pointerId); } catch (_) {}
-                ensureLoop();
             });
 
             wheelEl.addEventListener('pointermove', (e) => {
                 if (!isDragging) return;
                 const dy = e.clientY - dragStartY;
-                if (Math.abs(dy) > 5) dragMoved = true;
+                if (!dragMoved && Math.abs(dy) > 5) {
+                    dragMoved = true;
+                    wheelEl.classList.add('option-wheel--dragging');
+                    if (!capturedPointer && activePointerId !== null) {
+                        capturedPointer = true;
+                        try { wheelEl.setPointerCapture(activePointerId); } catch (_) {}
+                    }
+                    ensureLoop();
+                }
+                if (!dragMoved) return;
                 target = dragStartTarget - dy / Math.max(20, cfg.rowH);
                 pauseAutoUntil = Date.now() + 5000;
                 ensureLoop();
@@ -746,10 +755,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (!isDragging) return;
                 isDragging = false;
                 wheelEl.classList.remove('option-wheel--dragging');
-                try { wheelEl.releasePointerCapture(e.pointerId); } catch (_) {}
-                target = Math.round(target);
-                pauseAutoUntil = Date.now() + 3800;
-                ensureLoop();
+                if (capturedPointer) {
+                    try { wheelEl.releasePointerCapture(e.pointerId); } catch (_) {}
+                }
+                capturedPointer = false;
+                activePointerId = null;
+                if (dragMoved) {
+                    target = Math.round(target);
+                    pauseAutoUntil = Date.now() + 3800;
+                    ensureLoop();
+                }
                 setTimeout(() => { dragMoved = false; }, 40);
             };
             wheelEl.addEventListener('pointerup', finishDrag);
