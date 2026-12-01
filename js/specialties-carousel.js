@@ -490,11 +490,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Lista semântica acessível para leitores de tela
             if (srListEl) {
-                srListEl.innerHTML = specialties.map((spec, index) => `
+                srListEl.innerHTML = specialties.map((spec, index) => {
+                    const isCred = Boolean(spec.credenciado || spec.seal);
+                    return `
                     <li>
-                        <strong>${index + 1}. ${spec.title}</strong>: ${spec.vagasShort}. Duração: ${spec.duration} (${spec.hours}). Início: ${spec.inicio}. Pré-requisito: ${spec.prereq}.
+                        <strong>${index + 1}. ${spec.title}</strong>: ${spec.vagasShort}. Duração: ${spec.duration} (${spec.hours}). Início: ${spec.inicio}. Credenciado: ${isCred ? 'Sim' : 'Não'}. Pré-requisito: ${spec.prereq}.
                     </li>
-                `).join('');
+                `;
+                }).join('');
             }
 
             let cfg = {
@@ -1057,6 +1060,24 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <span class="spec-modal-label">Diploma obtido no exterior</span>
                                 <span class="spec-modal-value">${spec.revalidacao}</span>
                             </div>
+                            ${(() => {
+                                const isCred = Boolean(spec.credenciado || spec.seal);
+                                const credStatusLabel = isCred ? 'Sim' : 'Não';
+                                const credOrg = isCred && spec.seal && spec.seal.label ? `<span class="spec-cred-note">· ${spec.seal.label}</span>` : '';
+                                const howToText = (spec.comoCredenciar || '').trim() || 'Em atualização — orientações sobre como obter o credenciamento serão divulgadas em breve.';
+                                return `
+                            <div class="spec-modal-row">
+                                <span class="spec-modal-label">Credenciado?</span>
+                                <span class="spec-modal-value spec-cred-row">
+                                    <span class="spec-cred-badge ${isCred ? 'is-yes' : 'is-no'}">${credStatusLabel}</span>
+                                    ${credOrg}
+                                </span>
+                            </div>
+                            <div class="spec-modal-row">
+                                <span class="spec-modal-label">Como obter credenciamento</span>
+                                <span class="spec-modal-value">${howToText}</span>
+                            </div>`;
+                            })()}
                         </div>
 
                         ${spec.syllabus ? (() => {

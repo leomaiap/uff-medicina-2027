@@ -1785,3 +1785,32 @@
         .timeline-step.is-past {
             opacity: 0.58;
         }
+        .spec-cred-row {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .spec-cred-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.16rem 0.62rem;
+            border-radius: 9999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+        }
+        .spec-cred-badge.is-yes {
+            background: rgba(16, 185, 129, 0.22);
+            color: #6EE7B7;
+        }
+        .spec-cred-badge.is-no {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.88);
+        }
+        .spec-cred-note {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.72);
+        }
