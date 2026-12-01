@@ -342,7 +342,6 @@ document.addEventListener('DOMContentLoaded', () => {
 ];
 
     function buildCategoryCard(cat, catIdx) {
-        const countLabel = `${String(cat.items.length).padStart(2, '0')} perguntas`;
         const card = document.createElement('article');
         card.className = 'faq-cat-card';
         card.dataset.catIndex = String(catIdx);
@@ -380,14 +379,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const bodyId = `faq-cat-panel-${cat.num}`;
         card.innerHTML = `
+            <span class="faq-cat-num" aria-hidden="true">${cat.num}</span>
             <button type="button"
                     class="faq-cat-trigger"
                     aria-expanded="false"
                     aria-controls="${bodyId}">
-                <div class="faq-cat-top">
-                    <span class="faq-cat-num">${cat.num}</span>
-                    <span class="faq-cat-count">${countLabel}</span>
-                </div>
                 <div class="faq-cat-copy">
                     <h3 class="faq-cat-title">${cat.title}</h3>
                     <p class="faq-cat-teaser">${cat.teaser}</p>

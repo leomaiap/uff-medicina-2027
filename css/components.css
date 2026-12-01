@@ -1867,6 +1867,28 @@
             background: rgba(5, 42, 32, 0.92);
             box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.68);
         }
+        .faq-cat-num {
+            position: absolute;
+            top: -0.35rem;
+            right: 1rem;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: clamp(5.2rem, 8vw, 7rem);
+            font-weight: 800;
+            line-height: 0.88;
+            letter-spacing: -0.06em;
+            color: rgba(255, 255, 255, 0.065);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+        }
+        .faq-cat-card:not(.is-open):hover .faq-cat-num {
+            transform: scale(1.04) translateY(-2px);
+            color: rgba(255, 255, 255, 0.115);
+        }
+        .faq-cat-card.is-open .faq-cat-num {
+            color: rgba(52, 211, 153, 0.11);
+        }
         .faq-cat-trigger {
             position: relative;
             z-index: 1;
@@ -1875,8 +1897,8 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 1.05rem;
-            padding: 1.55rem 1.65rem;
+            gap: 1.15rem;
+            padding: 1.7rem 1.75rem 1.55rem;
             background: transparent;
             border: none;
             outline: none;
@@ -1886,65 +1908,37 @@
         }
         .faq-cat-card.is-open .faq-cat-trigger {
             min-height: auto;
-            padding-bottom: 1.2rem;
+            padding-bottom: 1.15rem;
         }
         .faq-cat-trigger:focus-visible {
             background: rgba(52, 211, 153, 0.08);
         }
-        .faq-cat-top {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-        .faq-cat-num {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 2rem;
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -0.04em;
-            color: #FACC15;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
-        }
-        @media (min-width: 640px) {
-            .faq-cat-num {
-                font-size: 2.25rem;
-            }
-        }
-        .faq-cat-card:not(.is-open):hover .faq-cat-num {
-            transform: translateX(3px);
-            color: #FDE047;
-        }
-        .faq-cat-count {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: rgba(110, 231, 183, 0.78);
-        }
         .faq-cat-copy {
             display: flex;
             flex-direction: column;
-            gap: 0.42rem;
+            gap: 0.45rem;
+            max-width: 84%;
+        }
+        .faq-cat-card.is-open .faq-cat-copy {
+            max-width: 88%;
         }
         .faq-cat-title {
             font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 800;
-            line-height: 1.25;
+            line-height: 1.24;
             letter-spacing: -0.02em;
             color: #FFFFFF;
         }
         @media (min-width: 640px) {
             .faq-cat-title {
-                font-size: 1.32rem;
+                font-size: 1.38rem;
             }
         }
         .faq-cat-teaser {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             line-height: 1.5;
-            color: rgba(203, 213, 225, 0.76);
+            color: rgba(203, 213, 225, 0.78);
         }
         .faq-cat-footer {
             display: flex;
