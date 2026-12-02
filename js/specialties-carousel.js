@@ -491,10 +491,12 @@ document.addEventListener("DOMContentLoaded", () => {
             // Lista semântica acessível para leitores de tela
             if (srListEl) {
                 srListEl.innerHTML = specialties.map((spec, index) => {
-                    const isCred = Boolean(spec.credenciado || spec.seal);
+                    const isPending = spec.credenciado === 'em_processo';
+                    const isCred = !isPending && Boolean(spec.credenciado || spec.seal);
+                    const credText = isPending ? 'Em processo (a confirmar)' : (isCred ? 'Sim' : 'Não');
                     return `
                     <li>
-                        <strong>${index + 1}. ${spec.title}</strong>: ${spec.vagasShort}. Duração: ${spec.duration} (${spec.hours}). Início: ${spec.inicio}. Credenciado: ${isCred ? 'Sim' : 'Não'}. Pré-requisito: ${spec.prereq}.
+                        <strong>${index + 1}. ${spec.title}</strong>: ${spec.vagasShort}. Duração: ${spec.duration} (${spec.hours}). Início: ${spec.inicio}. Credenciado: ${credText}. Pré-requisito: ${spec.prereq}.
                     </li>
                 `;
                 }).join('');
@@ -1036,9 +1038,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         <a href="${spec.seal.url}" target="_blank" rel="noopener noreferrer" class="modal-seal-banner">
                             <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="modal-seal-img">
                             <div class="modal-seal-text">
-                                <span class="modal-seal-eyebrow">Reconhecimento oficial</span>
-                                <strong class="modal-seal-title">Sociedade Brasileira de Cardiologia</strong>
-                                <span class="modal-seal-link">Consultar credenciamento no portal SBC</span>
+                                <span class="modal-seal-eyebrow">${spec.seal.eyebrow || 'Reconhecimento oficial'}</span>
+                                <strong class="modal-seal-title">${spec.seal.title || spec.seal.label}</strong>
+                                <span class="modal-seal-link">${spec.seal.linkText || 'Consultar credenciamento no portal oficial'}</span>
                             </div>
                         </a>` : ''}
 
@@ -1077,17 +1079,23 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <span class="spec-modal-value">${spec.revalidacao}</span>
                             </div>
                             ${(() => {
-                                const isCred = Boolean(spec.credenciado || spec.seal);
-                                const credStatusLabel = isCred ? 'Sim' : 'Não';
-                                const credOrg = isCred && spec.seal && spec.seal.label ? `<span class="spec-cred-note">· ${spec.seal.label}</span>` : '';
+                                const isPending = spec.credenciado === 'em_processo';
+                                const isCred = !isPending && Boolean(spec.credenciado || spec.seal);
+                                const credStatusLabel = isPending ? 'Em processo' : (isCred ? 'Sim' : 'Não');
+                                const badgeClass = isPending ? 'is-pending' : (isCred ? 'is-yes' : 'is-no');
+                                const statusDesc = (spec.credenciamentoStatus || '').trim();
+                                const credDetail = statusDesc
+                                    ? `<span class="spec-cred-note">${statusDesc}</span>`
+                                    : (isCred && spec.seal && spec.seal.label ? `<span class="spec-cred-note">· ${spec.seal.label}</span>` : '');
                                 const howToText = (spec.comoCredenciar || '').trim() || 'Em atualização — orientações sobre como obter o credenciamento serão divulgadas em breve.';
                                 return `
                             <div class="spec-modal-row">
                                 <span class="spec-modal-label">Credenciado?</span>
                                 <span class="spec-modal-value spec-cred-row">
-                                    <span class="spec-cred-badge ${isCred ? 'is-yes' : 'is-no'}">${credStatusLabel}</span>
-                                    ${credOrg}
+                                    <span class="spec-cred-badge ${badgeClass}">${credStatusLabel}</span>
+                                    ${credDetail}
                                 </span>
+                                <span class="spec-cred-source">Informação prestada pela coordenação do curso.</span>
                             </div>
                             <div class="spec-modal-row">
                                 <span class="spec-modal-label">Como obter credenciamento</span>
