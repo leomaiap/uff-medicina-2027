@@ -435,6 +435,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 };
 
                 document.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    const host = e.target && e.target.closest ? e.target.closest(HOLO_SELECTOR) : null;
+                    if (!host && !activeHoloHost) return;
                     pendingEvent = e;
                     if (!pointerRaf) pointerRaf = requestAnimationFrame(flushPointer);
                 }, { passive: true });
@@ -447,21 +450,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         activeHoloHost = null;
                     }
                 }, { passive: true });
-
-                // Brilho sutil vinculado ao scroll (especialmente útil em smartphones)
-                let scrollRaf = 0;
-                const updateScrollFoil = () => {
-                    scrollRaf = 0;
-                    const shift = ((window.scrollY * 0.085) % 100).toFixed(1) + '%';
-                    document.documentElement.style.setProperty('--holo-scroll-shift', shift);
-                };
-                window.addEventListener('scroll', () => {
-                    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollFoil);
-                }, { passive: true });
             }
 
             // -----------------------------------------------------------------
-            // SEÇÃO CURSOS CREDENCIADOS — Selos redondos flutuantes (Mouse + Giroscópio)
+            // SEÇÃO CURSOS CREDENCIADOS — CDs holográficos 100% GPU (Zero Repaint / Zero Layout)
             // -----------------------------------------------------------------
             const credSection = document.getElementById('credenciados');
             const medallions = credSection ? Array.from(credSection.querySelectorAll('.holo-medallion')) : [];
@@ -478,86 +470,100 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (!reducedMotion) {
-                    const applyMedallionOptics = (el, nx, ny, maxTilt = 16) => {
+                    const medData = medallions.map((el, idx) => ({
+                        el,
+                        disc: el.querySelector('.holo-medallion-disc'),
+                        cd: el.querySelector('.holo-medallion-cd'),
+                        prism: el.querySelector('.holo-medallion-prism'),
+                        baseAngle: parseFloat(el.getAttribute('data-base-angle') || '-24'),
+                        phase: ((idx % 4) - 1.5) * 0.055,
+                        rect: null
+                    }));
+
+                    const applyMedallionGpu = (item, nx, ny, maxTilt = 16, scale = 1.06) => {
                         const cx = Math.max(0, Math.min(1, nx));
                         const cy = Math.max(0, Math.min(1, ny));
                         const dx = (cx - 0.5) * 2; // -1 .. 1
                         const dy = (cy - 0.5) * 2; // -1 .. 1
-                        const baseAngle = parseFloat(el.getAttribute('data-base-angle') || '-24');
-                        const ry = (dx * maxTilt).toFixed(2) + 'deg';
-                        const rx = (-dy * maxTilt).toFixed(2) + 'deg';
-                        const angle = (baseAngle + dx * 115 + dy * 78).toFixed(1) + 'deg';
-                        const bgX = (cx * 100).toFixed(1) + '%';
-                        const bgY = (cy * 100).toFixed(1) + '%';
-                        const shX = (-dx * 14).toFixed(1) + 'px';
-                        const shY = (18 - dy * 11).toFixed(1) + 'px';
 
-                        el.style.setProperty('--med-rx', rx);
-                        el.style.setProperty('--med-ry', ry);
-                        el.style.setProperty('--med-x', bgX);
-                        el.style.setProperty('--med-y', bgY);
-                        el.style.setProperty('--med-angle', angle);
-                        el.style.setProperty('--med-sh-x', shX);
-                        el.style.setProperty('--med-sh-y', shY);
+                        // Escrita direta de transform em nós folha -> 0 CSS var cascade, 0 Layout, 0 Paint!
+                        if (item.disc) {
+                            item.disc.style.transform = `perspective(760px) rotateX(${(-dy * maxTilt).toFixed(2)}deg) rotateY(${(dx * maxTilt).toFixed(2)}deg) scale(${scale})`;
+                        }
+                        if (item.cd) {
+                            item.cd.style.transform = `rotate(${(item.baseAngle + dx * 105 + dy * 70).toFixed(1)}deg) translateZ(0)`;
+                        }
+                        if (item.prism) {
+                            item.prism.style.transform = `translate3d(${(dx * 36).toFixed(1)}px, ${(dy * 36).toFixed(1)}px, 0)`;
+                        }
                     };
 
-                    const resetMedallion = (el) => {
-                        const baseAngle = el.getAttribute('data-base-angle') || '-24';
-                        el.classList.remove('is-tilting');
-                        el.style.setProperty('--med-rx', '0deg');
-                        el.style.setProperty('--med-ry', '0deg');
-                        el.style.setProperty('--med-angle', baseAngle + 'deg');
-                        el.style.setProperty('--med-sh-x', '0px');
-                        el.style.setProperty('--med-sh-y', '18px');
+                    const resetMedallionGpu = (item) => {
+                        item.el.classList.remove('is-tilting');
+                        if (item.disc) item.disc.style.transform = '';
+                        if (item.cd) item.cd.style.transform = '';
+                        if (item.prism) item.prism.style.transform = '';
                     };
 
-                    // 1) Desktop: onda interativa de luz em toda a seção + tilt forte no selo sob o cursor
+                    // Pausa flutuação e giroscópio quando a seção está fora da tela (0% CPU/GPU)
+                    let sectionInView = true;
+                    if ('IntersectionObserver' in window) {
+                        const io = new IntersectionObserver((entries) => {
+                            sectionInView = Boolean(entries[0] && entries[0].isIntersecting);
+                            credSection.classList.toggle('is-offscreen', !sectionInView);
+                        }, { rootMargin: '120px 0px' });
+                        io.observe(credSection);
+                    }
+
+                    // 1) Desktop: anima SOMENTE o selo sob o cursor, com rect cacheado no pointerenter (zero reflow!)
+                    let activeItem = null;
+                    let pendingX = 0;
+                    let pendingY = 0;
                     let medRaf = 0;
-                    let medEvent = null;
-                    let hoveredMed = null;
 
                     const flushMedPointer = () => {
                         medRaf = 0;
-                        const e = medEvent;
-                        if (!e) return;
-                        const secRect = credSection.getBoundingClientRect();
-                        if (!secRect.width || !secRect.height) return;
-                        const gnx = Math.max(0, Math.min(1, (e.clientX - secRect.left) / secRect.width));
-                        const gny = Math.max(0, Math.min(1, (e.clientY - secRect.top) / secRect.height));
-                        const direct = e.target && e.target.closest ? e.target.closest('.holo-medallion') : null;
-                        hoveredMed = direct;
-
-                        medallions.forEach((el) => {
-                            if (el === direct) {
-                                const r = el.getBoundingClientRect();
-                                const nx = (e.clientX - r.left) / (r.width || 1);
-                                const ny = (e.clientY - r.top) / (r.height || 1);
-                                el.classList.add('is-tilting');
-                                applyMedallionOptics(el, nx, ny, 17);
-                            } else {
-                                el.classList.remove('is-tilting');
-                                // Resposta luminosa sutil nos selos vizinhos
-                                applyMedallionOptics(el, 0.5 + (gnx - 0.5) * 0.65, 0.5 + (gny - 0.5) * 0.65, 5.5);
-                            }
-                        });
+                        if (!activeItem || !activeItem.rect) return;
+                        const r = activeItem.rect;
+                        const nx = (pendingX - r.left) / (r.width || 1);
+                        const ny = (pendingY - r.top) / (r.height || 1);
+                        applyMedallionGpu(activeItem, nx, ny, 16);
                     };
 
-                    credSection.addEventListener('pointermove', (e) => {
-                        if (e.pointerType === 'touch') return;
-                        medEvent = e;
-                        if (!medRaf) medRaf = requestAnimationFrame(flushMedPointer);
-                    }, { passive: true });
+                    medData.forEach((item) => {
+                        item.el.addEventListener('pointerenter', (e) => {
+                            if (e.pointerType === 'touch') return;
+                            item.rect = item.el.getBoundingClientRect();
+                            activeItem = item;
+                            item.el.classList.add('is-tilting');
+                            pendingX = e.clientX;
+                            pendingY = e.clientY;
+                            if (!medRaf) medRaf = requestAnimationFrame(flushMedPointer);
+                        }, { passive: true });
 
-                    credSection.addEventListener('pointerleave', () => {
-                        hoveredMed = null;
-                        medallions.forEach(resetMedallion);
-                    }, { passive: true });
+                        item.el.addEventListener('pointermove', (e) => {
+                            if (e.pointerType === 'touch') return;
+                            if (activeItem !== item) {
+                                item.rect = item.el.getBoundingClientRect();
+                                activeItem = item;
+                                item.el.classList.add('is-tilting');
+                            }
+                            pendingX = e.clientX;
+                            pendingY = e.clientY;
+                            if (!medRaf) medRaf = requestAnimationFrame(flushMedPointer);
+                        }, { passive: true });
 
-                    // 2) Smartphone: Giroscópio (DeviceOrientationEvent) com calibração relativa + economia de bateria via IntersectionObserver
+                        item.el.addEventListener('pointerleave', () => {
+                            if (activeItem === item) activeItem = null;
+                            item.rect = null;
+                            resetMedallionGpu(item);
+                        }, { passive: true });
+                    });
+
+                    // 2) Smartphone: Giroscópio (DeviceOrientationEvent) 100% GPU transform + deadband + pausa offscreen
                     const isTouchLike = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
                     const gyroBtn = document.getElementById('holo-gyro-btn');
                     let gyroActive = false;
-                    let sectionInView = true;
                     let baseBeta = null;
                     let baseGamma = null;
                     let curNx = 0.5;
@@ -566,26 +572,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     let targetNy = 0.5;
                     let gyroRaf = 0;
 
-                    if ('IntersectionObserver' in window) {
-                        const io = new IntersectionObserver((entries) => {
-                            sectionInView = Boolean(entries[0] && entries[0].isIntersecting);
-                        }, { rootMargin: '120px 0px' });
-                        io.observe(credSection);
-                    }
-
                     const stepGyro = () => {
                         gyroRaf = 0;
                         if (!gyroActive || !sectionInView) return;
                         curNx += (targetNx - curNx) * 0.18;
                         curNy += (targetNy - curNy) * 0.18;
 
-                        medallions.forEach((el, idx) => {
-                            // Pequeno desfasamento orgânico por selo para sensação de flutuação independente
-                            const phase = ((idx % 4) - 1.5) * 0.045;
-                            applyMedallionOptics(el, curNx + phase, curNy - phase * 0.6, 15);
-                        });
+                        for (let i = 0; i < medData.length; i++) {
+                            const item = medData[i];
+                            applyMedallionGpu(item, curNx + item.phase, curNy - item.phase * 0.6, 14, 1);
+                        }
 
-                        if (Math.abs(targetNx - curNx) > 0.004 || Math.abs(targetNy - curNy) > 0.004) {
+                        if (Math.abs(targetNx - curNx) > 0.008 || Math.abs(targetNy - curNy) > 0.008) {
                             gyroRaf = requestAnimationFrame(stepGyro);
                         }
                     };
@@ -595,14 +593,16 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (baseBeta === null) baseBeta = ev.beta;
                         if (baseGamma === null) baseGamma = ev.gamma;
 
-                        // Adapta suavemente a postura base se o usuário mudar de posição
                         const dGamma = Math.max(-32, Math.min(32, ev.gamma - baseGamma));
                         const dBeta = Math.max(-28, Math.min(28, ev.beta - baseBeta));
                         baseGamma += (ev.gamma - baseGamma) * 0.015;
                         baseBeta += (ev.beta - baseBeta) * 0.015;
 
-                        targetNx = 0.5 + (dGamma / 32) * 0.5;
-                        targetNy = 0.5 + (dBeta / 28) * 0.5;
+                        const nextNx = 0.5 + (dGamma / 32) * 0.5;
+                        const nextNy = 0.5 + (dBeta / 28) * 0.5;
+                        if (Math.abs(nextNx - targetNx) < 0.006 && Math.abs(nextNy - targetNy) < 0.006) return;
+                        targetNx = nextNx;
+                        targetNy = nextNy;
 
                         if (!gyroRaf) gyroRaf = requestAnimationFrame(stepGyro);
                     };
@@ -619,7 +619,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (isTouchLike && typeof window.DeviceOrientationEvent !== 'undefined') {
                         if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-                            // Sonda passiva: se o navegador já entrega giroscópio sem permissão (ex.: Android), ativa automático
                             const probeGyro = (ev) => {
                                 if (ev && (ev.beta !== null || ev.gamma !== null)) {
                                     window.removeEventListener('deviceorientation', probeGyro);
@@ -629,7 +628,6 @@ document.addEventListener("DOMContentLoaded", () => {
                             };
                             window.addEventListener('deviceorientation', probeGyro, { passive: true });
 
-                            // iOS 13+: exibe botão discreto para autorização por gesto do usuário
                             if (gyroBtn) {
                                 gyroBtn.hidden = false;
                                 gyroBtn.addEventListener('click', () => {
@@ -643,7 +641,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                 });
                             }
                         } else {
-                            // Android e navegadores com giroscópio direto
                             startGyro();
                         }
                     }
