@@ -2788,7 +2788,7 @@
             opacity: 0.88;
         }
 
-        /* Camada 2: Granulado metálico RGBA + micro-riscos + trilhas concêntricas de CD (100% estática, sem mix-blend-mode!) */
+        /* Camada 2: Trilhas concêntricas suaves de CD (limpo, sem noise) */
         .holo-medallion-grooves {
             position: absolute;
             inset: 0;
@@ -2796,7 +2796,6 @@
             pointer-events: none;
             z-index: 2;
             background-image:
-                url('../assets/img/holo-cd-grain.webp'),
                 repeating-radial-gradient(
                     circle at 50% 50%,
                     rgba(255, 255, 255, 0.08) 0px,
@@ -2804,9 +2803,7 @@
                     rgba(0, 0, 0, 0.08) 0.75px,
                     rgba(0, 0, 0, 0.08) 2.25px
                 );
-            background-size: 164px 164px, 100% 100%;
-            background-position: center, center;
-            opacity: 0.82;
+            opacity: 0.75;
         }
 
         /* Camada 3: Anel central sutil de disco óptico + vinheta chanfrada estática (zero blend pass) */

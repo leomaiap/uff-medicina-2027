@@ -389,7 +389,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // -----------------------------------------------------------------
             const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (!reducedMotion) {
-                const HOLO_SELECTOR = '.modal-seal-banner[data-holo-tilt], .spec-card, .site-footer-society-item';
+                const HOLO_SELECTOR = '.modal-seal-banner[data-holo-tilt], .spec-card';
                 let activeHoloHost = null;
                 let pendingEvent = null;
                 let pointerRaf = 0;
