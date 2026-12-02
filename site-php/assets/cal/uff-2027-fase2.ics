@@ -9,8 +9,8 @@ DTSTAMP:20261201T120000Z
 DTSTART:20270215T120000Z
 DTEND:20270215T180000Z
 SUMMARY:UFF Medicina 2027 - 2ª Etapa: Entrega de Currículo
-LOCATION:Secretaria da Faculdade de Medicina da UFF\, Rua Ataíde Parreiras\, 100\, Niterói/RJ
-DESCRIPTION:Edital Unificado CMM 01/2026: entrega presencial de comprovantes na Secretaria da Faculdade de Medicina da UFF de 15/02 a 17/02/2027 (09:00h às 15:00h)\, exceto Anestesiologia\, Cardiologia e Pneumologia. Resultado em 25/02 e recursos até 26/02/2027.
+LOCATION:Secretaria Geral de Pós-Graduação (6º andar)\, Rua Ataíde Parreiras\, 100\, Niterói/RJ
+DESCRIPTION:Edital Unificado CMM 01/2026: entrega presencial de comprovantes na Secretaria Geral de Pós-Graduação (6º andar) (Rua Ataíde Parreiras\, 100 — Niterói/RJ) de 15/02 a 17/02/2027 (09:00h às 15:00h)\, exceto Anestesiologia\, Cardiologia e Pneumologia. Resultado em 25/02 e recursos até 26/02/2027.
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D

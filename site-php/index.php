@@ -585,7 +585,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                         <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">15/02 a 17/02/2027 · 09:00h às 15:00h</span>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">2ª Etapa: Análise Curricular</h4>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                            Entrega presencial de comprovantes na <strong class="text-white">Secretaria da Faculdade de Medicina da UFF</strong> (Rua Ataíde Parreiras, 100 — Niterói) pelos candidatos habilitados, exceto <strong class="text-white">Anestesiologia</strong>, <strong class="text-white">Cardiologia</strong> e <strong class="text-white">Pneumologia</strong>.
+                            Entrega presencial de comprovantes na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói) pelos candidatos habilitados, exceto <strong class="text-white">Anestesiologia</strong>, <strong class="text-white">Cardiologia</strong> e <strong class="text-white">Pneumologia</strong>.
                         </p>
                         <ul class="timeline-subdates">
                             <li><span class="timeline-subdate">25/02/2027</span><span>Resultado da análise curricular</span></li>
@@ -670,7 +670,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                     <h3 class="font-bold text-2xl text-white">Análise Curricular</h3>
                     <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-                        Entrega presencial de Currículo Lattes e comprovantes na secretaria (exceto Anestesiologia, Cardiologia e Pneumologia).
+                        Entrega presencial de Currículo Lattes e comprovantes na Secretaria Geral de Pós-Graduação (6º andar — Rua Ataíde Parreiras, 100, Niterói), exceto Anestesiologia, Cardiologia e Pneumologia.
                     </p>
                 </div>
 
