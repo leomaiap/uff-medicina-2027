@@ -2134,3 +2134,120 @@
         .faq-inline-link:hover {
             color: #FFFFFF;
         }
+
+        /* Modal de Especialidade — Imagem lateral inteira (3:4) fixa no desktop; celular inalterado */
+        .spec-modal-layout {
+            width: 100%;
+            min-height: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(230px, auto) 1fr;
+        }
+        .spec-modal-media {
+            grid-column: 1;
+            grid-row: 1;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 230px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .spec-modal-layout > .spec-modal-hero-content {
+            grid-column: 1;
+            grid-row: 1;
+            align-self: end;
+            padding: 5.5rem 1.25rem 1.35rem;
+        }
+        .spec-modal-layout > .spec-modal-body {
+            grid-column: 1;
+            grid-row: 2;
+        }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .spec-modal-layout {
+                grid-template-rows: minmax(280px, auto) 1fr;
+            }
+            .spec-modal-media {
+                min-height: 280px;
+            }
+            .spec-modal-layout > .spec-modal-hero-content {
+                padding: 6.5rem 2rem 1.6rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .spec-modal-scroll {
+                background:
+                    radial-gradient(
+                        760px circle at 22% 18%,
+                        rgba(var(--modal-rgb), 0.42) 0%,
+                        rgba(var(--modal-rgb-dark), 0.0) 70%
+                    ),
+                    rgb(var(--modal-rgb-dark));
+            }
+            .spec-modal-layout {
+                grid-template-columns: clamp(300px, 28vw, 390px) minmax(0, 1fr);
+                grid-template-rows: auto 1fr;
+                gap: 0 2.75rem;
+                max-width: 74rem;
+                margin: 0 auto;
+                padding: 4.5rem 5.5rem 3.5rem;
+                align-items: start;
+            }
+            .spec-modal-media {
+                position: sticky;
+                top: 4.5rem;
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                aspect-ratio: 3 / 4;
+                align-self: start;
+                border-radius: 24px;
+                overflow: hidden;
+                background: rgba(0, 0, 0, 0.25);
+                box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.62);
+            }
+            .spec-modal-hero-img {
+                object-position: center center;
+            }
+            .spec-modal-hero-gradient {
+                background:
+                    radial-gradient(
+                        circle at 14% 12%,
+                        rgba(var(--modal-rgb-dark), 0.62) 0%,
+                        rgba(var(--modal-rgb-dark), 0.16) 28%,
+                        rgba(var(--modal-rgb-dark), 0.00) 52%
+                    ),
+                    linear-gradient(
+                        180deg,
+                        rgba(0, 0, 0, 0.04) 0%,
+                        rgba(0, 0, 0, 0.00) 68%,
+                        rgba(var(--modal-rgb-dark), 0.36) 100%
+                    );
+            }
+            .spec-modal-number {
+                top: 1.15rem;
+                left: 1.35rem;
+                font-size: 3.15rem;
+                text-shadow: 0 4px 18px rgba(0, 0, 0, 0.38);
+            }
+            .spec-modal-layout > .spec-modal-hero-content {
+                grid-column: 2;
+                grid-row: 1;
+                align-self: start;
+                max-width: none;
+                margin: 0;
+                padding: 0.15rem 0 1.25rem;
+            }
+            .spec-modal-layout > .spec-modal-body {
+                grid-column: 2;
+                grid-row: 2;
+                padding: 0;
+                background: transparent;
+            }
+            .spec-modal-body-inner {
+                max-width: none;
+                margin: 0;
+            }
+        }

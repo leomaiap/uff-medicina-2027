@@ -1000,17 +1000,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     </a>`;
 
             modalContent.innerHTML = `
-                <div class="spec-modal-hero">
-                    ${specNum ? `<span class="spec-modal-number" aria-hidden="true">${specNum}</span>` : ''}
-                    <img src="${spec.image}" alt="${spec.title} - Faculdade de Medicina da UFF" class="spec-modal-hero-img">
-                    <div class="spec-modal-hero-gradient" aria-hidden="true"></div>
+                <div class="spec-modal-layout">
+                    <div class="spec-modal-media">
+                        ${specNum ? `<span class="spec-modal-number" aria-hidden="true">${specNum}</span>` : ''}
+                        <img src="${spec.image}" alt="${spec.title} - Faculdade de Medicina da UFF" class="spec-modal-hero-img">
+                        <div class="spec-modal-hero-gradient" aria-hidden="true"></div>
+                    </div>
                     <div class="spec-modal-hero-content">
                         <p class="spec-modal-eyebrow">${modalEyebrow}</p>
                         <h2 id="spec-modal-title" class="spec-modal-title">${spec.fullTitle || spec.title}</h2>
                     </div>
-                </div>
 
-                <div class="spec-modal-body">
+                    <div class="spec-modal-body">
                     <div class="spec-modal-body-inner">
                         <div class="spec-modal-stats">
                             <div class="spec-modal-stat">
@@ -1151,6 +1152,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${modalActionsHtml}
                         </div>
                     </div>
+                </div>
                 </div>
             `;
 
