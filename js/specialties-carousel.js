@@ -1293,6 +1293,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        window.openSpecialtyById = (specId, sourceEl = null) => {
+            const match = specialties.find((s) => s.id === specId);
+            if (match) openSpecialtyModal(match, sourceEl);
+        };
+
         if (modalClose) {
             modalClose.onclick = () => closeSpecialtyModal();
         }

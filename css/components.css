@@ -2574,3 +2574,317 @@
                 will-change: auto;
             }
         }
+
+        /* ==============================================================
+           SEÇÃO CURSOS CREDENCIADOS — SELOS REDONDOS HOLOGRÁFICOS FLUTUANTES
+           ============================================================== */
+        .holo-seals-header {
+            margin-bottom: 2.25rem;
+        }
+        @media (min-width: 640px) {
+            .holo-seals-header {
+                margin-bottom: 3rem;
+            }
+        }
+        .holo-seals-footnote {
+            color: rgba(148, 163, 184, 0.78);
+        }
+        .holo-gyro-btn {
+            margin: 1rem auto 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.48rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(241, 245, 249, 0.92);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+        .holo-gyro-btn[hidden] {
+            display: none !important;
+        }
+        .holo-gyro-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .holo-seals-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2.1rem 1.25rem;
+            align-items: start;
+            justify-items: center;
+        }
+        @media (min-width: 640px) {
+            .holo-seals-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 2.5rem 1.5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .holo-seals-grid {
+                gap: 2.75rem 2.25rem;
+            }
+            .holo-medallion:nth-child(even) {
+                margin-top: 1.15rem;
+            }
+        }
+
+        .holo-medallion {
+            --med-rx: 0deg;
+            --med-ry: 0deg;
+            --med-x: 34%;
+            --med-y: 28%;
+            --med-angle: 128deg;
+            --med-sh-x: 0px;
+            --med-sh-y: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.95rem;
+            background: transparent;
+            border: 0;
+            padding: 0.25rem;
+            cursor: pointer;
+            color: inherit;
+            text-align: center;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        .holo-medallion:focus-visible .holo-medallion-disc {
+            outline: 2px solid #6EE7B7;
+            outline-offset: 6px;
+        }
+
+        @keyframes holoMedallionFloat {
+            0%, 100% {
+                transform: translate3d(0, 0px, 0);
+            }
+            50% {
+                transform: translate3d(0, -10px, 0);
+            }
+        }
+        .holo-medallion-float {
+            display: block;
+            animation: holoMedallionFloat var(--float-dur, 5.8s) ease-in-out var(--float-delay, 0s) infinite;
+            will-change: transform;
+        }
+        .holo-medallion.is-tilting .holo-medallion-float,
+        .holo-medallion:hover .holo-medallion-float {
+            animation-play-state: paused;
+        }
+
+        .holo-medallion-disc {
+            position: relative;
+            width: 126px;
+            height: 126px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            isolation: isolate;
+            transform-style: preserve-3d;
+            transform: perspective(760px) rotateX(var(--med-rx)) rotateY(var(--med-ry)) scale(1);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+            will-change: transform;
+            background:
+                radial-gradient(
+                    circle at var(--med-x) var(--med-y),
+                    rgba(255, 255, 255, 0.24) 0%,
+                    rgba(var(--med-rgb, 16, 85, 65), 0.72) 48%,
+                    rgba(8, 18, 22, 0.94) 100%
+                );
+            box-shadow:
+                var(--med-sh-x) var(--med-sh-y) 34px -10px rgba(0, 0, 0, 0.72),
+                0 0 28px -8px rgba(var(--med-rgb, 52, 211, 153), 0.55),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+        }
+        @media (min-width: 640px) {
+            .holo-medallion-disc {
+                width: 142px;
+                height: 142px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .holo-medallion-disc {
+                width: 154px;
+                height: 154px;
+            }
+        }
+        .holo-medallion.is-tilting .holo-medallion-disc,
+        .holo-medallion:hover .holo-medallion-disc {
+            transform: perspective(760px) rotateX(var(--med-rx)) rotateY(var(--med-ry)) scale(1.06);
+            box-shadow:
+                var(--med-sh-x) var(--med-sh-y) 42px -10px rgba(0, 0, 0, 0.8),
+                0 0 38px -6px rgba(var(--med-rgb, 52, 211, 153), 0.75),
+                inset 0 2px 3px rgba(255, 255, 255, 0.72),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.58);
+        }
+
+        /* Camada 1: Difração prismática radial + faixas arco-íris (Prism Rainbow) */
+        .holo-medallion-prism {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            background-image:
+                conic-gradient(
+                    from var(--med-angle) at var(--med-x) var(--med-y),
+                    rgba(248, 250, 252, 0.42) 0deg,
+                    rgba(192, 132, 252, 0.58) 46deg,
+                    rgba(56, 189, 248, 0.62) 102deg,
+                    rgba(52, 211, 153, 0.56) 156deg,
+                    rgba(253, 230, 138, 0.62) 212deg,
+                    rgba(251, 113, 133, 0.58) 268deg,
+                    rgba(167, 139, 250, 0.56) 320deg,
+                    rgba(248, 250, 252, 0.42) 360deg
+                ),
+                linear-gradient(
+                    120deg,
+                    transparent 12%,
+                    rgba(192, 132, 252, 0.48) 28%,
+                    rgba(56, 189, 248, 0.52) 40%,
+                    rgba(52, 211, 153, 0.46) 52%,
+                    rgba(253, 230, 138, 0.52) 64%,
+                    rgba(251, 113, 133, 0.48) 76%,
+                    transparent 90%
+                );
+            background-size: 100% 100%, 260% 260%;
+            background-position: center, calc(var(--med-x) + var(--holo-scroll-shift, 0%)) var(--med-y);
+            mix-blend-mode: color-dodge;
+            opacity: 0.52;
+            transition: opacity 0.28s ease;
+        }
+        .holo-seals-section.is-gyro-active .holo-medallion-prism {
+            opacity: 0.76;
+        }
+        .holo-medallion.is-tilting .holo-medallion-prism,
+        .holo-medallion:hover .holo-medallion-prism {
+            opacity: 0.88;
+        }
+
+        /* Camada 2: Micro-ranhuras concêntricas e lineares de difração (120°) */
+        .holo-medallion-grooves {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            background-image:
+                repeating-radial-gradient(
+                    circle at center,
+                    rgba(255, 255, 255, 0.12) 0px,
+                    rgba(255, 255, 255, 0.12) 1px,
+                    transparent 1px,
+                    transparent 4px
+                ),
+                repeating-linear-gradient(
+                    120deg,
+                    rgba(255, 255, 255, 0.08) 0px,
+                    rgba(255, 255, 255, 0.08) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+            mix-blend-mode: overlay;
+            opacity: 0.72;
+        }
+
+        /* Camada 3: Reflexo especular da fonte de luz */
+        .holo-medallion-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 3;
+            background:
+                radial-gradient(
+                    circle 92px at var(--med-x) var(--med-y),
+                    rgba(255, 255, 255, 0.68) 0%,
+                    rgba(255, 250, 236, 0.24) 36%,
+                    rgba(255, 255, 255, 0) 72%
+                );
+            mix-blend-mode: screen;
+            opacity: 0.7;
+            transition: opacity 0.25s ease;
+        }
+        .holo-medallion.is-tilting .holo-medallion-glare,
+        .holo-medallion:hover .holo-medallion-glare {
+            opacity: 0.96;
+        }
+
+        /* Camada 4: Aro metálico chanfrado duplo de autenticidade */
+        .holo-medallion-ring {
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 4;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.14);
+        }
+
+        /* Camada 5: Logo oficial em relevo 3D flutuando sobre o disco */
+        .holo-medallion-logo {
+            position: relative;
+            z-index: 5;
+            width: auto;
+            height: auto;
+            max-width: 64%;
+            max-height: 60%;
+            object-fit: contain;
+            display: block;
+            transform: translateZ(18px);
+            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
+            pointer-events: none;
+        }
+        .holo-medallion-logo--wide {
+            max-width: 76%;
+            max-height: 46%;
+        }
+
+        .holo-medallion-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.14rem;
+        }
+        .holo-medallion-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #FFFFFF;
+            transition: color 0.2s ease;
+        }
+        .holo-medallion:hover .holo-medallion-name {
+            color: #A7F3D0;
+        }
+        .holo-medallion-org {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: rgba(203, 213, 225, 0.74);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+        @media (min-width: 640px) {
+            .holo-medallion-org {
+                font-size: 0.72rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .holo-medallion-float {
+                animation: none !important;
+                will-change: auto;
+            }
+            .holo-medallion-disc {
+                transform: none !important;
+                will-change: auto;
+            }
+        }
