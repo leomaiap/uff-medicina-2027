@@ -1087,7 +1087,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 const credDetail = statusDesc
                                     ? `<span class="spec-cred-note">${statusDesc}</span>`
                                     : (isCred && spec.seal && spec.seal.label ? `<span class="spec-cred-note">· ${spec.seal.label}</span>` : '');
-                                const howToText = (spec.comoCredenciar || '').trim() || 'Em atualização — orientações sobre como obter o credenciamento serão divulgadas em breve.';
+                                const howToText = (spec.comoCredenciar || '').trim();
                                 return `
                             <div class="spec-modal-row">
                                 <span class="spec-modal-label">Credenciado?</span>
@@ -1096,11 +1096,11 @@ document.addEventListener("DOMContentLoaded", () => {
                                     ${credDetail}
                                 </span>
                                 <span class="spec-cred-source">Informação prestada pela coordenação do curso.</span>
-                            </div>
+                            </div>${isCred && howToText ? `
                             <div class="spec-modal-row">
                                 <span class="spec-modal-label">Como obter credenciamento</span>
                                 <span class="spec-modal-value">${howToText}</span>
-                            </div>`;
+                            </div>` : ''}`;
                             })()}
                         </div>
 
