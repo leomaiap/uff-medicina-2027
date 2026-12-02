@@ -29,8 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         [3, 7, 11, 15, 19, 23, 27, 31, 35, 39, 43, 46]
                     ];
 
-                    // Sorteio aleatório a cada recarregamento (50% médica 1 / 50% médica 2)
-                    const currentGender = Math.random() < 0.5 ? 'female' : 'male';
+                    // Sorteio aleatório a cada recarregamento (60% médica negra / 40% outra médica)
+                    const currentGender = Math.random() < 0.6 ? 'male' : 'female';
                     const canvas = document.getElementById('scrolly-canvas');
                     const ctx = canvas ? canvas.getContext('2d', { alpha: true }) : null;
                     if (ctx) {
