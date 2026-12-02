@@ -100,7 +100,7 @@
                 schedule: 'Semanal seg a sex (07:00h às 19:00h) presencial/virtual • Terças 19:00h on-line SBA',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pela Sociedade Brasileira de Anestesiologia (SBA).',
-                comoCredenciar: 'Curso credenciado pela Sociedade Brasileira de Anestesiologia (SBA) — consulte os requisitos de titulação no portal da SBA.',
+                comoCredenciar: 'Desempenho satisfatório nas avaliações quadrimestrais e anuais aplicadas pela SBA, aprovação no Trabalho de Conclusão de Curso (TCC), assiduidade e desempenho satisfatório nas atividades clínicas, com carga horária de 60 horas semanais.',
                 image: 'assets/img/especialidades/anestesiologia.webp',
                 seal: {
                     src: 'assets/img/selo-sba.png',
@@ -150,7 +150,7 @@
                 schedule: 'Teóricas presenciais seg e ter (08:00h às 13:00h) • Prática no HUAP no 2º ano',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pela Sociedade Brasileira de Cardiologia (SBC).',
-                comoCredenciar: 'Curso credenciado pela Sociedade Brasileira de Cardiologia (SBC) — consulte os requisitos de titulação no portal da SBC.',
+                comoCredenciar: 'Aprovação na prova de Título de Especialista em Cardiologia (TEC), observadas as exigências de formação em Clínica Médica e os demais requisitos estabelecidos pela SBC.',
                 image: 'assets/img/especialidades/cardiologia.webp',
                 seal: {
                     src: 'assets/img/selo-sbc.png',
@@ -232,7 +232,7 @@
                 schedule: 'Semanal • Presencial seg a sex (08:00h às 17:00h) • Eventuais aulas virtuais noturnas',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pela Sociedade Brasileira de Dermatologia (SBD).',
-                comoCredenciar: 'Curso credenciado pela Sociedade Brasileira de Dermatologia (SBD) — consulte os requisitos de titulação no portal da SBD.',
+                comoCredenciar: 'Os discentes são incluídos na relação oficial da SBD para fins de realização da prova para obtenção do Título de Especialista em Dermatologia (TED), observados os requisitos estabelecidos pela SBD/AMB.',
                 image: 'assets/img/especialidades/dermatologia.webp',
                 seal: {
                     src: 'assets/img/selo-sbd.png',
@@ -303,7 +303,7 @@
                 schedule: 'Semanal • Presencial seg a sex (08:00h às 17:00h)',
                 credenciado: true,
                 credenciamentoStatus: 'Curso reconhecido pela Federação Brasileira de Gastroenterologia (FBG).',
-                comoCredenciar: 'Curso reconhecido pela Federação Brasileira de Gastroenterologia (FBG) — consulte os requisitos de titulação no portal da FBG.',
+                comoCredenciar: 'O egresso poderá realizar diretamente a prova de título da FBG, beneficiando-se de pontuação específica em razão do reconhecimento do curso pela entidade, conforme os critérios vigentes.',
                 image: 'assets/img/especialidades/gastroenterologia.webp',
                 seal: {
                     src: 'assets/img/selo-fbg.png',
@@ -350,7 +350,7 @@
                 schedule: '<strong>Demais Profissionais:</strong> Quartas-feiras, das 08:00h às 19:00h (formato híbrido • Campus do Mequinho, FacMed e HUAP).<br><strong>Médicos:</strong> 60 horas semanais — atividades acadêmicas às quartas-feiras; atividades práticas diárias junto à equipe médica (horários a definir); plantões de 12h semanais durante 6 meses e atuação em ILPI (3 meses).',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pela Sociedade Brasileira de Geriatria e Gerontologia (SBGG).',
-                comoCredenciar: 'Curso credenciado pela Sociedade Brasileira de Geriatria e Gerontologia (SBGG) — consulte os requisitos de titulação no portal da SBGG.',
+                comoCredenciar: 'Mediante aprovação na prova de título da SBGG/AMB, observados os requisitos aplicáveis à formação profissional do egresso.',
                 image: 'assets/img/especialidades/gerontologia.webp',
                 seal: {
                     src: 'assets/img/selo-sbgg.png',
@@ -446,7 +446,7 @@
                 schedule: 'Semanal • Presencial seg a sex (08:00h às 17:00h)',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pela Academia Brasileira de Neurologia (ABN).',
-                comoCredenciar: 'Curso credenciado pela Academia Brasileira de Neurologia (ABN) — consulte os requisitos de titulação no portal da ABN.',
+                comoCredenciar: 'Mediante aprovação na prova de título realizada pela ABN, possibilitando a posterior solicitação do Registro de Qualificação de Especialista (RQE).',
                 image: 'assets/img/especialidades/neurologia.webp',
                 seal: {
                     src: 'assets/img/selo-abn.png',
@@ -497,7 +497,7 @@
                 schedule: 'Semanal • Presencial seg a sex (08:00h às 17:00h)',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pela Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF).',
-                comoCredenciar: 'Curso credenciado pela Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF) — consulte os requisitos no portal da ABORL-CCF.',
+                comoCredenciar: 'Mediante aprovação na prova de título promovida pela ABORL-CCF, observados os requisitos estabelecidos pela entidade.',
                 image: 'assets/img/especialidades/otorrinolaringologia.webp',
                 seal: {
                     src: 'assets/img/selo-aborl-ccf.png',
@@ -691,7 +691,7 @@
                 schedule: 'Presencial seg a sex (07:30h às 18:00h)',
                 credenciado: true,
                 credenciamentoStatus: 'Curso credenciado pelo Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR).',
-                comoCredenciar: 'Curso credenciado pelo Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR) — consulte os requisitos de titulação no portal do CBR.',
+                comoCredenciar: 'Mediante aprovação na prova de título promovida pelo CBR, possibilitando a posterior solicitação do Registro de Qualificação de Especialista (RQE).',
                 image: 'assets/img/especialidades/radiologia.webp',
                 seal: {
                     src: 'assets/img/selo-cbr.png',

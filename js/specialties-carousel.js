@@ -1098,7 +1098,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <span class="spec-cred-source">Informação prestada pela coordenação do curso.</span>
                             </div>${isCred && howToText ? `
                             <div class="spec-modal-row">
-                                <span class="spec-modal-label">Como obter credenciamento</span>
+                                <span class="spec-modal-label">Obtenção do título de especialista</span>
                                 <span class="spec-modal-value">${howToText}</span>
                             </div>` : ''}`;
                             })()}
