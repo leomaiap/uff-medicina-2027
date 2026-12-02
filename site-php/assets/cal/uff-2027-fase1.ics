@@ -10,7 +10,7 @@ DTSTART:20270131T103000Z
 DTEND:20270131T160000Z
 SUMMARY:UFF Medicina 2027 - 1ª Etapa: Prova Escrita Presencial
 LOCATION:Faculdade de Medicina da UFF - Rua Ataíde Parreiras\, 100\, Niterói/RJ
-DESCRIPTION:Edital Unificado CMM 01/2026: Prova escrita em 31/01/2027 (abertura dos portões às 07:30 e fechamento às 09:00\; aplicação das 10:00 às 13:00\, exceto Radiologia e Radiologia e Diagnóstico por Imagem do Tórax\, com 1h de prova). Resultado em 04/02\, recursos até 05/02 e convocação em 12/02/2027.
+DESCRIPTION:Edital Unificado CMM 01/2026: Prova escrita em 31/01/2027 (abertura dos portões às 07:30h\, fechamento às 09:00h e horário de aplicação das 10:00h às 13:00h\, exceto Radiologia e Radiologia e Diagnóstico por Imagem do Tórax\, com 1h de prova). Resultado em 04/02\, recursos até 05/02 e convocação em 12/02/2027.
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D

@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "4.3",
                 "q": "Qual é o horário de realização das provas?",
-                "a": "As provas serão realizadas no dia 31 de janeiro de 2027 (domingo). Os portões serão fechados impreterivelmente às 09:00, sendo recomendado o comparecimento ao local de prova às 08:00. Não será permitido o ingresso de candidatos após o fechamento dos portões."
+                "a": "As provas serão realizadas no dia 31 de janeiro de 2027 (domingo). Os portões serão fechados impreterivelmente às 09:00h, sendo recomendado o comparecimento ao local de prova às 08:00h. Não será permitido o ingresso de candidatos após o fechamento dos portões."
             },
             {
                 "num": "4.4",

@@ -10,9 +10,9 @@ DTSTART:20270101T140000Z
 DTEND:20270101T150000Z
 SUMMARY:UFF Medicina 2027 - Abertura das Inscrições (PASSUFF)
 LOCATION:PASSUFF (https://app.uff.br/pasuff)
-DESCRIPTION:Minuta CMM 01/2026: inscrições de 01/01/2027 (11:00) a 22/01/2
- 027 (16:00) exclusivamente no PASSUFF\, com taxa de R$ 400\,00 paga no CPF 
- do candidato. Homologação e salas em 26/01/2027 (17:00).
+DESCRIPTION:Minuta CMM 01/2026: inscrições de 01/01/2027 (11:00h) a 22/01/2
+ 027 (16:00h) exclusivamente no PASSUFF\, com taxa de R$ 400\,00 paga no CPF 
+ do candidato. Homologação e salas em 26/01/2027 (17:00h).
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
