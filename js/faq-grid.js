@@ -53,12 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
     {
         "num": "02",
         "title": "Inscrições e isenção",
-        "teaser": "PASSUFF, múltiplos cursos, formandos, isenção e devolução de taxa",
+        "teaser": "PASUFF, múltiplos cursos, formandos, isenção e devolução de taxa",
         "items": [
             {
                 "num": "2.1",
                 "q": "Como faço minha inscrição?",
-                "a": "A inscrição e o pagamento de taxas deverão ser realizados exclusivamente pelo <a href=\"https://app.uff.br/pasuff\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">PASSUFF (app.uff.br/pasuff) ↗</a>"
+                "a": "A inscrição e o pagamento de taxas deverão ser realizados exclusivamente pelo <a href=\"https://app.uff.br/pasuff\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">PASUFF (app.uff.br/pasuff) ↗</a>"
             },
             {
                 "num": "2.2",

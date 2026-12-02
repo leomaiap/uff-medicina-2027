@@ -28,15 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 until: '2027-01-01T11:00:00-03:00',
                 target: '2027-01-01T11:00:00-03:00',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
-                title: 'Abertura das Inscrições (PASSUFF)',
-                desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11:00h)</strong> a <strong class="text-white">22/01/2027 (16:00h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
+                title: 'Abertura das Inscrições (PASUFF)',
+                desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11:00h)</strong> a <strong class="text-white">22/01/2027 (16:00h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
             },
             {
                 until: '2027-01-22T16:00:00-03:00',
                 target: '2027-01-22T16:00:00-03:00',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Período de Inscrições e Pagamento',
-                desc: 'Inscrições abertas no <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16:00h)</strong>.'
+                desc: 'Inscrições abertas no <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16:00h)</strong>.'
             },
             {
                 until: '2027-01-26T17:00:00-03:00',
@@ -258,9 +258,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     ics: 'assets/cal/uff-2027-isencao.ics'
                 },
                 inscricoes: {
-                    title: 'UFF Medicina 2027 — Abertura das Inscrições (PASSUFF)',
-                    location: 'PASSUFF (https://app.uff.br/pasuff)',
-                    details: 'Edital Unificado CMM 01/2026: inscrições de 01/01/2027 (11:00h) a 22/01/2027 (16:00h) exclusivamente no PASSUFF, com taxa de R$ 400,00 paga no CPF do candidato. Homologação e salas em 26/01/2027 (17:00h).',
+                    title: 'UFF Medicina 2027 — Abertura das Inscrições (PASUFF)',
+                    location: 'PASUFF (https://app.uff.br/pasuff)',
+                    details: 'Edital Unificado CMM 01/2026: inscrições de 01/01/2027 (11:00h) a 22/01/2027 (16:00h) exclusivamente no PASUFF, com taxa de R$ 400,00 paga no CPF do candidato. Homologação e salas em 26/01/2027 (17:00h).',
                     startUtc: '20270101T140000Z',
                     endUtc: '20270101T150000Z',
                     startIso: '2027-01-01T11:00:00-03:00',
