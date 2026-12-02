@@ -246,7 +246,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="spec-card-number">${realIndex + 1}</span>
                         ${spec.seal ? `
                         <div class="spec-card-seal" title="${spec.seal.label}">
-                            <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="spec-card-seal-img" loading="eager" decoding="async">
+                            <span class="holo-seal-wrap spec-card-seal-wrap">
+                                <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="spec-card-seal-img holo-seal-img" loading="eager" decoding="async">
+                                <span class="holo-seal-foil" style="-webkit-mask-image:url('${spec.seal.src}');mask-image:url('${spec.seal.src}')" aria-hidden="true"></span>
+                            </span>
                         </div>` : ''}
                         <div class="spec-card-img-wrap">
                             <img data-src="${spec.image}"
@@ -1035,8 +1038,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
 
                         ${spec.seal ? `
-                        <a href="${spec.seal.url}" target="_blank" rel="noopener noreferrer" class="modal-seal-banner">
-                            <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="modal-seal-img">
+                        <a href="${spec.seal.url}" target="_blank" rel="noopener noreferrer" class="modal-seal-banner holo-card" data-holo-tilt>
+                            <span class="holo-card-sheen" aria-hidden="true"></span>
+                            <span class="holo-seal-wrap modal-seal-wrap">
+                                <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="modal-seal-img holo-seal-img">
+                                <span class="holo-seal-foil" style="-webkit-mask-image:url('${spec.seal.src}');mask-image:url('${spec.seal.src}')" aria-hidden="true"></span>
+                            </span>
                             <div class="modal-seal-text">
                                 <span class="modal-seal-eyebrow">${spec.seal.eyebrow || 'Reconhecimento oficial'}</span>
                                 <strong class="modal-seal-title">${spec.seal.title || spec.seal.label}</strong>

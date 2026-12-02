@@ -383,4 +383,80 @@ document.addEventListener("DOMContentLoaded", () => {
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') closeAllCalMenus();
             });
+
+            // -----------------------------------------------------------------
+            // PRISM RAINBOW FOIL — Controller leve (CSS vars + GPU, zero WebGL)
+            // -----------------------------------------------------------------
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reducedMotion) {
+                const HOLO_SELECTOR = '.modal-seal-banner[data-holo-tilt], .spec-card, .site-footer-society-item';
+                let activeHoloHost = null;
+                let pendingEvent = null;
+                let pointerRaf = 0;
+
+                const clearHoloHost = (host) => {
+                    if (!host) return;
+                    host.classList.remove('is-holo-active');
+                    host.style.setProperty('--holo-rx', '0deg');
+                    host.style.setProperty('--holo-ry', '0deg');
+                };
+
+                const flushPointer = () => {
+                    pointerRaf = 0;
+                    const e = pendingEvent;
+                    if (!e) return;
+                    const host = e.target && e.target.closest ? e.target.closest(HOLO_SELECTOR) : null;
+                    if (activeHoloHost && activeHoloHost !== host) {
+                        clearHoloHost(activeHoloHost);
+                    }
+                    activeHoloHost = host;
+                    if (!host) return;
+
+                    const rect = host.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                    const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+                    const xPct = (nx * 100).toFixed(1) + '%';
+                    const yPct = (ny * 100).toFixed(1) + '%';
+                    const posPct = ((nx * 72) + (ny * 28)).toFixed(1) + '%';
+
+                    host.classList.add('is-holo-active');
+                    host.style.setProperty('--holo-x', xPct);
+                    host.style.setProperty('--holo-y', yPct);
+                    host.style.setProperty('--holo-p', posPct);
+
+                    if (host.hasAttribute('data-holo-tilt')) {
+                        const ry = ((nx - 0.5) * 9).toFixed(2) + 'deg';
+                        const rx = ((0.5 - ny) * 7).toFixed(2) + 'deg';
+                        host.style.setProperty('--holo-rx', rx);
+                        host.style.setProperty('--holo-ry', ry);
+                    }
+                };
+
+                document.addEventListener('pointermove', (e) => {
+                    pendingEvent = e;
+                    if (!pointerRaf) pointerRaf = requestAnimationFrame(flushPointer);
+                }, { passive: true });
+
+                document.addEventListener('pointerout', (e) => {
+                    if (!activeHoloHost) return;
+                    const next = e.relatedTarget;
+                    if (!next || !activeHoloHost.contains(next)) {
+                        clearHoloHost(activeHoloHost);
+                        activeHoloHost = null;
+                    }
+                }, { passive: true });
+
+                // Brilho sutil vinculado ao scroll (especialmente útil em smartphones)
+                let scrollRaf = 0;
+                const updateScrollFoil = () => {
+                    scrollRaf = 0;
+                    const shift = ((window.scrollY * 0.085) % 100).toFixed(1) + '%';
+                    document.documentElement.style.setProperty('--holo-scroll-shift', shift);
+                };
+                window.addEventListener('scroll', () => {
+                    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollFoil);
+                }, { passive: true });
+            }
 });
