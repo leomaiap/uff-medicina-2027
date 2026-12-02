@@ -2321,3 +2321,96 @@
                 margin: 0;
             }
         }
+
+        /* Rodapé — Faixa oficial das sociedades médicas com referências */
+        .site-footer-societies {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+            padding: 1.45rem 0 0.35rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .site-footer-societies-head {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            text-align: center;
+        }
+        .site-footer-societies .site-footer-recognition-label {
+            white-space: normal;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: rgba(226, 232, 240, 0.8);
+            letter-spacing: 0.01em;
+        }
+        .site-footer-societies-note {
+            font-size: 0.69rem;
+            color: rgba(203, 213, 225, 0.5);
+            line-height: 1.35;
+        }
+        .site-footer-societies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.15rem 0.75rem;
+            align-items: start;
+        }
+        .site-footer-society-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.48rem;
+            padding: 0.35rem 0.25rem;
+            text-decoration: none;
+            opacity: 0.82;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .site-footer-society-item:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+        .site-footer-society-logo {
+            height: 2.55rem;
+            width: auto;
+            max-width: 4.6rem;
+            object-fit: contain;
+            display: block;
+        }
+        .site-footer-society-logo--wide {
+            height: 2.05rem;
+            max-width: 6.2rem;
+            margin: 0.25rem 0;
+        }
+        .site-footer-society-ref {
+            font-size: 0.67rem;
+            font-weight: 500;
+            line-height: 1.25;
+            color: rgba(203, 213, 225, 0.68);
+            text-align: center;
+            transition: color 0.2s ease;
+        }
+        .site-footer-society-item:hover .site-footer-society-ref {
+            color: #FFFFFF;
+        }
+        @media (min-width: 640px) {
+            .site-footer-societies-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 1.25rem 1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .site-footer-societies-head {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: baseline;
+                text-align: left;
+            }
+        }
+        @media (min-width: 1200px) {
+            .site-footer-societies-grid {
+                grid-template-columns: repeat(8, minmax(0, 1fr));
+                gap: 1rem 0.65rem;
+            }
+        }

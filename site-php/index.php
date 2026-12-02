@@ -763,7 +763,49 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 </div>
             </div>
 
-            <!-- Nota Institucional + Reconhecimento específico do curso de Cardiologia -->
+            <!-- Sociedades Médicas (Cursos Credenciados ou Reconhecidos) -->
+            <div class="site-footer-societies" aria-label="Sociedades médicas com cursos credenciados ou reconhecidos">
+                <div class="site-footer-societies-head">
+                    <span class="site-footer-recognition-label">Cursos credenciados ou reconhecidos pelas sociedades oficiais</span>
+                    <span class="site-footer-societies-note">Informações prestadas pelas respectivas coordenações dos cursos.</span>
+                </div>
+                <div class="site-footer-societies-grid">
+                    <a href="https://www.sbahq.org/centro_ensino/centros-de-ensino-e-treinamento/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Anestesiologia — Credenciado pela Sociedade Brasileira de Anestesiologia (SBA)">
+                        <img src="assets/img/selo-sba.png" alt="Sociedade Brasileira de Anestesiologia (SBA)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Anestesiologia · SBA</span>
+                    </a>
+                    <a href="https://www.portal.cardiol.br/credenciamento?tab=Credenciamento+Provis%C3%B3rio" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Cardiologia — Credenciado pela Sociedade Brasileira de Cardiologia (SBC)">
+                        <img src="assets/img/selo-sbc.png" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Cardiologia · SBC</span>
+                    </a>
+                    <a href="https://www.sbd.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Dermatologia — Credenciado pela Sociedade Brasileira de Dermatologia (SBD)">
+                        <img src="assets/img/selo-sbd.png" alt="Sociedade Brasileira de Dermatologia (SBD)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Dermatologia · SBD</span>
+                    </a>
+                    <a href="https://www.fbg.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Gastroenterologia — Reconhecido pela Federação Brasileira de Gastroenterologia (FBG)">
+                        <img src="assets/img/selo-fbg.png" alt="Federação Brasileira de Gastroenterologia (FBG)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Gastroenterologia · FBG</span>
+                    </a>
+                    <a href="https://sbgg.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Gerontologia e Geriatria — Credenciado pela Sociedade Brasileira de Geriatria e Gerontologia (SBGG)">
+                        <img src="assets/img/selo-sbgg.png" alt="Sociedade Brasileira de Geriatria e Gerontologia (SBGG)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Gerontologia · SBGG</span>
+                    </a>
+                    <a href="https://abneuro.org.br/institucional/residencias-medicas-e-especializacoes/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Neurologia — Credenciado pela Academia Brasileira de Neurologia (ABN)">
+                        <img src="assets/img/selo-abn.png" alt="Academia Brasileira de Neurologia (ABN)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Neurologia · ABN</span>
+                    </a>
+                    <a href="https://aborlccf.org.br/residencia-e-treinamento/servicos-credenciados/editais-residencia/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Otorrinolaringologia — Credenciado pela ABORL-CCF">
+                        <img src="assets/img/selo-aborl-ccf.png" alt="Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Otorrino · ABORL-CCF</span>
+                    </a>
+                    <a href="https://cbr.org.br/cbr-formacao/credenciamentos/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Radiologia — Credenciado pelo Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)">
+                        <img src="assets/img/selo-cbr.png" alt="Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
+                        <span class="site-footer-society-ref">Radiologia · CBR</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Nota Institucional -->
             <div class="site-footer-subrow">
                 <p class="site-footer-disclaimer" data-mode-only="waiting">
                     As informações desta página seguem a Minuta do Edital Unificado CMM Nº 01/2026 (Turmas 2027), aguardando publicação definitiva no Portal de Editais da UFF, e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
@@ -773,17 +815,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     As regras, vagas, datas e critérios desta página resumem o Edital Unificado CMM Nº 01/2026 (Turmas 2027) e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
                     <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Edital Oficial (UFF)</a>
                 </p>
-
-                <div class="site-footer-recognition">
-                    <span class="site-footer-recognition-label">Curso de Cardiologia reconhecido pela</span>
-                    <a href="https://www.portal.cardiol.br/credenciamento?tab=Credenciamento+Provis%C3%B3rio"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Consultar credenciamento do curso de Cardiologia no portal da SBC"
-                       class="site-footer-logo-link">
-                        <img src="assets/img/logo-sbc-white.svg" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-logo-sbc" loading="lazy" decoding="async">
-                    </a>
-                </div>
             </div>
 
         </div>

@@ -596,7 +596,7 @@
                 revalidacao: 'Não listado entre os cursos com exigência de revalidação no Item 1.4 na matrícula.',
                 schedule: 'Semanal • Presencial seg a sex (08:00h às 18:00h) e sábado (08:00h às 12:00h)',
                 credenciado: 'em_processo',
-                credenciamentoStatus: 'Curso em processo de reconhecimento pela Sociedade Brasileira de Pneumologia e Tisiologia (SBPT) — a confirmar.',
+                credenciamentoStatus: 'Curso em processo de reconhecimento pela Sociedade Brasileira de Pneumologia e Tisiologia (SBPT).',
                 comoCredenciar: '',
                 image: 'assets/img/especialidades/pneumologia.webp',
                 rgb: '14, 86, 108',

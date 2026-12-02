@@ -493,7 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 srListEl.innerHTML = specialties.map((spec, index) => {
                     const isPending = spec.credenciado === 'em_processo';
                     const isCred = !isPending && Boolean(spec.credenciado || spec.seal);
-                    const credText = isPending ? 'Em processo (a confirmar)' : (isCred ? 'Sim' : 'Não');
+                    const credText = isPending ? 'Em processo de reconhecimento' : (isCred ? 'Sim' : 'Não');
                     return `
                     <li>
                         <strong>${index + 1}. ${spec.title}</strong>: ${spec.vagasShort}. Duração: ${spec.duration} (${spec.hours}). Início: ${spec.inicio}. Credenciado: ${credText}. Pré-requisito: ${spec.prereq}.
