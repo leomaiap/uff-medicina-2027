@@ -484,7 +484,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
             </div>
 
             <div class="holo-seals-grid" id="holo-seals-grid">
-                <button type="button" class="holo-medallion" data-spec-open="anestesiologia" style="--med-rgb: 26, 92, 102; --float-dur: 5.4s; --float-delay: -0.3s;">
+                <button type="button" class="holo-medallion" data-spec-open="anestesiologia" data-base-angle="-24" style="--med-rgb: 56, 232, 185; --med-angle-base: -24deg; --med-x: 28%; --med-y: 38%; --float-dur: 5.4s; --float-delay: -0.3s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -500,7 +500,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="cardiologia" style="--med-rgb: 112, 24, 42; --float-dur: 6.1s; --float-delay: -2.1s;">
+                <button type="button" class="holo-medallion" data-spec-open="cardiologia" data-base-angle="18" style="--med-rgb: 236, 98, 154; --med-angle-base: 18deg; --med-x: 68%; --med-y: 32%; --float-dur: 6.1s; --float-delay: -2.1s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -516,7 +516,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="dermatologia" style="--med-rgb: 128, 78, 46; --float-dur: 5.8s; --float-delay: -1.2s;">
+                <button type="button" class="holo-medallion" data-spec-open="dermatologia" data-base-angle="54" style="--med-rgb: 255, 198, 128; --med-angle-base: 54deg; --med-x: 34%; --med-y: 66%; --float-dur: 5.8s; --float-delay: -1.2s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -532,7 +532,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="gastroenterologia" style="--med-rgb: 106, 52, 26; --float-dur: 6.4s; --float-delay: -3.4s;">
+                <button type="button" class="holo-medallion" data-spec-open="gastroenterologia" data-base-angle="-62" style="--med-rgb: 255, 160, 122; --med-angle-base: -62deg; --med-x: 62%; --med-y: 44%; --float-dur: 6.4s; --float-delay: -3.4s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -548,7 +548,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="gerontologia" style="--med-rgb: 122, 74, 38; --float-dur: 5.9s; --float-delay: -2.8s;">
+                <button type="button" class="holo-medallion" data-spec-open="gerontologia" data-base-angle="32" style="--med-rgb: 240, 214, 152; --med-angle-base: 32deg; --med-x: 30%; --med-y: 34%; --float-dur: 5.9s; --float-delay: -2.8s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -564,7 +564,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="neurologia" style="--med-rgb: 62, 30, 114; --float-dur: 5.3s; --float-delay: -0.9s;">
+                <button type="button" class="holo-medallion" data-spec-open="neurologia" data-base-angle="-12" style="--med-rgb: 158, 114, 255; --med-angle-base: -12deg; --med-x: 66%; --med-y: 36%; --float-dur: 5.3s; --float-delay: -0.9s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -580,7 +580,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="otorrinolaringologia" style="--med-rgb: 116, 68, 32; --float-dur: 6.5s; --float-delay: -4.0s;">
+                <button type="button" class="holo-medallion" data-spec-open="otorrinolaringologia" data-base-angle="70" style="--med-rgb: 110, 231, 183; --med-angle-base: 70deg; --med-x: 32%; --med-y: 56%; --float-dur: 6.5s; --float-delay: -4.0s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>
@@ -596,7 +596,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
 
-                <button type="button" class="holo-medallion" data-spec-open="radiologia" style="--med-rgb: 18, 68, 122; --float-dur: 5.6s; --float-delay: -1.7s;">
+                <button type="button" class="holo-medallion" data-spec-open="radiologia" data-base-angle="-44" style="--med-rgb: 56, 189, 248; --med-angle-base: -44deg; --med-x: 70%; --med-y: 34%; --float-dur: 5.6s; --float-delay: -1.7s;">
                     <span class="holo-medallion-float">
                         <span class="holo-medallion-disc">
                             <span class="holo-medallion-prism" aria-hidden="true"></span>

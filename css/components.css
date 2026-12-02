@@ -2637,11 +2637,12 @@
         .holo-medallion {
             --med-rx: 0deg;
             --med-ry: 0deg;
-            --med-x: 34%;
-            --med-y: 28%;
-            --med-angle: 128deg;
+            --med-x: 28%;
+            --med-y: 38%;
+            --med-angle-base: -24deg;
+            --med-angle: var(--med-angle-base);
             --med-sh-x: 0px;
-            --med-sh-y: 16px;
+            --med-sh-y: 18px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -2678,10 +2679,11 @@
             animation-play-state: paused;
         }
 
+        /* Disco base: superfície metálica de CD com asas de difração ancoradas no centro (50% 50%) */
         .holo-medallion-disc {
             position: relative;
-            width: 126px;
-            height: 126px;
+            width: 128px;
+            height: 128px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -2692,41 +2694,61 @@
             transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
             will-change: transform;
             background:
-                radial-gradient(
-                    circle at var(--med-x) var(--med-y),
-                    rgba(255, 255, 255, 0.24) 0%,
-                    rgba(var(--med-rgb, 16, 85, 65), 0.72) 48%,
-                    rgba(8, 18, 22, 0.94) 100%
+                conic-gradient(
+                    from var(--med-angle) at 50% 50%,
+                    #151b22 0deg,
+                    #0f473e 18deg,
+                    #2ce8b5 34deg,
+                    #dffb8f 46deg,
+                    #ff9c98 58deg,
+                    #fff1ea 71deg,
+                    #b7d8ff 84deg,
+                    #7338e8 100deg,
+                    #1b1038 118deg,
+                    #161b21 142deg,
+                    #42352c 166deg,
+                    #c8beb2 186deg,
+                    #e9e4dc 200deg,
+                    #5be4b9 218deg,
+                    #24a8f2 236deg,
+                    #5c4cf0 252deg,
+                    #a838e8 268deg,
+                    #ec589a 282deg,
+                    #27172b 300deg,
+                    #112f38 330deg,
+                    #151b22 360deg
                 );
             box-shadow:
-                var(--med-sh-x) var(--med-sh-y) 34px -10px rgba(0, 0, 0, 0.72),
-                0 0 28px -8px rgba(var(--med-rgb, 52, 211, 153), 0.55),
-                inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
-                inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+                var(--med-sh-x) var(--med-sh-y) 36px -10px rgba(0, 0, 0, 0.78),
+                0 0 26px -10px rgba(var(--med-rgb, 148, 226, 213), 0.45),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.72),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.65),
+                0 0 0 1px rgba(255, 255, 255, 0.24);
         }
         @media (min-width: 640px) {
             .holo-medallion-disc {
-                width: 142px;
-                height: 142px;
+                width: 144px;
+                height: 144px;
             }
         }
         @media (min-width: 1024px) {
             .holo-medallion-disc {
-                width: 154px;
-                height: 154px;
+                width: 158px;
+                height: 158px;
             }
         }
         .holo-medallion.is-tilting .holo-medallion-disc,
         .holo-medallion:hover .holo-medallion-disc {
-            transform: perspective(760px) rotateX(var(--med-rx)) rotateY(var(--med-ry)) scale(1.06);
+            transform: perspective(760px) rotateX(var(--med-rx)) rotateY(var(--med-ry)) scale(1.07);
             box-shadow:
-                var(--med-sh-x) var(--med-sh-y) 42px -10px rgba(0, 0, 0, 0.8),
-                0 0 38px -6px rgba(var(--med-rgb, 52, 211, 153), 0.75),
-                inset 0 2px 3px rgba(255, 255, 255, 0.72),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.58);
+                var(--med-sh-x) var(--med-sh-y) 44px -10px rgba(0, 0, 0, 0.85),
+                0 0 38px -8px rgba(var(--med-rgb, 148, 226, 213), 0.72),
+                inset 0 2px 3px rgba(255, 255, 255, 0.88),
+                inset 0 -3px 7px rgba(0, 0, 0, 0.68),
+                0 0 0 1px rgba(255, 255, 255, 0.42);
         }
 
-        /* Camada 1: Difração prismática radial + faixas arco-íris (Prism Rainbow) */
+        /* Camada 1: Lóbulo espectral móvel (rosa-pêssego -> amarelo -> menta -> ciano -> violeta) + contra-difração de CD */
         .holo-medallion-prism {
             position: absolute;
             inset: 0;
@@ -2734,42 +2756,41 @@
             pointer-events: none;
             z-index: 1;
             background-image:
-                conic-gradient(
-                    from var(--med-angle) at var(--med-x) var(--med-y),
-                    rgba(248, 250, 252, 0.42) 0deg,
-                    rgba(192, 132, 252, 0.58) 46deg,
-                    rgba(56, 189, 248, 0.62) 102deg,
-                    rgba(52, 211, 153, 0.56) 156deg,
-                    rgba(253, 230, 138, 0.62) 212deg,
-                    rgba(251, 113, 133, 0.58) 268deg,
-                    rgba(167, 139, 250, 0.56) 320deg,
-                    rgba(248, 250, 252, 0.42) 360deg
+                radial-gradient(
+                    ellipse 64% 52% at var(--med-x) var(--med-y),
+                    rgba(255, 214, 206, 0.88) 0%,
+                    rgba(255, 240, 174, 0.66) 24%,
+                    rgba(98, 255, 198, 0.50) 45%,
+                    rgba(72, 196, 255, 0.36) 64%,
+                    rgba(142, 92, 255, 0.18) 78%,
+                    rgba(0, 0, 0, 0) 92%
                 ),
-                linear-gradient(
-                    120deg,
-                    transparent 12%,
-                    rgba(192, 132, 252, 0.48) 28%,
-                    rgba(56, 189, 248, 0.52) 40%,
-                    rgba(52, 211, 153, 0.46) 52%,
-                    rgba(253, 230, 138, 0.52) 64%,
-                    rgba(251, 113, 133, 0.48) 76%,
-                    transparent 90%
+                conic-gradient(
+                    from calc(var(--med-angle) * -0.55 + 48deg) at 50% 50%,
+                    rgba(255, 255, 255, 0.04) 0deg,
+                    rgba(56, 215, 255, 0.42) 38deg,
+                    rgba(255, 168, 176, 0.48) 76deg,
+                    rgba(255, 252, 240, 0.56) 100deg,
+                    rgba(124, 255, 196, 0.34) 128deg,
+                    rgba(18, 22, 32, 0.35) 175deg,
+                    rgba(186, 130, 255, 0.44) 225deg,
+                    rgba(255, 238, 224, 0.48) 262deg,
+                    rgba(36, 172, 245, 0.38) 304deg,
+                    rgba(255, 255, 255, 0.04) 360deg
                 );
-            background-size: 100% 100%, 260% 260%;
-            background-position: center, calc(var(--med-x) + var(--holo-scroll-shift, 0%)) var(--med-y);
             mix-blend-mode: color-dodge;
-            opacity: 0.52;
-            transition: opacity 0.28s ease;
+            opacity: 0.64;
+            transition: opacity 0.25s ease;
         }
         .holo-seals-section.is-gyro-active .holo-medallion-prism {
-            opacity: 0.76;
+            opacity: 0.82;
         }
         .holo-medallion.is-tilting .holo-medallion-prism,
         .holo-medallion:hover .holo-medallion-prism {
-            opacity: 0.88;
+            opacity: 0.94;
         }
 
-        /* Camada 2: Micro-ranhuras concêntricas e lineares de difração (120°) */
+        /* Camada 2: Granulado metálico + micro-riscos de foil físico + trilhas concêntricas de CD */
         .holo-medallion-grooves {
             position: absolute;
             inset: 0;
@@ -2777,59 +2798,72 @@
             pointer-events: none;
             z-index: 2;
             background-image:
+                url('../assets/img/holo-cd-grain.webp'),
                 repeating-radial-gradient(
-                    circle at center,
-                    rgba(255, 255, 255, 0.12) 0px,
-                    rgba(255, 255, 255, 0.12) 1px,
-                    transparent 1px,
-                    transparent 4px
-                ),
-                repeating-linear-gradient(
-                    120deg,
-                    rgba(255, 255, 255, 0.08) 0px,
-                    rgba(255, 255, 255, 0.08) 1px,
-                    transparent 1px,
-                    transparent 3px
+                    circle at 50% 50%,
+                    rgba(255, 255, 255, 0.14) 0px,
+                    rgba(255, 255, 255, 0.14) 0.75px,
+                    rgba(0, 0, 0, 0.14) 0.75px,
+                    rgba(0, 0, 0, 0.14) 2.25px
                 );
+            background-size: 158px 158px, 100% 100%;
+            background-position: center, center;
             mix-blend-mode: overlay;
-            opacity: 0.72;
+            opacity: 0.86;
         }
 
-        /* Camada 3: Reflexo especular da fonte de luz */
+        /* Camada 3: Brilho especular de luz + anel central discreto de disco óptico (CD) + micro-reflexo granulado */
         .holo-medallion-glare {
             position: absolute;
             inset: 0;
             border-radius: 50%;
             pointer-events: none;
             z-index: 3;
-            background:
+            background-image:
                 radial-gradient(
-                    circle 92px at var(--med-x) var(--med-y),
-                    rgba(255, 255, 255, 0.68) 0%,
-                    rgba(255, 250, 236, 0.24) 36%,
-                    rgba(255, 255, 255, 0) 72%
-                );
-            mix-blend-mode: screen;
-            opacity: 0.7;
+                    circle 96px at var(--med-x) var(--med-y),
+                    rgba(255, 255, 255, 0.52) 0%,
+                    rgba(255, 244, 236, 0.20) 38%,
+                    rgba(255, 255, 255, 0) 74%
+                ),
+                radial-gradient(
+                    circle at 50% 50%,
+                    rgba(12, 16, 22, 0.24) 0%,
+                    rgba(12, 16, 22, 0.16) 13%,
+                    rgba(255, 255, 255, 0.24) 14%,
+                    rgba(255, 255, 255, 0.08) 16%,
+                    rgba(0, 0, 0, 0) 20%,
+                    rgba(0, 0, 0, 0) 88%,
+                    rgba(255, 255, 255, 0.14) 96%,
+                    rgba(0, 0, 0, 0.32) 100%
+                ),
+                url('../assets/img/holo-cd-grain.webp');
+            background-size: 100% 100%, 100% 100%, 146px 146px;
+            background-position: center, center, calc(var(--med-x) * 0.25) calc(var(--med-y) * 0.25);
+            mix-blend-mode: soft-light;
+            opacity: 0.85;
             transition: opacity 0.25s ease;
         }
+        .holo-seals-section.is-gyro-active .holo-medallion-glare,
         .holo-medallion.is-tilting .holo-medallion-glare,
         .holo-medallion:hover .holo-medallion-glare {
-            opacity: 0.96;
+            opacity: 1;
         }
 
-        /* Camada 4: Aro metálico chanfrado duplo de autenticidade */
+        /* Camada 4: Borda metálica chanfrada dupla de CD / selo de autenticidade */
         .holo-medallion-ring {
             position: absolute;
-            inset: 6px;
+            inset: 5px;
             border-radius: 50%;
             pointer-events: none;
             z-index: 4;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            box-shadow:
+                inset 0 0 10px rgba(255, 255, 255, 0.16),
+                0 0 0 1px rgba(0, 0, 0, 0.26);
         }
 
-        /* Camada 5: Logo oficial em relevo 3D flutuando sobre o disco */
+        /* Camada 5: Logo oficial em relevo 3D com alto contraste sobre o CD holográfico */
         .holo-medallion-logo {
             position: relative;
             z-index: 5;
@@ -2839,8 +2873,11 @@
             max-height: 60%;
             object-fit: contain;
             display: block;
-            transform: translateZ(18px);
-            filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
+            transform: translateZ(20px);
+            filter:
+                drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88))
+                drop-shadow(0 0 12px rgba(0, 0, 0, 0.62))
+                drop-shadow(0 0 1px rgba(0, 0, 0, 0.92));
             pointer-events: none;
         }
         .holo-medallion-logo--wide {

@@ -483,13 +483,14 @@ document.addEventListener("DOMContentLoaded", () => {
                         const cy = Math.max(0, Math.min(1, ny));
                         const dx = (cx - 0.5) * 2; // -1 .. 1
                         const dy = (cy - 0.5) * 2; // -1 .. 1
+                        const baseAngle = parseFloat(el.getAttribute('data-base-angle') || '-24');
                         const ry = (dx * maxTilt).toFixed(2) + 'deg';
                         const rx = (-dy * maxTilt).toFixed(2) + 'deg';
-                        const angle = (120 + dx * 85 + dy * 55).toFixed(1) + 'deg';
+                        const angle = (baseAngle + dx * 115 + dy * 78).toFixed(1) + 'deg';
                         const bgX = (cx * 100).toFixed(1) + '%';
                         const bgY = (cy * 100).toFixed(1) + '%';
-                        const shX = (-dx * 12).toFixed(1) + 'px';
-                        const shY = (16 - dy * 10).toFixed(1) + 'px';
+                        const shX = (-dx * 14).toFixed(1) + 'px';
+                        const shY = (18 - dy * 11).toFixed(1) + 'px';
 
                         el.style.setProperty('--med-rx', rx);
                         el.style.setProperty('--med-ry', ry);
@@ -501,14 +502,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     };
 
                     const resetMedallion = (el) => {
+                        const baseAngle = el.getAttribute('data-base-angle') || '-24';
                         el.classList.remove('is-tilting');
                         el.style.setProperty('--med-rx', '0deg');
                         el.style.setProperty('--med-ry', '0deg');
-                        el.style.setProperty('--med-x', '34%');
-                        el.style.setProperty('--med-y', '28%');
-                        el.style.setProperty('--med-angle', '128deg');
+                        el.style.setProperty('--med-angle', baseAngle + 'deg');
                         el.style.setProperty('--med-sh-x', '0px');
-                        el.style.setProperty('--med-sh-y', '16px');
+                        el.style.setProperty('--med-sh-y', '18px');
                     };
 
                     // 1) Desktop: onda interativa de luz em toda a seção + tilt forte no selo sob o cursor
