@@ -29,14 +29,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-01-01T11:00:00-03:00',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
                 title: 'Abertura das Inscrições (PASSUFF)',
-                desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11h)</strong> a <strong class="text-white">22/01/2027 (16h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
+                desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11:00)</strong> a <strong class="text-white">22/01/2027 (16:00)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
             },
             {
                 until: '2027-01-22T16:00:00-03:00',
                 target: '2027-01-22T16:00:00-03:00',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Período de Inscrições e Pagamento',
-                desc: 'Inscrições abertas no <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16h)</strong>.'
+                desc: 'Inscrições abertas no <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16:00)</strong>.'
             },
             {
                 until: '2027-01-26T17:00:00-03:00',
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-01-31T07:30:00-03:00',
                 eyebrow: 'Próxima etapa · 1ª Etapa',
                 title: 'Prova Escrita Presencial',
-                desc: 'Dia <strong class="text-white">31/01/2027</strong> na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói). Abertura dos portões às <strong class="text-white">7h30</strong> e fechamento às <strong class="text-white">9h</strong>; aplicação das 10h às 13h, exceto Radiologia e Radiologia do Tórax (1h de prova).'
+                desc: 'Dia <strong class="text-white">31/01/2027</strong> na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói). Abertura dos portões às <strong class="text-white">07:30</strong> e fechamento às <strong class="text-white">09:00</strong>; aplicação das 10:00 às 13:00, exceto Radiologia e Radiologia do Tórax (1h de prova).'
             },
             {
                 until: '2027-02-04T17:00:00-03:00',
@@ -78,14 +78,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-02-15T09:00:00-03:00',
                 eyebrow: 'Próxima etapa · 2ª Etapa',
                 title: 'Entrega de Comprovantes',
-                desc: 'Entrega presencial na <strong class="text-white">Secretaria da FacMed UFF</strong>, de <strong class="text-white">15/02</strong> a <strong class="text-white">17/02/2027 (9h às 15h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
+                desc: 'Entrega presencial na <strong class="text-white">Secretaria da FacMed UFF</strong>, de <strong class="text-white">15/02</strong> a <strong class="text-white">17/02/2027 (09:00 às 15:00)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
             },
             {
                 until: '2027-02-17T15:00:00-03:00',
                 target: '2027-02-17T15:00:00-03:00',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: '2ª Etapa: Análise Curricular',
-                desc: 'Entrega presencial de comprovantes na Secretaria da FacMed UFF aberta até <strong class="text-white">17/02/2027 (15h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
+                desc: 'Entrega presencial de comprovantes na Secretaria da FacMed UFF aberta até <strong class="text-white">17/02/2027 (15:00)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
             },
             {
                 until: '2027-02-25T17:00:00-03:00',
@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 isencao: {
                     title: 'UFF Medicina 2027 — Solicitação de Isenção da Taxa',
                     location: 'concursos.cmm@id.uff.br',
-                    details: 'Edital Unificado CMM 01/2026: envio do formulário assinado via GOV.BR e PDFs (até 5 MB cada) para concursos.cmm@id.uff.br entre 07/12 e 11/12/2026. Resultado em 16/12/2026 (17h).',
+                    details: 'Edital Unificado CMM 01/2026: envio do formulário assinado via GOV.BR e PDFs (até 5 MB cada) para concursos.cmm@id.uff.br entre 07/12 e 11/12/2026. Resultado em 16/12/2026 (17:00).',
                     startUtc: '20261207T120000Z',
                     endUtc: '20261207T210000Z',
                     startIso: '2026-12-07T09:00:00-03:00',
@@ -260,7 +260,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 inscricoes: {
                     title: 'UFF Medicina 2027 — Abertura das Inscrições (PASSUFF)',
                     location: 'PASSUFF (https://app.uff.br/pasuff)',
-                    details: 'Edital Unificado CMM 01/2026: inscrições de 01/01/2027 (11h) a 22/01/2027 (16h) exclusivamente no PASSUFF, com taxa de R$ 400,00 paga no CPF do candidato. Homologação e salas em 26/01/2027 (17h).',
+                    details: 'Edital Unificado CMM 01/2026: inscrições de 01/01/2027 (11:00) a 22/01/2027 (16:00) exclusivamente no PASSUFF, com taxa de R$ 400,00 paga no CPF do candidato. Homologação e salas em 26/01/2027 (17:00).',
                     startUtc: '20270101T140000Z',
                     endUtc: '20270101T150000Z',
                     startIso: '2027-01-01T11:00:00-03:00',
@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fase1: {
                     title: 'UFF Medicina 2027 — 1ª Etapa: Prova Escrita Presencial',
                     location: 'Faculdade de Medicina da UFF - Rua Ataíde Parreiras, 100, Niterói/RJ',
-                    details: 'Edital Unificado CMM 01/2026: Prova escrita em 31/01/2027 (abertura dos portões às 7h30 e fechamento às 9h; aplicação das 10h às 13h, exceto Radiologia e Radiologia e Diagnóstico por Imagem do Tórax, com 1h de prova). Resultado em 04/02, recursos até 05/02 e convocação em 12/02/2027.',
+                    details: 'Edital Unificado CMM 01/2026: Prova escrita em 31/01/2027 (abertura dos portões às 07:30 e fechamento às 09:00; aplicação das 10:00 às 13:00, exceto Radiologia e Radiologia e Diagnóstico por Imagem do Tórax, com 1h de prova). Resultado em 04/02, recursos até 05/02 e convocação em 12/02/2027.',
                     startUtc: '20270131T103000Z',
                     endUtc: '20270131T160000Z',
                     startIso: '2027-01-31T07:30:00-03:00',
@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fase2: {
                     title: 'UFF Medicina 2027 — 2ª Etapa: Entrega de Currículo',
                     location: 'Secretaria da Faculdade de Medicina da UFF, Rua Ataíde Parreiras, 100, Niterói/RJ',
-                    details: 'Edital Unificado CMM 01/2026: entrega presencial de comprovantes na Secretaria da Faculdade de Medicina da UFF de 15/02 a 17/02/2027 (9h às 15h), exceto Anestesiologia, Cardiologia e Pneumologia. Resultado em 25/02 e recursos até 26/02/2027.',
+                    details: 'Edital Unificado CMM 01/2026: entrega presencial de comprovantes na Secretaria da Faculdade de Medicina da UFF de 15/02 a 17/02/2027 (09:00 às 15:00), exceto Anestesiologia, Cardiologia e Pneumologia. Resultado em 25/02 e recursos até 26/02/2027.',
                     startUtc: '20270215T120000Z',
                     endUtc: '20270215T180000Z',
                     startIso: '2027-02-15T09:00:00-03:00',
@@ -290,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 integracao: {
                     title: 'UFF Medicina 2027 — Curso de Integração Obrigatório',
                     location: 'Faculdade de Medicina da UFF, Niterói/RJ',
-                    details: 'Edital Unificado CMM 01/2026: Resultado final em 01/03 (13h), pré-matrícula no CANDIDATURAPOS de 01/03 a 04/03 (RG ou CIN; CNH não aceita), Curso de Integração obrigatório em 05/03/2027 e início das aulas a partir de 05/03/2027.',
+                    details: 'Edital Unificado CMM 01/2026: Resultado final em 01/03 (13:00), pré-matrícula no CANDIDATURAPOS de 01/03 a 04/03 (RG ou CIN; CNH não aceita), Curso de Integração obrigatório em 05/03/2027 e início das aulas a partir de 05/03/2027.',
                     startUtc: '20270305T120000Z',
                     endUtc: '20270305T150000Z',
                     startIso: '2027-03-05T09:00:00-03:00',

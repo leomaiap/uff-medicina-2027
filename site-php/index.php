@@ -535,10 +535,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                      data-step-end="2027-01-26T23:59:59-03:00">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
                     <div class="timeline-step-card">
-                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">01/01 (11h) a 22/01/2027 (16h)</span>
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">01/01 (11:00) a 22/01/2027 (16:00)</span>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">Período de Inscrições e Pagamento (PASSUFF)</h4>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                            Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16h de 22/01/2027 pelo portal <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>.
+                            Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16:00 de 22/01/2027 pelo portal <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors font-semibold">PASSUFF (app.uff.br/pasuff) ↗</a>.
                         </p>
                         <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 max-w-2xl leading-relaxed">
                             Orientações de como fazer o pagamento: <span class="text-slate-300 italic">a implementar</span>.
@@ -556,10 +556,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                      data-step-end="2027-02-12T23:59:59-03:00">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
                     <div class="timeline-step-card">
-                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">31/01/2027 · Abertura dos portões 7h30 · Fechamento 9h · Aplicação 10h–13h</span>
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">31/01/2027 · Abertura dos portões 07:30 · Fechamento 09:00 · Aplicação 10:00–13:00</span>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">1ª Etapa: Prova Escrita Presencial</h4>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                            Na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói). Abertura dos portões às <strong class="text-white">7h30</strong> e fechamento impreterível às <strong class="text-white">9h</strong>. Aplicação das <strong class="text-white">10h às 13h</strong>, exceto <strong class="text-white">Radiologia</strong> e <strong class="text-white">Radiologia e Diagnóstico por Imagem do Tórax</strong> (1h de prova).
+                            Na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói). Abertura dos portões às <strong class="text-white">07:30</strong> e fechamento impreterível às <strong class="text-white">09:00</strong>. Aplicação das <strong class="text-white">10:00 às 13:00</strong>, exceto <strong class="text-white">Radiologia</strong> e <strong class="text-white">Radiologia e Diagnóstico por Imagem do Tórax</strong> (1h de prova).
                         </p>
                         <ul class="timeline-subdates">
                             <li><span class="timeline-subdate">04/02/2027</span><span>Resultado da prova escrita</span></li>
@@ -576,7 +576,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                      data-step-end="2027-02-26T23:59:59-03:00">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
                     <div class="timeline-step-card">
-                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">15/02 a 17/02/2027 · 9h às 15h</span>
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">15/02 a 17/02/2027 · 09:00 às 15:00</span>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">2ª Etapa: Análise Curricular</h4>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
                             Entrega presencial de comprovantes na <strong class="text-white">Secretaria da Faculdade de Medicina da UFF</strong> (Rua Ataíde Parreiras, 100 — Niterói) pelos candidatos habilitados, exceto <strong class="text-white">Anestesiologia</strong>, <strong class="text-white">Cardiologia</strong> e <strong class="text-white">Pneumologia</strong>.
