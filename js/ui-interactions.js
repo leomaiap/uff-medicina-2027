@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-01-31T07:30:00-03:00',
                 eyebrow: 'Próxima etapa · 1ª Etapa',
                 title: 'Prova Escrita Presencial',
-                desc: 'Dia <strong class="text-white">31/01/2027</strong> na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói). Abertura dos portões às <strong class="text-white">7h30</strong>; aplicação das 10h às 13h, exceto Radiologia e Radiologia do Tórax (1h de prova).'
+                desc: 'Dia <strong class="text-white">31/01/2027</strong> na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói). Abertura dos portões às <strong class="text-white">7h30</strong> e fechamento às <strong class="text-white">9h</strong>; aplicação das 10h às 13h, exceto Radiologia e Radiologia do Tórax (1h de prova).'
             },
             {
                 until: '2027-02-04T17:00:00-03:00',
@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fase1: {
                     title: 'UFF Medicina 2027 — 1ª Etapa: Prova Escrita Presencial',
                     location: 'Faculdade de Medicina da UFF - Rua Ataíde Parreiras, 100, Niterói/RJ',
-                    details: 'Edital Unificado CMM 01/2026: Prova escrita em 31/01/2027 (abertura dos portões às 7h30; aplicação das 10h às 13h, exceto Radiologia e Radiologia e Diagnóstico por Imagem do Tórax, com 1h de prova). Resultado em 04/02, recursos até 05/02 e convocação em 12/02/2027.',
+                    details: 'Edital Unificado CMM 01/2026: Prova escrita em 31/01/2027 (abertura dos portões às 7h30 e fechamento às 9h; aplicação das 10h às 13h, exceto Radiologia e Radiologia e Diagnóstico por Imagem do Tórax, com 1h de prova). Resultado em 04/02, recursos até 05/02 e convocação em 12/02/2027.',
                     startUtc: '20270131T103000Z',
                     endUtc: '20270131T160000Z',
                     startIso: '2027-01-31T07:30:00-03:00',
