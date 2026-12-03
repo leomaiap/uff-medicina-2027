@@ -814,7 +814,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             </h3>
                         </div>
                         <p class="push-alerts-desc">
-                            Escolha quais etapas do Edital Unificado 2027 deseja acompanhar. Enviaremos lembretes no celular ou computador quando o prazo começar e quando estiver acabando.
+                            Ative para receber lembretes no celular ou computador quando cada etapa do Edital Unificado 2027 começar e quando o prazo estiver acabando.
                         </p>
                     </div>
 
@@ -824,37 +824,9 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span id="push-subscribe-label">Ativar notificações</span>
                         </button>
                         <button type="button" id="push-unsubscribe-btn" class="push-alerts-unsub" hidden>
-                            Desativar avisos
+                            Não receber mais notificações
                         </button>
                     </div>
-                </div>
-
-                <div class="push-stages-list" role="group" aria-label="Escolha as etapas para receber avisos">
-                    <label class="push-stage-chip">
-                        <input type="checkbox" name="push_stage" value="etapa_isencao" checked>
-                        <span class="push-stage-check" aria-hidden="true"></span>
-                        <span>Isenção <small>07–11/12</small></span>
-                    </label>
-                    <label class="push-stage-chip">
-                        <input type="checkbox" name="push_stage" value="etapa_inscricoes" checked>
-                        <span class="push-stage-check" aria-hidden="true"></span>
-                        <span>Inscrições PASUFF <small>01–22/01</small></span>
-                    </label>
-                    <label class="push-stage-chip">
-                        <input type="checkbox" name="push_stage" value="etapa_prova" checked>
-                        <span class="push-stage-check" aria-hidden="true"></span>
-                        <span>Prova Escrita <small>31/01</small></span>
-                    </label>
-                    <label class="push-stage-chip">
-                        <input type="checkbox" name="push_stage" value="etapa_fase2" checked>
-                        <span class="push-stage-check" aria-hidden="true"></span>
-                        <span>2ª Etapa — Currículo <small>15–17/02</small></span>
-                    </label>
-                    <label class="push-stage-chip">
-                        <input type="checkbox" name="push_stage" value="etapa_matricula" checked>
-                        <span class="push-stage-check" aria-hidden="true"></span>
-                        <span>Resultado e Matrícula <small>01–04/03</small></span>
-                    </label>
                 </div>
 
                 <p id="push-alerts-status" class="push-alerts-status" role="status" aria-live="polite" hidden></p>
