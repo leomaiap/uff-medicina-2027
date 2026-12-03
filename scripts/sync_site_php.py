@@ -31,9 +31,30 @@ HTACCESS_CONTENT = """# UFF Medicina 2027 — Configuração para servidor PHP /
 DirectoryIndex index.php index.html
 Options -Indexes
 
+# Bloqueia acesso direto a arquivos ocultos (.env, .git, .htaccess, etc.)
+<FilesMatch "^\\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
 AddType image/webp .webp
 AddType application/manifest+json .webmanifest
 AddType text/calendar .ics
+
+# Cabeçalhos de segurança HTTP
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://tally.so; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript application/manifest+json image/svg+xml text/calendar
@@ -102,12 +123,25 @@ def collect_referenced_assets():
 GITHUB_PAGES_BASE = 'https://leomaiap.github.io/uff-medicina-2027/'
 
 PHP_BASE_URL_HEADER = """<?php
-$uffProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
-    ? explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]
+$uffRawProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
+    ? strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
     : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
-$uffHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$uffProto = ($uffRawProto === 'https' || $uffRawProto === 'http') ? $uffRawProto : 'https';
+
+// Evita Host Header Injection: prioriza SERVER_NAME configurado no servidor e valida formato estrito
+$uffCandidateHost = trim((string)($_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost'));
+if (!preg_match('/^[a-z0-9.-]+(?::[0-9]{1,5})?$/i', $uffCandidateHost)) {
+    $uffCandidateHost = 'localhost';
+}
+$uffServerPort = (int)($_SERVER['SERVER_PORT'] ?? 0);
+if (strpos($uffCandidateHost, ':') === false && $uffServerPort > 0
+    && !(($uffProto === 'http' && $uffServerPort === 80) || ($uffProto === 'https' && $uffServerPort === 443))) {
+    $uffCandidateHost .= ':' . $uffServerPort;
+}
+
 $uffDir = rtrim(str_replace('\\\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-$uffBaseUrl = trim($uffProto) . '://' . $uffHost . ($uffDir ? $uffDir . '/' : '/');
+$uffDir = preg_replace('/[^a-zA-Z0-9_\\/.\\-]/', '', $uffDir);
+$uffBaseUrl = $uffProto . '://' . $uffCandidateHost . ($uffDir ? $uffDir . '/' : '/');
 $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 ?>
 """

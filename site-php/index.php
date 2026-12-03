@@ -1,10 +1,23 @@
 <?php
-$uffProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
-    ? explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]
+$uffRawProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
+    ? strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
     : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
-$uffHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$uffProto = ($uffRawProto === 'https' || $uffRawProto === 'http') ? $uffRawProto : 'https';
+
+// Evita Host Header Injection: prioriza SERVER_NAME configurado no servidor e valida formato estrito
+$uffCandidateHost = trim((string)($_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost'));
+if (!preg_match('/^[a-z0-9.-]+(?::[0-9]{1,5})?$/i', $uffCandidateHost)) {
+    $uffCandidateHost = 'localhost';
+}
+$uffServerPort = (int)($_SERVER['SERVER_PORT'] ?? 0);
+if (strpos($uffCandidateHost, ':') === false && $uffServerPort > 0
+    && !(($uffProto === 'http' && $uffServerPort === 80) || ($uffProto === 'https' && $uffServerPort === 443))) {
+    $uffCandidateHost .= ':' . $uffServerPort;
+}
+
 $uffDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-$uffBaseUrl = trim($uffProto) . '://' . $uffHost . ($uffDir ? $uffDir . '/' : '/');
+$uffDir = preg_replace('/[^a-zA-Z0-9_\/.\-]/', '', $uffDir);
+$uffBaseUrl = $uffProto . '://' . $uffCandidateHost . ($uffDir ? $uffDir . '/' : '/');
 $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
@@ -90,10 +103,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <link rel="preload" as="image" href="assets/img/medicos-cutout.webp" fetchpriority="high">
     <link rel="preload" as="image" href="assets/img/hero-bg-predio-facmed.webp">
 
-    <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (non-blocking defer) -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (non-blocking defer + SRI) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
     <link rel="stylesheet" href="css/bundle.min.css">

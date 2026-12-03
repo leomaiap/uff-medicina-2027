@@ -8,17 +8,22 @@
          */
         const SITE_CONFIG = window.UFF_SITE_CONFIG || {};
 
+        function isTrustedTallyUrl(parsed) {
+            return parsed.protocol === 'https:' && /(^|\.)tally\.so$/i.test(parsed.hostname);
+        }
+
         function toTallyEmbedUrl(rawUrl, specialtyTitle) {
             if (!rawUrl || typeof rawUrl !== 'string') return '';
             const trimmed = rawUrl.trim();
             if (!trimmed) return '';
             try {
                 const parsed = new URL(trimmed);
+                if (parsed.protocol !== 'https:') return '';
                 // Aceita tanto link de compartilhamento (/r/ID) quanto link direto (/embed/ID)
-                if (parsed.hostname.includes('tally.so') && parsed.pathname.startsWith('/r/')) {
+                if (isTrustedTallyUrl(parsed) && parsed.pathname.startsWith('/r/')) {
                     parsed.pathname = parsed.pathname.replace(/^\/r\//, '/embed/');
                 }
-                if (parsed.hostname.includes('tally.so')) {
+                if (isTrustedTallyUrl(parsed)) {
                     if (!parsed.searchParams.has('hideTitle')) parsed.searchParams.set('hideTitle', '1');
                     if (!parsed.searchParams.has('transparentBackground')) parsed.searchParams.set('transparentBackground', '1');
                     if (!parsed.searchParams.has('dynamicHeight')) parsed.searchParams.set('dynamicHeight', '1');
@@ -28,7 +33,7 @@
                 }
                 return parsed.toString();
             } catch (_) {
-                return trimmed;
+                return '';
             }
         }
 
@@ -38,7 +43,8 @@
             if (!trimmed) return '';
             try {
                 const parsed = new URL(trimmed);
-                if (parsed.hostname.includes('tally.so') && parsed.pathname.startsWith('/embed/')) {
+                if (parsed.protocol !== 'https:') return '';
+                if (isTrustedTallyUrl(parsed) && parsed.pathname.startsWith('/embed/')) {
                     parsed.pathname = parsed.pathname.replace(/^\/embed\//, '/r/');
                 }
                 ['alignLeft', 'hideTitle', 'transparentBackground', 'dynamicHeight'].forEach((p) => {
@@ -46,7 +52,7 @@
                 });
                 return parsed.toString();
             } catch (_) {
-                return trimmed;
+                return '';
             }
         }
 
