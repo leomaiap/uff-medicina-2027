@@ -54,6 +54,9 @@ AddType text/calendar .ics
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://tally.so; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  <FilesMatch "^(index\\.php|index\\.html)?$">
+    Header always set Link "<https://www.medicina.uff.br/editalUnificado/>; rel=\"canonical\""
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -121,6 +124,25 @@ def collect_referenced_assets():
 
 
 GITHUB_PAGES_BASE = 'https://leomaiap.github.io/uff-medicina-2027/'
+OFFICIAL_PROD_URL = 'https://www.medicina.uff.br/editalUnificado/'
+
+PROD_ROBOTS_TXT = f"""# Faculdade de Medicina da UFF — Edital Unificado 2027
+User-agent: *
+Allow: /
+
+Sitemap: {OFFICIAL_PROD_URL}sitemap.xml
+"""
+
+PROD_SITEMAP_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{OFFICIAL_PROD_URL}</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+"""
 
 PHP_BASE_URL_HEADER = """<?php
 $uffRawProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
@@ -152,6 +174,12 @@ def write_php_index():
     dst = os.path.join(OUT_DIR, 'index.php')
     with open(src, 'r', encoding='utf-8') as fh:
         html_content = fh.read()
+    # Na versão oficial PHP, habilita indexação plena no Google (substitui o noindex do preview GitHub Pages)
+    html_content = html_content.replace(
+        '<meta name="robots" content="noindex, nofollow">',
+        '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
+        1,
+    )
     php_content = PHP_BASE_URL_HEADER + html_content.replace(
         GITHUB_PAGES_BASE, '<?= $uffBaseUrlEsc ?>'
     )
@@ -166,13 +194,17 @@ def main():
         shutil.rmtree(OUT_DIR)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    # 1. Entrada PHP com detecção automática da URL absoluta para preview do WhatsApp/OG
+    # 1. Entrada PHP com detecção automática da URL absoluta para preview do WhatsApp/OG e indexação oficial
     write_php_index()
 
-    # 2. Arquivos de raiz (PWA manifest + Apache .htaccess)
+    # 2. Arquivos de raiz (PWA manifest, Apache .htaccess, robots.txt e sitemap.xml oficiais)
     copy_file('manifest.webmanifest')
     with open(os.path.join(OUT_DIR, '.htaccess'), 'w', encoding='utf-8') as fh:
         fh.write(HTACCESS_CONTENT)
+    with open(os.path.join(OUT_DIR, 'robots.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(PROD_ROBOTS_TXT)
+    with open(os.path.join(OUT_DIR, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
+        fh.write(PROD_SITEMAP_XML)
 
     # 3. CSS e JS de produção
     copy_file('css/bundle.min.css')

@@ -1,0 +1,4 @@
+# Versão de preview/homologação no GitHub Pages — não indexar para evitar conteúdo duplicado com:
+# https://www.medicina.uff.br/editalUnificado/
+User-agent: *
+Disallow: /

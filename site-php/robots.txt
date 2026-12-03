@@ -1,0 +1,5 @@
+# Faculdade de Medicina da UFF — Edital Unificado 2027
+User-agent: *
+Allow: /
+
+Sitemap: https://www.medicina.uff.br/editalUnificado/sitemap.xml
