@@ -3056,3 +3056,10 @@
         .push-alerts-status.is-info {
             color: rgba(203, 213, 225, 0.9);
         }
+
+        /* Bloqueia prompts automáticos em inglês do OneSignal (mantém apenas o botão nativo do site) */
+        #onesignal-slidedown-container,
+        .onesignal-slidedown-container,
+        #onesignal-bell-container {
+            display: none !important;
+        }

@@ -711,7 +711,10 @@ document.addEventListener("DOMContentLoaded", () => {
                                 serviceWorkerPath: `${swBaseNoSlash}OneSignalSDKWorker.js`,
                                 serviceWorkerUpdaterPath: `${swBaseNoSlash}OneSignalSDKUpdaterWorker.js`,
                                 serviceWorkerParam: { scope: baseScope },
-                                notifyButton: { enable: false }
+                                notifyButton: { enable: false },
+                                promptOptions: {
+                                    slidedown: { prompts: [] }
+                                }
                             });
                             oneSignalInstance = OneSignal;
 
