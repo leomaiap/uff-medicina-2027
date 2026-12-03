@@ -36,8 +36,11 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Medicina UFF">
-    <link rel="apple-touch-icon" href="assets/img/icons/icon-192.png">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23006843'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='14' fill='%23ffffff'%3EU%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="192x192" href="assets/img/icons/icon-192.png">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/img/icons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/img/icons/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/favicon-32.png">
     
     <!-- Canonical Oficial (evita conteúdo duplicado com espelhos/GitHub Pages) & Preview de Link -->
     <link rel="canonical" href="https://www.medicina.uff.br/editalUnificado/" />

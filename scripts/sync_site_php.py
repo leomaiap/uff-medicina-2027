@@ -197,8 +197,9 @@ def main():
     # 1. Entrada PHP com detecção automática da URL absoluta para preview do WhatsApp/OG e indexação oficial
     write_php_index()
 
-    # 2. Arquivos de raiz (PWA manifest, Apache .htaccess, robots.txt e sitemap.xml oficiais)
+    # 2. Arquivos de raiz (PWA manifest, favicon.ico, Apache .htaccess, robots.txt e sitemap.xml oficiais)
     copy_file('manifest.webmanifest')
+    copy_file('favicon.ico')
     with open(os.path.join(OUT_DIR, '.htaccess'), 'w', encoding='utf-8') as fh:
         fh.write(HTACCESS_CONTENT)
     with open(os.path.join(OUT_DIR, 'robots.txt'), 'w', encoding='utf-8') as fh:
