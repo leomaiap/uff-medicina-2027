@@ -17,7 +17,11 @@ window.UFF_SITE_CONFIG = {
     editalUrl: 'https://www.editais.uff.br',
 
     // Cole aqui o link do seu formulário Tally (ex.: 'https://tally.so/r/SEU_ID'):
-    tallyUrl: 'https://tally.so/r/8NL40Y'
+    tallyUrl: 'https://tally.so/r/8NL40Y',
+
+    // Notificações Web Push (OneSignal — ativo no domínio oficial medicina.uff.br/editalUnificado/)
+    oneSignalAppId: 'a28ba601-eed0-44a7-9b3e-a04164758b47',
+    oneSignalAllowedHosts: ['www.medicina.uff.br', 'medicina.uff.br']
 };
 
 // Aplica o modo antes da primeira pintura (sem flash visual entre modos)

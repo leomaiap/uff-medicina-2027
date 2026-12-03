@@ -646,4 +646,247 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 }
             }
+
+            // -----------------------------------------------------------------
+            // AVISOS PUSH DO CRONOGRAMA — OneSignal Web SDK v16 (Opt-in por etapa)
+            // -----------------------------------------------------------------
+            const pushCard = document.getElementById('push-alerts-card');
+            const pushBtn = document.getElementById('push-subscribe-btn');
+            const pushBtnLabel = document.getElementById('push-subscribe-label');
+            const pushUnsubBtn = document.getElementById('push-unsubscribe-btn');
+            const pushStatusEl = document.getElementById('push-alerts-status');
+            const pushCheckboxes = pushCard ? Array.from(pushCard.querySelectorAll('input[name="push_stage"]')) : [];
+
+            if (pushCard && pushBtn) {
+                const cfg = window.UFF_SITE_CONFIG || {};
+                const appId = typeof cfg.oneSignalAppId === 'string' ? cfg.oneSignalAppId.trim() : '';
+                const allowedHosts = Array.isArray(cfg.oneSignalAllowedHosts) && cfg.oneSignalAllowedHosts.length
+                    ? cfg.oneSignalAllowedHosts
+                    : ['www.medicina.uff.br', 'medicina.uff.br'];
+                const host = (window.location.hostname || '').toLowerCase();
+                const isAllowedOrigin = allowedHosts.some((h) => host === h.toLowerCase());
+                const ua = navigator.userAgent || '';
+                const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                const isStandalone = Boolean(
+                    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                    window.navigator.standalone
+                );
+                const PREFS_KEY = 'uff_med2027_push_stages_v1';
+
+                const setStatus = (msg, tone = 'ok') => {
+                    if (!pushStatusEl) return;
+                    if (!msg) {
+                        pushStatusEl.hidden = true;
+                        pushStatusEl.textContent = '';
+                        return;
+                    }
+                    pushStatusEl.hidden = false;
+                    pushStatusEl.textContent = msg;
+                    pushStatusEl.classList.toggle('is-warn', tone === 'warn');
+                    pushStatusEl.classList.toggle('is-info', tone === 'info');
+                };
+
+                const readSelectedStages = () => {
+                    const map = {};
+                    let count = 0;
+                    pushCheckboxes.forEach((cb) => {
+                        map[cb.value] = cb.checked ? '1' : '0';
+                        if (cb.checked) count += 1;
+                    });
+                    return { map, count };
+                };
+
+                const saveLocalPrefs = () => {
+                    try {
+                        const { map } = readSelectedStages();
+                        localStorage.setItem(PREFS_KEY, JSON.stringify(map));
+                    } catch (_) {}
+                };
+
+                const restoreLocalPrefs = () => {
+                    try {
+                        const raw = localStorage.getItem(PREFS_KEY);
+                        if (!raw) return;
+                        const saved = JSON.parse(raw);
+                        if (!saved || typeof saved !== 'object') return;
+                        pushCheckboxes.forEach((cb) => {
+                            if (cb.value in saved) cb.checked = saved[cb.value] === '1';
+                        });
+                    } catch (_) {}
+                };
+
+                const setSubscribedUI = (subscribed) => {
+                    pushBtn.classList.toggle('is-subscribed', subscribed);
+                    if (pushBtnLabel) {
+                        pushBtnLabel.textContent = subscribed
+                            ? 'Avisos ativados ✓'
+                            : 'Ativar notificações';
+                    }
+                    if (pushUnsubBtn) pushUnsubBtn.hidden = !subscribed;
+                };
+
+                restoreLocalPrefs();
+
+                let oneSignalInstance = null;
+                let isSubscribed = false;
+
+                const syncTagsToOneSignal = async (showSavedFeedback = false) => {
+                    saveLocalPrefs();
+                    if (!oneSignalInstance || !isSubscribed) return;
+                    const { map, count } = readSelectedStages();
+                    if (count === 0) {
+                        setStatus('Marque pelo menos uma etapa ou clique em "Desativar avisos".', 'warn');
+                        return;
+                    }
+                    try {
+                        if (oneSignalInstance.User && typeof oneSignalInstance.User.addTags === 'function') {
+                            await oneSignalInstance.User.addTags(map);
+                            if (showSavedFeedback) {
+                                setStatus(`Preferências salvas (${count} ${count === 1 ? 'etapa selecionada' : 'etapas selecionadas'}).`, 'ok');
+                            }
+                        }
+                    } catch (_) {
+                        setStatus('Não foi possível salvar suas etapas agora. Tente novamente.', 'warn');
+                    }
+                };
+
+                pushCheckboxes.forEach((cb) => {
+                    cb.addEventListener('change', () => {
+                        syncTagsToOneSignal(true);
+                    });
+                });
+
+                // Detecta escopo da subpasta automaticamente (ex.: /editalUnificado/)
+                const pathMatch = (window.location.pathname || '/').match(/^(\/[^/]+)\//);
+                const baseScope = pathMatch ? `${pathMatch[1]}/` : '/';
+                const swBaseNoSlash = baseScope.replace(/^\//, '');
+
+                if (appId && isAllowedOrigin) {
+                    window.OneSignalDeferred = window.OneSignalDeferred || [];
+                    window.OneSignalDeferred.push(async (OneSignal) => {
+                        try {
+                            await OneSignal.init({
+                                appId,
+                                serviceWorkerPath: `${swBaseNoSlash}OneSignalSDKWorker.js`,
+                                serviceWorkerUpdaterPath: `${swBaseNoSlash}OneSignalSDKUpdaterWorker.js`,
+                                serviceWorkerParam: { scope: baseScope },
+                                notifyButton: { enable: false },
+                                welcomeNotification: {
+                                    title: 'Lembretes ativados — Medicina UFF 2027',
+                                    message: 'Você receberá avisos importantes sobre as etapas escolhidas do Edital Unificado 2027.'
+                                }
+                            });
+                            oneSignalInstance = OneSignal;
+
+                            const refreshSubState = () => {
+                                const optedIn = Boolean(
+                                    OneSignal.User &&
+                                    OneSignal.User.PushSubscription &&
+                                    OneSignal.User.PushSubscription.optedIn
+                                );
+                                isSubscribed = optedIn;
+                                setSubscribedUI(optedIn);
+                                if (optedIn) {
+                                    syncTagsToOneSignal(false);
+                                }
+                            };
+
+                            refreshSubState();
+                            if (OneSignal.User && OneSignal.User.PushSubscription && typeof OneSignal.User.PushSubscription.addEventListener === 'function') {
+                                OneSignal.User.PushSubscription.addEventListener('change', refreshSubState);
+                            }
+                        } catch (_) {
+                            // Falha silenciosa se bloqueador de anúncios impedir OneSignal
+                        }
+                    });
+                }
+
+                pushBtn.addEventListener('click', async () => {
+                    const { count } = readSelectedStages();
+                    if (count === 0) {
+                        setStatus('Selecione pelo menos uma etapa acima antes de ativar os avisos.', 'warn');
+                        return;
+                    }
+
+                    // iOS Safari fora da Tela de Início não suporta Web Push (limitação da Apple)
+                    if (isIOS && !isStandalone) {
+                        setStatus('No iPhone/iPad: toque em Compartilhar (↑) → "Adicionar à Tela de Início", abra o ícone "Medicina UFF" e toque aqui para ativar — ou use "Lembrar no calendário" abaixo.', 'info');
+                        return;
+                    }
+
+                    if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+                        setStatus('Este navegador não suporta notificações push. Use os botões "Lembrar no calendário" nas etapas abaixo.', 'warn');
+                        return;
+                    }
+
+                    if (!isAllowedOrigin) {
+                        saveLocalPrefs();
+                        setStatus('Os avisos push funcionam no endereço oficial medicina.uff.br/editalUnificado/. Suas etapas escolhidas já ficaram salvas.', 'info');
+                        return;
+                    }
+
+                    if (Notification.permission === 'denied') {
+                        setStatus('As notificações estão bloqueadas neste navegador. Clique no cadeado ao lado do endereço do site para permitir e tente novamente.', 'warn');
+                        return;
+                    }
+
+                    if (!oneSignalInstance) {
+                        setStatus('Aguarde um instante ou desative bloqueadores de conteúdo para ativar os avisos.', 'warn');
+                        return;
+                    }
+
+                    if (isSubscribed) {
+                        await syncTagsToOneSignal(true);
+                        return;
+                    }
+
+                    pushBtn.disabled = true;
+                    setStatus('Aguardando autorização do navegador...', 'info');
+                    try {
+                        await oneSignalInstance.Notifications.requestPermission();
+                        if (oneSignalInstance.User && oneSignalInstance.User.PushSubscription) {
+                            await oneSignalInstance.User.PushSubscription.optIn();
+                        }
+                        const optedIn = Boolean(
+                            oneSignalInstance.User &&
+                            oneSignalInstance.User.PushSubscription &&
+                            oneSignalInstance.User.PushSubscription.optedIn
+                        );
+                        isSubscribed = optedIn;
+                        setSubscribedUI(optedIn);
+                        if (optedIn) {
+                            await syncTagsToOneSignal(false);
+                            if (typeof window.clarity === 'function') {
+                                window.clarity('event', 'push_opt_in');
+                            }
+                            setStatus(`Avisos ativados para ${count} ${count === 1 ? 'etapa' : 'etapas'}! Você será lembrado quando abrir e quando estiver acabando.`, 'ok');
+                        } else {
+                            setStatus('Permissão não concedida. Você pode ativar a qualquer momento clicando no botão acima.', 'warn');
+                        }
+                    } catch (_) {
+                        setStatus('Não foi possível ativar as notificações agora. Verifique as permissões do navegador.', 'warn');
+                    } finally {
+                        pushBtn.disabled = false;
+                    }
+                });
+
+                if (pushUnsubBtn) {
+                    pushUnsubBtn.addEventListener('click', async () => {
+                        if (!oneSignalInstance) return;
+                        pushUnsubBtn.disabled = true;
+                        try {
+                            if (oneSignalInstance.User && oneSignalInstance.User.PushSubscription) {
+                                await oneSignalInstance.User.PushSubscription.optOut();
+                            }
+                            isSubscribed = false;
+                            setSubscribedUI(false);
+                            setStatus('Avisos desativados. Você pode reativar quando quiser.', 'info');
+                        } catch (_) {
+                            setStatus('Não foi possível desativar agora. Tente novamente.', 'warn');
+                        } finally {
+                            pushUnsubBtn.disabled = false;
+                        }
+                    });
+                }
+            }
 });
