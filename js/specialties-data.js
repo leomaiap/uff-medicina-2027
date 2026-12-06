@@ -1,4 +1,4 @@
-        // 1. DATA OFICIAL DOS 14 CURSOS DE ESPECIALIZAÇÃO (MINUTA EDITAL UNIFICADO CMM Nº 01/2026 - TURMAS 2027)
+        // 1. DATA OFICIAL DOS 14 CURSOS DE ESPECIALIZAÇÃO (EDITAL UNIFICADO CMM Nº 1/2026 - TURMAS 2027)
         // Credenciamento: altere `credenciado: true` e preencha `comoCredenciar` conforme validação das sociedades.
         // -------------------------------------------------------------
         const specialties = [
@@ -46,40 +46,38 @@
                         {
                             "group": "III. Imunologia",
                             "items": [
-                                "Introdução ao sistema imune (conceitos fundamentais)",
-                                "Principais técnicas utilizadas em imunodiagnóstico",
-                                "Controle de qualidade em imunologia, coleta, armazenamento de amostras e liberação de laudos",
+                                "Estudo das principais técnicas utilizadas em imunodiagnóstico",
+                                "Controle de qualidade em imunologia, técnicas de coleta e armazenamento de amostras e liberação de laudos em imunologia",
                                 "Diagnóstico sorológico de doenças infecciosas",
-                                "Laboratório de imunologia na triagem neonatal",
                                 "Imunodiagnóstico de doenças neoplásicas",
-                                "Imunodeficiências",
-                                "Diagnóstico laboratorial de doenças autoimunes"
+                                "Diagnóstico laboratorial de doenças autoimunes e imunodeficiências"
                             ]
                         },
                         {
-                            "group": "IV. Microbiologia",
+                            "group": "IV. Bacteriologia",
                             "items": [
-                                "Métodos microbiológicos: colorações (Gram e Ziehl-Neelsen) e meios de cultura (Ágar sangue, Chocolate, Thayer-Martin, Manitol Salgado, MacConkey, EMB, Mueller Hinton)",
-                                "Características morfo-tintoriais dos principais patógenos humanos (S. aureus, S. pyogenes, S. agalactiae, S. pneumoniae, Enterococcus spp., Enterobacterales, P. aeruginosa, Acinetobacter spp., Neisseria spp., T. pallidum, M. tuberculosis)",
-                                "Testes de sensibilidade aos antimicrobianos (microdiluição em caldo, disco-difusão e fita-gradiente: vantagens e limitações)"
+                                "Métodos microbiológicos: colorações (Gram e Ziehl-Neelsen) e meios de cultura (Ágar sangue, Chocolate, Thayer-Martin, Manitol Salgado, MacConkey, Eosina Azul de Metileno, Mueller Hinton)",
+                                "Características morfo-tintoriais dos principais patógenos humanos (Staphylococcus aureus, Streptococcus pyogenes, S. agalactiae, S. pneumoniae, Enterococcus spp., Enterobacterales, Pseudomonas aeruginosa, Acinetobacter spp., Neisseria spp., Treponema pallidum, Mycobacterium tuberculosis)",
+                                "Testes de sensibilidade aos antimicrobianos (microdiluição em caldo, disco-difusão e fita-gradiente: vantagens e limitações de cada método)",
+                                "Controle de qualidade nos exames microbiológicos"
                             ]
                         },
                         {
                             "group": "V. Parasitologia",
                             "items": [
-                                "Protozoários e helmintos de importância médica, métodos e técnicas de identificação e diagnóstico parasitológico"
+                                "Protozoários e helmintos de importância médica, métodos e técnicas empregados para sua correta identificação e diagnóstico parasitológico"
                             ]
                         }
                     ],
                     "references": [
-                        "Bioquímica: BURTIS, C.A.; ASHWOOD, R.E. Tietz: Textbook of Clinical Chemistry and Molecular Biology. 5th ed. W.B. Saunders, 2013.",
                         "Bioquímica: BURTIS, C.A.; ASHWOOD, R.E. Tietz: Fundamentos de Química Clínica. 6ª ed. Rio de Janeiro: Elsevier, 2008.",
-                        "Bioquímica: GAW, A.; COWAN, R.A. et al. Bioquímica Clínica – Um Texto Ilustrado. 5ª ed. Rio de Janeiro: Guanabara Koogan, 2015.",
+                        "Bioquímica: BURTIS, C.A.; ASHWOOD, R.E. Tietz: Textbook of Clinical Chemistry and Molecular Biology. 5th ed. W.B. Saunders, 2013.",
+                        "Bioquímica: GAW, A. et al. Bioquímica Clínica: um texto ilustrado. 5ª ed. Rio de Janeiro: Guanabara Koogan, 2015.",
                         "Bioquímica: HENRY, J.B. Clinical Diagnosis and Management by Laboratory Methods. 22nd ed. W.B. Saunders, 2011.",
-                        "Hematologia: RIBEIRO, Georgina Severo. Manual de hematologia. 1ª ed. Vitória: EDUFF, 2021; Caderno de Apoio à Coleta Laboratorial (Prefeitura de SP, 2023, págs. 85–91).",
-                        "Imunologia: FERREIRA et al. Diagnóstico das principais doenças infecciosas e autoimunes (2013); SANTOS et al. Virologia Humana, 3ª ed. (2015); ABBAS et al. Imunologia Celular e Molecular (2019); VAZ et al. Imunoensaios: Fundamentos e aplicações (2018). Ed. Guanabara Koogan.",
-                        "Microbiologia: PROCOP, G.W. et al. Koneman – Diagnóstico Microbiológico. 7ª ed. Guanabara Koogan, 2018.",
-                        "Microbiologia: OPLUSTIL, C.P. et al. Procedimentos Básicos em Microbiologia Clínica. 4ª ed. Sarvier, 2020.",
+                        "Hematologia: RIBEIRO, Georgina Severo. Manual de hematologia. 1ª ed. Vitória: EDUFF, 2021; SÃO PAULO (Município). Caderno de apoio à coleta laboratorial (2023, págs. 85–91).",
+                        "Imunologia: ABBAS et al. Imunologia Celular e Molecular (2019); FERREIRA et al. Diagnóstico das principais doenças infecciosas e autoimunes (2013); SANTOS et al. Virologia Humana, 3ª ed. (2015); VAZ et al. Imunoensaios: fundamentos e aplicações (2018). Ed. Guanabara Koogan.",
+                        "Bacteriologia: ANVISA (Brasil). Microbiologia clínica para o controle de IRAS: módulo 2: controle externo da qualidade. Brasília, DF: Anvisa, 2013.",
+                        "Bacteriologia: OPLUSTIL, C.P. et al. Procedimentos Básicos em Microbiologia Clínica. 4ª ed. Sarvier, 2020; PROCOP, G.W. et al. Koneman: diagnóstico microbiológico. 7ª ed. Guanabara Koogan, 2018.",
                         "Parasitologia: NEVES, D.P. et al. Parasitologia Humana. 12ª ed. Atheneu."
                     ]
                 }
@@ -373,9 +371,9 @@
                             ]
                         },
                         {
-                            "group": "Conteúdo Específico (exclusivo para médicos)",
+                            "group": "Conteúdo Específico (exclusivo para graduados em Medicina)",
                             "items": [
-                                "Clínica Médica e Geriatria baseadas nas referências específicas abaixo (16 das 20 questões)"
+                                "Conhecimentos de Clínica Médica e suas particularidades por sistemas (16 das 20 questões)"
                             ]
                         }
                     ],
@@ -490,7 +488,7 @@
                 vagasShort: '01 vaga + CR*',
                 inicio: '08/03/2027',
                 prereq: 'Graduação em Medicina.',
-                stage1: 'Prova Objetiva e Discursiva • 50 questões • Nota mín. 7,0 (Peso 2)',
+                stage1: 'Prova Objetiva e Discursiva • 45 questões (40 objetivas + 05 discursivas) • Nota mín. 7,0 (Peso 2)',
                 stage2: 'Análise Curricular (Peso 1 • sem entrevista)',
                 minAlunos: '1 aluno matriculado (Item 1.3)',
                 revalidacao: 'Obrigatória na matrícula para diploma obtido no exterior (Item 1.4).',
@@ -594,7 +592,7 @@
                 stage2: 'Etapa única (sem análise curricular e sem entrevista)',
                 minAlunos: '1 aluno matriculado (Item 1.3)',
                 revalidacao: 'Não listado entre os cursos com exigência de revalidação no Item 1.4 na matrícula.',
-                schedule: 'Semanal • Presencial seg a sex (08:00h às 18:00h) e sábado (08:00h às 12:00h)',
+                schedule: 'Semanal • Presencial seg a sex (08:00h às 17:00h)',
                 credenciado: 'em_processo',
                 credenciamentoStatus: 'Curso em processo de reconhecimento pela Sociedade Brasileira de Pneumologia e Tisiologia (SBPT).',
                 comoCredenciar: '',
@@ -603,11 +601,13 @@
                 rgbDark: '8, 50, 66',
                 syllabus: {
                     "topics": [
+                        "Asma",
                         "Avaliação funcional pulmonar básica",
                         "Bronquiectasias",
                         "Câncer de pulmão (básico)",
                         "Doença pulmonar obstrutiva crônica (DPOC)",
                         "Doenças pleurais",
+                        "Infecções respiratórias",
                         "Pneumonias não hospitalares",
                         "Interpretação de exames de imagem torácica (básico)",
                         "Sinais e sintomas em Pneumologia",

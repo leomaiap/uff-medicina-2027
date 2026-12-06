@@ -20,14 +20,14 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2026-12-16T17:00:00-03:00',
                 target: '2026-12-16T17:00:00-03:00',
-                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
+                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Resultado da Análise de Isenção',
-                desc: 'Divulgação prevista para <strong class="text-white">16/12/2026</strong> em <span class="font-mono text-slate-200">www.editais.uff.br</span>.'
+                desc: 'Divulgação prevista para <strong class="text-white">16/12/2026</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>.'
             },
             {
                 until: '2027-01-01T11:00:00-03:00',
                 target: '2027-01-01T11:00:00-03:00',
-                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
+                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Abertura das Inscrições (PASUFF)',
                 desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11:00h)</strong> a <strong class="text-white">22/01/2027 (16:00h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
             },
@@ -41,9 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-01-26T17:00:00-03:00',
                 target: '2027-01-26T17:00:00-03:00',
-                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
+                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Homologação das Inscrições',
-                desc: 'Homologação e locais de prova divulgados em <strong class="text-white">26/01/2027</strong> em <span class="font-mono text-slate-200">www.editais.uff.br</span>.'
+                desc: 'Homologação e locais de prova divulgados em <strong class="text-white">26/01/2027</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>.'
             },
             {
                 until: '2027-01-31T07:30:00-03:00',
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-02-04T17:00:00-03:00',
                 eyebrow: 'Próxima etapa · 1ª Etapa',
                 title: 'Resultado da Prova Escrita',
-                desc: 'Divulgação em <strong class="text-white">04/02/2027</strong> em <span class="font-mono text-slate-200">www.editais.uff.br</span>. Recursos em 04 e 05/02/2027.'
+                desc: 'Divulgação em <strong class="text-white">04/02/2027</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>. Recursos em 04 e 05/02/2027.'
             },
             {
                 until: '2027-02-05T23:59:59-03:00',
@@ -78,21 +78,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 target: '2027-02-15T09:00:00-03:00',
                 eyebrow: 'Próxima etapa · 2ª Etapa',
                 title: 'Entrega de Comprovantes',
-                desc: 'Entrega presencial na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói), de <strong class="text-white">15/02</strong> a <strong class="text-white">17/02/2027 (09:00h às 15:00h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
+                desc: 'Entrega presencial na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói), de <strong class="text-white">15/02</strong> a <strong class="text-white">17/02/2027 (09:00h às 16:00h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
             },
             {
-                until: '2027-02-17T15:00:00-03:00',
-                target: '2027-02-17T15:00:00-03:00',
+                until: '2027-02-17T16:00:00-03:00',
+                target: '2027-02-17T16:00:00-03:00',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: '2ª Etapa: Análise Curricular',
-                desc: 'Entrega presencial de comprovantes na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói) aberta até <strong class="text-white">17/02/2027 (15:00h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
+                desc: 'Entrega presencial de comprovantes na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói) aberta até <strong class="text-white">17/02/2027 (16:00h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
             },
             {
                 until: '2027-02-25T17:00:00-03:00',
                 target: '2027-02-25T17:00:00-03:00',
                 eyebrow: 'Próxima etapa · 2ª Etapa',
                 title: 'Resultado da Análise Curricular',
-                desc: 'Divulgação em <strong class="text-white">25/02/2027</strong> em <span class="font-mono text-slate-200">www.editais.uff.br</span>. Recursos em 25 e 26/02/2027.'
+                desc: 'Divulgação em <strong class="text-white">25/02/2027</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>. Recursos em 25 e 26/02/2027.'
             },
             {
                 until: '2027-02-26T23:59:59-03:00',
@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 } else {
                     if (hudEyebrowEl) hudEyebrowEl.textContent = 'Edital Unificado CMM Nº 01/2026 · Turmas 2027';
                     if (hudTitleEl) hudTitleEl.textContent = 'Processo Seletivo Concluído';
-                    if (hudDescEl) hudDescEl.innerHTML = 'Todas as etapas previstas no cronograma foram encerradas. Acompanhe convocações em <span class="font-mono text-slate-200">www.editais.uff.br</span>.';
+                    if (hudDescEl) hudDescEl.innerHTML = 'Todas as etapas previstas no cronograma foram encerradas. Acompanhe convocações em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>.';
                 }
                 syncTimelineStepStates(nowMs);
             }
@@ -280,11 +280,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 fase2: {
                     title: 'UFF Medicina 2027 — 2ª Etapa: Entrega de Currículo',
                     location: 'Secretaria Geral de Pós-Graduação (6º andar), Rua Ataíde Parreiras, 100, Niterói/RJ',
-                    details: 'Edital Unificado CMM 01/2026: entrega presencial de comprovantes na Secretaria Geral de Pós-Graduação (6º andar) (Rua Ataíde Parreiras, 100 — Niterói/RJ) de 15/02 a 17/02/2027 (09:00h às 15:00h), exceto Anestesiologia, Cardiologia e Pneumologia. Resultado em 25/02 e recursos até 26/02/2027.',
+                    details: 'Edital Unificado CMM nº 1/2026: entrega presencial de comprovantes na Secretaria Geral de Pós-Graduação (6º andar) (Rua Ataíde Parreiras, 100 — Niterói/RJ) de 15/02 a 17/02/2027 (09:00h às 16:00h), exceto Anestesiologia, Cardiologia e Pneumologia. Resultado em 25/02 e recursos até 26/02/2027. Edital: https://editais.uff.br/11855',
                     startUtc: '20270215T120000Z',
-                    endUtc: '20270215T180000Z',
+                    endUtc: '20270215T190000Z',
                     startIso: '2027-02-15T09:00:00-03:00',
-                    endIso: '2027-02-15T15:00:00-03:00',
+                    endIso: '2027-02-15T16:00:00-03:00',
                     ics: 'assets/cal/uff-2027-fase2.ics'
                 },
                 integracao: {

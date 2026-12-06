@@ -278,8 +278,8 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     <a href="#faq" class="hero-top-link hero-top-link-faq">
                         Dúvidas
                     </a>
-                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="hero-top-link">
-                        <span>Editais</span>
+                    <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="hero-top-link">
+                        <span>Edital</span>
                         <svg class="hero-top-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                     </a>
                 </nav>
@@ -585,7 +585,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <!-- Lista Semântica Invisível para Leitores de Tela (TalkBack, VoiceOver, NVDA) -->
-                <ul id="spec-accessible-list" class="sr-only" aria-label="Relação completa em texto dos 14 cursos de especialização da Minuta do Edital Unificado CMM Nº 01/2026 da UFF">
+                <ul id="spec-accessible-list" class="sr-only" aria-label="Relação completa em texto dos 14 cursos de especialização do Edital Unificado CMM Nº 1/2026 da UFF">
                     <!-- Populado via JS para leitura linear acessível -->
                 </ul>
 
@@ -868,7 +868,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             Orientações de como fazer o pagamento: <span class="text-slate-300 italic">a implementar</span>.
                         </p>
                         <ul class="timeline-subdates">
-                            <li><span class="timeline-subdate">26/01/2027</span><span>Homologação das inscrições e locais de prova (<span class="font-mono text-slate-200">www.editais.uff.br</span>)</span></li>
+                            <li><span class="timeline-subdate">26/01/2027</span><span>Homologação das inscrições e locais de prova (<a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors">editais.uff.br/11855</a>)</span></li>
                         </ul>
                         <div class="cal-wrap" data-cal-event="inscricoes"></div>
                     </div>
@@ -906,7 +906,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                      data-step-end="2027-02-26T23:59:59-03:00">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
                     <div class="timeline-step-card">
-                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">15/02 a 17/02/2027 · 09:00h às 15:00h</span>
+                        <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">15/02 a 17/02/2027 · 09:00h às 16:00h</span>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">2ª Etapa: Análise Curricular</h4>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
                             Entrega presencial de comprovantes na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói) pelos candidatos habilitados, exceto <strong class="text-white">Anestesiologia</strong>, <strong class="text-white">Cardiologia</strong> e <strong class="text-white">Pneumologia</strong>.
@@ -943,7 +943,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                     * Os cursos são integralmente gratuitos (sem mensalidades); apenas a inscrição para candidatos que não se enquadram na isenção possui taxa única de R$ 400,00.
                 </p>
                 <p class="mt-1.5">
-                    ** As datas previstas poderão ser alteradas por necessidade administrativa, mediante divulgação oficial em <span class="font-mono text-slate-300">www.editais.uff.br</span>.
+                    ** As datas previstas poderão ser alteradas por necessidade administrativa, mediante divulgação oficial em <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="font-mono text-slate-300 underline decoration-slate-400/50 hover:text-white transition-colors">editais.uff.br/11855</a>.
                 </p>
             </div>
 
@@ -1029,10 +1029,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 </h2>
                 
                 <p class="mt-5 sm:mt-6 text-sm sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed" data-mode-only="waiting">
-                    Cadastre-se na lista de espera para ser avisado assim que o Edital Unificado CMM Nº 01/2026 for publicado oficialmente no Portal de Editais da UFF.
+                    Cadastre-se na lista de espera para ser avisado assim que o Edital Unificado CMM Nº 1/2026 for publicado oficialmente no Portal de Editais da UFF.
                 </p>
                 <p class="mt-5 sm:mt-6 text-sm sm:text-xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed" data-mode-only="published">
-                    Consulte todas as regras, critérios de avaliação, horários (Anexo VI) e conteúdos programáticos no Edital Unificado CMM Nº 01/2026 e no Portal de Editais da UFF.
+                    Consulte todas as regras, critérios de avaliação (Anexo II), conteúdos programáticos (Anexo III) e horários (Anexo V) no Edital Unificado CMM Nº 1/2026.
                 </p>
 
                 <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" data-mode-only="waiting">
@@ -1042,7 +1042,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </span>
                     </a>
-                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" 
+                    <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" 
                        class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base text-slate-200 hover:text-white glass-pill hover:bg-white/10 transition-all">
                         Consultar Portal de Editais (UFF)
                     </a>
@@ -1055,7 +1055,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </span>
                     </a>
-                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" 
+                    <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" 
                        class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base text-slate-200 hover:text-white glass-pill hover:bg-white/10 transition-all">
                         Consultar Edital Oficial (UFF)
                     </a>
@@ -1132,12 +1132,12 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
             <!-- Nota Institucional -->
             <div class="site-footer-subrow">
                 <p class="site-footer-disclaimer" data-mode-only="waiting">
-                    As informações desta página seguem a Minuta do Edital Unificado CMM Nº 01/2026 (Turmas 2027), aguardando publicação definitiva no Portal de Editais da UFF, e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
-                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Portal de Editais (UFF)</a>
+                    As informações desta página seguem o Edital Unificado CMM Nº 1/2026 (Turmas 2027), publicado no Portal de Editais da UFF, e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
+                    <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Edital Oficial (UFF)</a>
                 </p>
                 <p class="site-footer-disclaimer" data-mode-only="published">
-                    As regras, vagas, datas e critérios desta página resumem o Edital Unificado CMM Nº 01/2026 (Turmas 2027) e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
-                    <a href="https://www.editais.uff.br" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Edital Oficial (UFF)</a>
+                    As regras, vagas, datas e critérios desta página resumem o Edital Unificado CMM Nº 1/2026 (Turmas 2027) e não substituem a leitura integral do documento oficial e de suas eventuais retificações.
+                    <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="site-footer-disclaimer-link">Consultar Edital Oficial (UFF)</a>
                 </p>
             </div>
 

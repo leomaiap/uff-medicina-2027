@@ -974,7 +974,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const siteCfg = window.UFF_SITE_CONFIG || {};
             const isPublished = Boolean(siteCfg.editalPublicado);
-            const editalUrl = siteCfg.editalUrl || 'https://www.editais.uff.br';
+            const editalUrl = siteCfg.editalUrl || 'https://editais.uff.br/11855';
             const modalEyebrow = isPublished
                 ? 'Edital Unificado CMM 01/2026 · Turmas 2027'
                 : 'Minuta CMM 01/2026 · Turmas 2027';
@@ -1145,7 +1145,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 <button type="button" class="spec-modal-syllabus-trigger" id="modal-syllabus-trigger" aria-expanded="false" aria-controls="modal-syllabus-panel">
                                     <span class="spec-modal-syllabus-heading">
                                         <span class="spec-modal-syllabus-title">Conteúdo programático e referências</span>
-                                        <span class="spec-modal-syllabus-sub">${isPublished ? 'Anexo IV do Edital' : 'Anexo IV da Minuta'} · ${totalTopics} ${totalTopics === 1 ? 'tema' : 'temas'}</span>
+                                        <span class="spec-modal-syllabus-sub">${isPublished ? 'Anexo III do Edital' : 'Anexo III da Minuta'} · ${totalTopics} ${totalTopics === 1 ? 'tema' : 'temas'}</span>
                                     </span>
                                     <svg class="spec-modal-syllabus-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M6 9l6 6 6-6"/>

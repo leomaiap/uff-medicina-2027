@@ -10,9 +10,7 @@ DTSTART:20261207T120000Z
 DTEND:20261207T210000Z
 SUMMARY:UFF Medicina 2027 - Solicitação de Isenção da Taxa
 LOCATION:concursos.cmm@id.uff.br
-DESCRIPTION:Minuta CMM 01/2026: envio do formulário assinado via GOV.BR e
-  PDFs (até 5 MB cada) para concursos.cmm@id.uff.br entre 07/12 e 11/12/2
- 026. Resultado em 16/12/2026 (17:00h).
+DESCRIPTION:Edital Unificado CMM nº 1/2026 (https://editais.uff.br/11855): envio do formulário assinado via GOV.BR e PDFs (até 5 MB cada) para concursos.cmm@id.uff.br entre 07/12 e 11/12/2026. Resultado em 16/12/2026 (17:00h).
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D

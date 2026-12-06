@@ -13,8 +13,8 @@ window.UFF_SITE_CONFIG = {
     // Mude de `false` para `true` assim que o Edital Oficial for publicado:
     editalPublicado: true,
 
-    // Link oficial do Edital (ou PDF publicado) usado nos botões do modo publicado:
-    editalUrl: 'https://www.editais.uff.br',
+    // Link oficial do Edital publicado (CMM nº 1/2026):
+    editalUrl: 'https://editais.uff.br/11855',
 
     // Cole aqui o link do seu formulário Tally (ex.: 'https://tally.so/r/SEU_ID'):
     tallyUrl: 'https://tally.so/r/8NL40Y',

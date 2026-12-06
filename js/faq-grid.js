@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "1.7",
                 "q": "Onde posso acompanhar as publicações referentes ao processo seletivo?",
-                "a": "No <a href=\"https://www.editais.uff.br\" data-edital-link target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">Portal de Editais da UFF</a>, no site da Faculdade de Medicina e no Instagram."
+                "a": "No <a href=\"https://editais.uff.br/11855\" data-edital-link target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">Portal de Editais da UFF</a>, no site da Faculdade de Medicina e no Instagram."
             }
         ]
     },
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "4.4",
                 "q": "Como saberei em qual sala realizarei a prova?",
-                "a": "As informações serão divulgadas no <a href=\"https://www.editais.uff.br\" data-edital-link target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">Portal de Editais da UFF</a> e por e-mail, conforme o cronograma do processo seletivo."
+                "a": "As informações serão divulgadas no <a href=\"https://editais.uff.br/11855\" data-edital-link target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">Portal de Editais da UFF</a> e por e-mail, conforme o cronograma do processo seletivo."
             },
             {
                 "num": "4.5",
@@ -162,12 +162,12 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "4.7",
                 "q": "Onde encontro o conteúdo programático para estudar?",
-                "a": "No Anexo IV do edital, que apresenta o conteúdo programático específico de cada curso."
+                "a": "No Anexo III do edital, que apresenta o conteúdo programático específico de cada curso."
             },
             {
                 "num": "4.8",
                 "q": "Quantas questões terá a prova e qual será a nota mínima para aprovação?",
-                "a": "A composição das provas e os critérios de aprovação estão estabelecidos no item 5 do edital, de acordo com as especificidades de cada curso."
+                "a": "A composição das provas e os critérios de aprovação estão estabelecidos nos itens 5 e 7 do edital, de acordo com as especificidades de cada curso."
             },
             {
                 "num": "4.9",
@@ -189,12 +189,12 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "5.1",
                 "q": "Todos os candidatos aprovados na prova escrita serão convocados para a análise curricular?",
-                "a": "Não. Exclusivamente nos cursos em que estiver prevista a análise curricular, serão convocados para a segunda etapa os candidatos aprovados e melhor classificados na prova escrita, em número correspondente ao triplo do número de vagas oferecidas por curso (item 7.5 do edital). Em caso de empate na nota da prova escrita, serão convocados todos os candidatos com nota igual à do último classificado."
+                "a": "Não. Exclusivamente nos cursos em que estiver prevista a análise curricular, serão convocados para a segunda etapa os candidatos aprovados e melhor classificados na prova escrita, em número correspondente ao triplo do número de vagas oferecidas por curso (item 7.4 do edital). Em caso de empate na nota da prova escrita, serão convocados todos os candidatos com nota igual à do último classificado."
             },
             {
                 "num": "5.2",
                 "q": "Quando e onde devo entregar a documentação para análise curricular?",
-                "a": "A entrega ocorrerá de 15 a 17 de fevereiro de 2027, na Secretaria-Geral de Pós-Graduação, conforme as orientações do item 9 do edital."
+                "a": "A entrega ocorrerá de 15 a 17 de fevereiro de 2027, das 09:00h às 16:00h, na Secretaria Geral de Pós-Graduação (6º andar do prédio da Faculdade de Medicina), conforme as orientações do item 9 do edital."
             },
             {
                 "num": "5.3",
@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "6.1",
                 "q": "Onde serão publicados os resultados do processo seletivo?",
-                "a": "No <a href=\"https://www.editais.uff.br\" data-edital-link target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">Portal de Editais da UFF</a>."
+                "a": "No <a href=\"https://editais.uff.br/11855\" data-edital-link target=\"_blank\" rel=\"noopener noreferrer\" class=\"faq-inline-link\">Portal de Editais da UFF</a>."
             },
             {
                 "num": "6.2",
@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "6.3",
                 "q": "Como posso interpor recurso?",
-                "a": "Mediante preenchimento do formulário constante do Anexo VII, devidamente assinado eletronicamente por certificado GOV ou similar e encaminhado em PDF para <a href=\"mailto:concursos.cmm@id.uff.br\" class=\"faq-inline-link\">concursos.cmm@id.uff.br</a>."
+                "a": "Mediante preenchimento do formulário constante do Anexo VI, devidamente assinado eletronicamente por certificado GOV ou similar e encaminhado em PDF para <a href=\"mailto:concursos.cmm@id.uff.br\" class=\"faq-inline-link\">concursos.cmm@id.uff.br</a>."
             },
             {
                 "num": "6.4",
