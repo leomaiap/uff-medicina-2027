@@ -463,6 +463,16 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
             </div>
 
+            <div class="share-vagas-row">
+                <button type="button" class="share-inline-btn" data-share-trigger data-share-source="vagas">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                    <span>Compartilhar edital</span>
+                </button>
+            </div>
+
         </section>
 
         <!-- ============================================================== -->
@@ -1020,7 +1030,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
         <!-- ============================================================== -->
         <!-- 8. FINAL RESOLUTE CTA                                          -->
         <!-- ============================================================== -->
-        <section class="pt-6 pb-8 md:pt-8 md:pb-10 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto text-center relative">
+        <section id="cta-final" class="pt-6 pb-8 md:pt-8 md:pb-10 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto text-center relative">
             <div class="glass-card rounded-[28px] sm:rounded-[40px] p-6 sm:p-16 relative overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/30 via-transparent to-brand-emerald/20 pointer-events-none"></div>
                 
@@ -1059,6 +1069,16 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                        class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base text-slate-200 hover:text-white glass-pill hover:bg-white/10 transition-all">
                         Consultar Edital Oficial (UFF)
                     </a>
+                </div>
+
+                <div class="share-cta-row">
+                    <button type="button" class="share-inline-btn" data-share-trigger data-share-source="cta">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                        <span>Compartilhar edital</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1188,8 +1208,74 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
         </div>
     </div>
 
+    <!-- Botão Flutuante "Compartilhar edital" (aparece ao chegar no Cronograma) -->
+    <button id="floating-share-btn"
+            type="button"
+            class="floating-share-btn"
+            data-share-trigger
+            data-share-source="floating"
+            aria-hidden="true"
+            tabindex="-1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>Compartilhar edital</span>
+    </button>
+
+    <!-- Popover de Opções de Compartilhamento (Desktop / fallback) -->
+    <div id="share-popover"
+         class="share-popover"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="share-popover-title">
+        <div class="share-popover-card">
+            <div class="share-popover-head">
+                <div>
+                    <h3 id="share-popover-title" class="share-popover-title">Compartilhar edital</h3>
+                    <p id="share-popover-subtitle" class="share-popover-subtitle">Envie o Edital Unificado 2027 da FacMed UFF pelo canal de sua preferência.</p>
+                </div>
+                <button id="share-popover-close" type="button" class="share-popover-close" aria-label="Fechar opções de compartilhamento">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="share-popover-grid">
+                <a id="share-opt-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="share-opt-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+                <a id="share-opt-telegram" href="#" target="_blank" rel="noopener noreferrer" class="share-opt-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </a>
+                <a id="share-opt-email" href="#" class="share-opt-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <span>E-mail</span>
+                </a>
+                <button id="share-opt-copy" type="button" class="share-opt-btn">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span id="share-opt-copy-label">Copiar link</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de feedback ao copiar/compartilhar -->
+    <div id="share-toast" class="share-toast" role="status" aria-live="polite"></div>
+
     <!-- ============================================================== -->
-    <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS 8 MÓDULOS)    -->
+    <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
     <script defer src="js/bundle.min.js"></script>
 </body>

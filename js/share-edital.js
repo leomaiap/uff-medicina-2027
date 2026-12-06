@@ -1,0 +1,329 @@
+// ============================================================================
+// COMPARTILHAMENTO DO EDITAL + MÉTRICAS INTERNAS (PHP + CLARITY + GA4)
+// ============================================================================
+(function () {
+    'use strict';
+
+    const cfg = window.UFF_SITE_CONFIG || {};
+    const DEFAULT_SHARE_URL = cfg.shareUrl || 'https://www.medicina.uff.br/editalUnificado/';
+    const SHARE_ENDPOINT = cfg.shareEndpoint || 'api/share-count.php';
+    const GA4_ID = typeof cfg.ga4MeasurementId === 'string' ? cfg.ga4MeasurementId.trim() : '';
+
+    // Carrega Google Analytics (GA4) automaticamente se ga4MeasurementId estiver configurado em site-config.js
+    if (GA4_ID && /^G-[A-Z0-9]+$/i.test(GA4_ID) && typeof window.gtag !== 'function') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA4_ID, { anonymize_ip: true });
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+        document.head.appendChild(gaScript);
+    }
+
+    function isLikelyMobileDevice() {
+        if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+            return navigator.userAgentData.mobile;
+        }
+        return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024);
+    }
+
+    function buildSharePayload(specialty) {
+        const cleanSpec = specialty ? String(specialty).trim() : '';
+        const title = cleanSpec
+            ? `Medicina UFF — Especialização em ${cleanSpec} (Edital 2027)`
+            : 'Medicina UFF — Edital Unificado 2027 (Pós-Graduação Gratuita)';
+        const text = cleanSpec
+            ? `Confira o curso gratuito de Especialização em ${cleanSpec} no Edital Unificado 2027 da Faculdade de Medicina da UFF:`
+            : 'Confira o Edital Unificado 2027 da Faculdade de Medicina da UFF — 14 cursos gratuitos de Pós-Graduação e Especialização (104+ vagas):';
+        return { title, text, url: DEFAULT_SHARE_URL, specialty: cleanSpec };
+    }
+
+    // Registra compartilhamento internamente (sem exibir números ao visitante)
+    function trackShareInternal(method, source, specialty) {
+        const cleanSpec = specialty ? String(specialty).trim() : '';
+
+        // 1. Microsoft Clarity (já ativo no site)
+        if (typeof window.clarity === 'function') {
+            try {
+                window.clarity('set', 'share_method', method);
+                window.clarity('set', 'share_source', source);
+                if (cleanSpec) window.clarity('set', 'share_specialty', cleanSpec);
+                window.clarity('event', 'share_edital');
+            } catch (_) { /* ignore */ }
+        }
+
+        // 2. Google Analytics 4 (caso gtag esteja ativo)
+        if (typeof window.gtag === 'function') {
+            try {
+                window.gtag('event', 'share', {
+                    method: method,
+                    content_type: cleanSpec ? 'especialidade' : 'edital',
+                    item_id: cleanSpec || 'edital-unificado-2027',
+                    share_source: source
+                });
+            } catch (_) { /* ignore */ }
+        }
+
+        // 3. Contador próprio em PHP no servidor de produção (ignora silenciosamente em preview estático)
+        const host = (window.location.hostname || '').toLowerCase();
+        const isStaticPreview = host.endsWith('github.io') || window.location.protocol === 'file:';
+        if (!SHARE_ENDPOINT || isStaticPreview) return;
+
+        const body = JSON.stringify({
+            method: method,
+            source: source,
+            specialty: cleanSpec
+        });
+
+        try {
+            if (navigator.sendBeacon) {
+                const blob = new Blob([body], { type: 'application/json' });
+                navigator.sendBeacon(SHARE_ENDPOINT, blob);
+                return;
+            }
+        } catch (_) { /* fallback para fetch */ }
+
+        try {
+            fetch(SHARE_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: body,
+                keepalive: true,
+                credentials: 'same-origin'
+            }).catch(function () {});
+        } catch (_) { /* ignore */ }
+    }
+
+    // Toast discreto de feedback ("Link copiado!")
+    let toastTimer = null;
+    function showShareToast(message) {
+        const toast = document.getElementById('share-toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toast.classList.remove('is-visible');
+        }, 2800);
+    }
+
+    // Popover de compartilhamento (Desktop / fallback quando Web Share nativo não é usado)
+    const popover = document.getElementById('share-popover');
+    const popoverTitle = document.getElementById('share-popover-title');
+    const popoverSubtitle = document.getElementById('share-popover-subtitle');
+    const popoverClose = document.getElementById('share-popover-close');
+    const copyBtn = document.getElementById('share-opt-copy');
+    const copyLabel = document.getElementById('share-opt-copy-label');
+    const waLink = document.getElementById('share-opt-whatsapp');
+    const tgLink = document.getElementById('share-opt-telegram');
+    const mailLink = document.getElementById('share-opt-email');
+
+    let activeShareContext = { source: 'cta', specialty: '' };
+    let lastTriggerEl = null;
+
+    function closeSharePopover() {
+        if (!popover || !popover.classList.contains('is-open')) return;
+        popover.classList.remove('is-open');
+        popover.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('share-popover-open');
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+            try { lastTriggerEl.focus({ preventScroll: true }); } catch (_) {}
+        }
+    }
+
+    function openSharePopover(source, specialty, triggerEl) {
+        if (!popover) return;
+        activeShareContext = { source: source || 'cta', specialty: specialty || '' };
+        lastTriggerEl = triggerEl || null;
+
+        const payload = buildSharePayload(specialty);
+        if (popoverTitle) {
+            popoverTitle.textContent = payload.specialty
+                ? `Compartilhar · ${payload.specialty}`
+                : 'Compartilhar edital';
+        }
+        if (popoverSubtitle) {
+            popoverSubtitle.textContent = payload.specialty
+                ? 'Envie os detalhes desta especialização e do Edital Unificado 2027.'
+                : 'Envie o Edital Unificado 2027 da FacMed UFF pelo canal de sua preferência.';
+        }
+
+        const fullWhatsAppText = `${payload.text} ${payload.url}`;
+        if (waLink) {
+            waLink.href = 'https://wa.me/?text=' + encodeURIComponent(fullWhatsAppText);
+        }
+        if (tgLink) {
+            tgLink.href = 'https://t.me/share/url?url=' + encodeURIComponent(payload.url) + '&text=' + encodeURIComponent(payload.text);
+        }
+        if (mailLink) {
+            mailLink.href = 'mailto:?subject=' + encodeURIComponent(payload.title) + '&body=' + encodeURIComponent(payload.text + '\n\n' + payload.url);
+        }
+        if (copyLabel) {
+            copyLabel.textContent = 'Copiar link';
+        }
+        if (copyBtn) {
+            copyBtn.classList.remove('is-copied');
+        }
+
+        popover.classList.add('is-open');
+        popover.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('share-popover-open');
+
+        if (popoverClose) {
+            setTimeout(function () {
+                try { popoverClose.focus({ preventScroll: true }); } catch (_) {}
+            }, 60);
+        }
+    }
+
+    async function copyToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+    }
+
+    async function handleShareTrigger(triggerEl) {
+        const source = triggerEl.getAttribute('data-share-source') || 'cta';
+        const specialty = triggerEl.getAttribute('data-share-specialty') || '';
+        const payload = buildSharePayload(specialty);
+
+        // No celular, usa o menu nativo do sistema (WhatsApp, Instagram, Telegram, etc.)
+        if (typeof navigator.share === 'function' && isLikelyMobileDevice()) {
+            try {
+                await navigator.share({
+                    title: payload.title,
+                    text: payload.text,
+                    url: payload.url
+                });
+                trackShareInternal('native', source, specialty);
+                showShareToast('Obrigado por compartilhar!');
+                return;
+            } catch (err) {
+                // Se o usuário cancelou o menu nativo, apenas encerra sem abrir fallback
+                if (err && err.name === 'AbortError') return;
+            }
+        }
+
+        // No computador (ou fallback), abre o painel limpo de opções
+        openSharePopover(source, specialty, triggerEl);
+    }
+
+    // Delegação global de cliques para qualquer botão [data-share-trigger] (inclusive injetado no modal)
+    document.addEventListener('click', function (ev) {
+        const trigger = ev.target && ev.target.closest ? ev.target.closest('[data-share-trigger]') : null;
+        if (trigger) {
+            ev.preventDefault();
+            handleShareTrigger(trigger);
+            return;
+        }
+
+        // Fecha popover ao clicar fora do card
+        if (popover && popover.classList.contains('is-open')) {
+            const card = popover.querySelector('.share-popover-card');
+            if (card && !card.contains(ev.target)) {
+                closeSharePopover();
+            }
+        }
+    });
+
+    if (popoverClose) {
+        popoverClose.addEventListener('click', closeSharePopover);
+    }
+
+    if (waLink) {
+        waLink.addEventListener('click', function () {
+            trackShareInternal('whatsapp', activeShareContext.source, activeShareContext.specialty);
+            closeSharePopover();
+        });
+    }
+    if (tgLink) {
+        tgLink.addEventListener('click', function () {
+            trackShareInternal('telegram', activeShareContext.source, activeShareContext.specialty);
+            closeSharePopover();
+        });
+    }
+    if (mailLink) {
+        mailLink.addEventListener('click', function () {
+            trackShareInternal('email', activeShareContext.source, activeShareContext.specialty);
+            closeSharePopover();
+        });
+    }
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async function () {
+            try {
+                await copyToClipboard(DEFAULT_SHARE_URL);
+                trackShareInternal('copy', activeShareContext.source, activeShareContext.specialty);
+                copyBtn.classList.add('is-copied');
+                if (copyLabel) copyLabel.textContent = 'Link copiado!';
+                showShareToast('Link do edital copiado!');
+                setTimeout(closeSharePopover, 850);
+            } catch (_) {
+                showShareToast('Não foi possível copiar o link.');
+            }
+        });
+    }
+
+    document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && popover && popover.classList.contains('is-open')) {
+            ev.stopPropagation();
+            closeSharePopover();
+        }
+    }, true);
+
+    // =========================================================================
+    // BOTÃO FLUTUANTE — APARECE AO CHEGAR EM #cronograma
+    // =========================================================================
+    const floatingBtn = document.getElementById('floating-share-btn');
+    const cronogramaEl = document.getElementById('cronograma');
+    const ctaSectionEl = document.getElementById('cta-final');
+
+    if (floatingBtn && cronogramaEl) {
+        let ctaVisible = false;
+        let rafPending = false;
+
+        if ('IntersectionObserver' in window && ctaSectionEl) {
+            const ctaObserver = new IntersectionObserver(function (entries) {
+                ctaVisible = entries.some(function (entry) { return entry.isIntersecting; });
+                scheduleFloatingUpdate();
+            }, { threshold: 0.15 });
+            ctaObserver.observe(ctaSectionEl);
+        }
+
+        function updateFloatingVisibility() {
+            rafPending = false;
+            // Se o modo waiting estiver ativo (#cronograma oculto), usa #faq como referência
+            const anchorEl = (cronogramaEl.offsetParent !== null)
+                ? cronogramaEl
+                : (document.getElementById('faq') || cronogramaEl);
+            const rect = anchorEl.getBoundingClientRect();
+            const reachedCronograma = rect.top <= window.innerHeight * 0.65;
+            const shouldShow = reachedCronograma && !ctaVisible;
+
+            floatingBtn.classList.toggle('is-visible', shouldShow);
+            floatingBtn.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+            floatingBtn.tabIndex = shouldShow ? 0 : -1;
+        }
+
+        function scheduleFloatingUpdate() {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(updateFloatingVisibility);
+        }
+
+        window.addEventListener('scroll', scheduleFloatingUpdate, { passive: true });
+        window.addEventListener('resize', scheduleFloatingUpdate, { passive: true });
+        scheduleFloatingUpdate();
+    }
+})();

@@ -21,7 +21,13 @@ window.UFF_SITE_CONFIG = {
 
     // Notificações Web Push (OneSignal — ativo no domínio oficial medicina.uff.br/editalUnificado/)
     oneSignalAppId: 'a28ba601-eed0-44a7-9b3e-a04164758b47',
-    oneSignalAllowedHosts: ['www.medicina.uff.br', 'medicina.uff.br']
+    oneSignalAllowedHosts: ['www.medicina.uff.br', 'medicina.uff.br'],
+
+    // Compartilhamento do edital + métricas internas (contador PHP no servidor + Clarity / GA4 opcional)
+    shareUrl: 'https://www.medicina.uff.br/editalUnificado/',
+    shareEndpoint: 'api/share-count.php',
+    // Opcional: se quiser enviar eventos também para o Google Analytics 4, cole o ID aqui (ex.: 'G-XXXXXXXXXX')
+    ga4MeasurementId: ''
 };
 
 // Aplica o modo antes da primeira pintura (sem flash visual entre modos)

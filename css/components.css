@@ -3063,3 +3063,278 @@
         #onesignal-bell-container {
             display: none !important;
         }
+
+        /* ============================================================== */
+        /* COMPARTILHAR EDITAL (BOTÕES INLINE, FLUTUANTE E POPOVER)       */
+        /* ============================================================== */
+        .share-vagas-row {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .share-inline-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.72rem 1.35rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: #E2E8F0;
+            background: rgba(4, 43, 31, 0.58);
+            border: 1px solid rgba(52, 211, 153, 0.28);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            cursor: pointer;
+            transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .share-inline-btn svg {
+            color: #34D399;
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .share-inline-btn:hover {
+            color: #FFFFFF;
+            background: rgba(6, 78, 59, 0.78);
+            border-color: rgba(52, 211, 153, 0.55);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+        }
+        .share-inline-btn:hover svg {
+            transform: scale(1.08);
+        }
+        .share-inline-btn:focus-visible {
+            outline: 2px solid #34D399;
+            outline-offset: 3px;
+        }
+
+        .share-cta-row {
+            margin-top: 1.25rem;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .spec-modal-share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .spec-modal-share-btn svg {
+            color: #34D399;
+            flex-shrink: 0;
+        }
+
+        /* Botão flutuante discreto (aparece ao chegar no Cronograma) */
+        .floating-share-btn {
+            position: fixed;
+            right: 1.25rem;
+            bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+            z-index: 42;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.78rem 1.2rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ECFDF5;
+            background: rgba(3, 38, 27, 0.88);
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            cursor: pointer;
+            opacity: 0;
+            transform: translate3d(0, 18px, 0) scale(0.95);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .floating-share-btn svg {
+            color: #34D399;
+            flex-shrink: 0;
+        }
+        .floating-share-btn.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            pointer-events: auto;
+        }
+        .floating-share-btn:hover {
+            background: rgba(6, 78, 59, 0.96);
+            border-color: rgba(110, 231, 183, 0.72);
+            color: #FFFFFF;
+            transform: translate3d(0, -2px, 0) scale(1.01);
+        }
+        .floating-share-btn:focus-visible {
+            outline: 2px solid #34D399;
+            outline-offset: 3px;
+        }
+        body.modal-open .floating-share-btn,
+        body:has(#specialty-modal[aria-hidden="false"]) .floating-share-btn,
+        body.share-popover-open .floating-share-btn {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: translate3d(0, 14px, 0) scale(0.95) !important;
+        }
+
+        /* Popover de opções de compartilhamento (Desktop / fallback) */
+        .share-popover {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(1, 16, 12, 0.62);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .share-popover.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .share-popover-card {
+            width: 100%;
+            max-width: 24rem;
+            background: linear-gradient(180deg, rgba(5, 44, 32, 0.97) 0%, rgba(2, 24, 18, 0.98) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            border-radius: 1.5rem;
+            padding: 1.35rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            transform: translate3d(0, 16px, 0) scale(0.98);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .share-popover.is-open .share-popover-card {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        .share-popover-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .share-popover-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.25;
+        }
+        .share-popover-subtitle {
+            margin-top: 0.25rem;
+            font-size: 0.8rem;
+            color: #94A3B8;
+            line-height: 1.45;
+        }
+        .share-popover-close {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #CBD5E1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .share-popover-close:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+        }
+        .share-popover-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+        .share-opt-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.78rem 0.9rem;
+            border-radius: 0.95rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #F1F5F9;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+        .share-opt-btn:hover {
+            background: rgba(52, 211, 153, 0.14);
+            border-color: rgba(52, 211, 153, 0.45);
+            transform: translateY(-1px);
+            color: #FFFFFF;
+        }
+        .share-opt-btn svg {
+            color: #34D399;
+            flex-shrink: 0;
+        }
+        .share-opt-btn.is-copied {
+            background: rgba(16, 185, 129, 0.24);
+            border-color: rgba(52, 211, 153, 0.7);
+            color: #ECFDF5;
+        }
+
+        /* Toast de confirmação */
+        .share-toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+            z-index: 65;
+            padding: 0.68rem 1.15rem;
+            border-radius: 9999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #ECFDF5;
+            background: rgba(4, 48, 34, 0.96);
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(-50%, 14px, 0);
+            transition: opacity 0.22s ease, transform 0.24s ease;
+        }
+        .share-toast.is-visible {
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0);
+        }
+
+        @media (min-width: 640px) {
+            .share-popover {
+                align-items: center;
+            }
+        }
+        @media (max-width: 639px) {
+            .floating-share-btn {
+                right: 0.95rem;
+                bottom: calc(0.95rem + env(safe-area-inset-bottom, 0px));
+                padding: 0.72rem 1.05rem;
+                font-size: 0.82rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .floating-share-btn,
+            .share-popover,
+            .share-popover-card,
+            .share-toast,
+            .share-inline-btn {
+                transition: none !important;
+            }
+        }

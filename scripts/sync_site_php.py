@@ -23,6 +23,7 @@ JS_MODULES = [
     'js/kinetic-typography.js',
     'js/faq-grid.js',
     'js/ui-interactions.js',
+    'js/share-edital.js',
     'js/waitlist.js',
     'js/aurora-bg.js',
 ]
@@ -53,7 +54,7 @@ AddType text/calendar .ics
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so https://cdn.onesignal.com https://onesignal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://onesignal.com https://*.onesignal.com; connect-src 'self' https://*.clarity.ms https://tally.so https://onesignal.com https://*.onesignal.com; worker-src 'self' https://cdn.onesignal.com; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so https://cdn.onesignal.com https://onesignal.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://onesignal.com https://*.onesignal.com https://www.google-analytics.com; connect-src 'self' https://*.clarity.ms https://tally.so https://onesignal.com https://*.onesignal.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' https://cdn.onesignal.com; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
   <FilesMatch "^(index\\.php|index\\.html)?$">
     Header always set Link "<https://www.medicina.uff.br/editalUnificado/>; rel=\"canonical\""
   </FilesMatch>
@@ -209,12 +210,27 @@ def main():
     with open(os.path.join(OUT_DIR, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
         fh.write(PROD_SITEMAP_XML)
 
-    # 3. CSS e JS de produção
+    # 3. API interna de métricas de compartilhamento + proteção da pasta data/
+    copy_file('php/share-count.php', 'api/share-count.php')
+    data_dir = os.path.join(OUT_DIR, 'data')
+    os.makedirs(data_dir, exist_ok=True)
+    with open(os.path.join(data_dir, '.htaccess'), 'w', encoding='utf-8') as fh:
+        fh.write(
+            "<IfModule mod_authz_core.c>\n"
+            "  Require all denied\n"
+            "</IfModule>\n"
+            "<IfModule !mod_authz_core.c>\n"
+            "  Order allow,deny\n"
+            "  Deny from all\n"
+            "</IfModule>\n"
+        )
+
+    # 4. CSS e JS de produção
     copy_file('css/bundle.min.css')
     copy_file('js/site-config.js')
     copy_file('js/bundle.min.js')
 
-    # 4. Todos os assets efetivamente referenciados + sprite sheets
+    # 5. Todos os assets efetivamente referenciados + sprite sheets
     assets = collect_referenced_assets()
     for asset_rel in assets:
         copy_file(asset_rel)
