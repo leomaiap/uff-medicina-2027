@@ -23,11 +23,11 @@ window.UFF_SITE_CONFIG = {
     oneSignalAppId: 'a28ba601-eed0-44a7-9b3e-a04164758b47',
     oneSignalAllowedHosts: ['www.medicina.uff.br', 'medicina.uff.br'],
 
-    // Compartilhamento do edital + métricas internas (contador PHP no servidor + Clarity / GA4 opcional)
+    // Compartilhamento do edital + métricas internas (contador PHP no servidor + Clarity + Google Analytics 4)
     shareUrl: 'https://www.medicina.uff.br/editalUnificado/',
     shareEndpoint: 'api/share-count.php',
-    // Opcional: se quiser enviar eventos também para o Google Analytics 4, cole o ID aqui (ex.: 'G-XXXXXXXXXX')
-    ga4MeasurementId: ''
+    // Google Analytics 4 oficial (mesmo ID ativo em siteFacMedUFF/novo site/concursoLatoSensu2026.php)
+    ga4MeasurementId: 'G-GPLHRB7HWS'
 };
 
 // Aplica o modo antes da primeira pintura (sem flash visual entre modos)

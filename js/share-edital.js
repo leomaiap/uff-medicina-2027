@@ -9,8 +9,10 @@
     const SHARE_ENDPOINT = cfg.shareEndpoint || 'api/share-count.php';
     const GA4_ID = typeof cfg.ga4MeasurementId === 'string' ? cfg.ga4MeasurementId.trim() : '';
 
-    // Carrega Google Analytics (GA4) automaticamente se ga4MeasurementId estiver configurado em site-config.js
-    if (GA4_ID && /^G-[A-Z0-9]+$/i.test(GA4_ID) && typeof window.gtag !== 'function') {
+    // Carrega Google Analytics (GA4) automaticamente em produção (ignora localhost/file para não poluir métricas)
+    const currentHost = (window.location.hostname || '').toLowerCase();
+    const isLocalTestHost = !currentHost || currentHost === 'localhost' || currentHost === '127.0.0.1' || window.location.protocol === 'file:';
+    if (!isLocalTestHost && GA4_ID && /^G-[A-Z0-9]+$/i.test(GA4_ID) && typeof window.gtag !== 'function') {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
