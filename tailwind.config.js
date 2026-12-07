@@ -1,24 +1,45 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./index.html", "./**/*.html"],
+  content: [
+    './index.html',
+    './js/faq-grid.js',
+    './js/hero-parallax.js',
+    './js/kinetic-typography.js',
+    './js/scrolly-jaleco.js',
+    './js/share-edital.js',
+    './js/smooth-scroll.js',
+    './js/specialties-carousel.js',
+    './js/specialties-data.js',
+    './js/ui-interactions.js',
+    './js/waitlist.js'
+  ],
   theme: {
     extend: {
       colors: {
-        facmed: {
-          primary: '#006843',   // Verde Solene UFF
-          dark: '#004d32',      // Verde Escuro Institucional
-          surface: '#FAFAF9',   // Fundo Claro Editorial (Warm White / Stone)
-          card: '#FFFFFF',      // Branco Puro para Cartões e Fichas
-          accent: '#006843',
-          subtle: '#F0FDF4',    // Verde muito suave para badges informativos
+        brand: {
+          base: '#08382b',
+          surface: '#0d4838',
+          surfaceLight: '#125845',
+          primary: '#006843',
+          emerald: '#009E5E',
+          accent: '#10B981',
+          glow: '#34D399',
+          gold: '#FACC15',
+          cream: '#F4EFEA',
         }
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        serif: ['Lora', 'Georgia', 'Times New Roman', 'serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        mono: ['"Space Grotesk"', 'monospace'],
       },
+      boxShadow: {
+        'glow-emerald': '0 0 45px -5px rgba(16, 185, 129, 0.4)',
+        'glow-gold': '0 0 35px -5px rgba(250, 204, 21, 0.35)',
+        'glow-card': '0 20px 50px -10px rgba(0, 0, 0, 0.7)',
+        'avenora-card': '0 30px 60px -12px rgba(0, 0, 0, 0.55)',
+      }
     },
   },
   plugins: [],
-}
+};

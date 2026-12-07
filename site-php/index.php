@@ -180,40 +180,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS v3 via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            base: '#08382b',        // Fundo Verde Esmeralda Editorial Mais Claro
-                            surface: '#0d4838',     // Superfície de Cards Harmonizada
-                            surfaceLight: '#125845',
-                            primary: '#006843',     // Verde Institucional Oficial UFF
-                            emerald: '#009E5E',     // Verde Esmeralda Vibrante
-                            accent: '#10B981',      // Acento Luminoso
-                            glow: '#34D399',        // Brilho de Destaque
-                            gold: '#FACC15',        // Dourado Nobre
-                            cream: '#F4EFEA',       // Texto Off-White Editorial
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        mono: ['"Space Grotesk"', 'monospace'],
-                    },
-                    boxShadow: {
-                        'glow-emerald': '0 0 45px -5px rgba(16, 185, 129, 0.4)',
-                        'glow-gold': '0 0 35px -5px rgba(250, 204, 21, 0.35)',
-                        'glow-card': '0 20px 50px -10px rgba(0, 0, 0, 0.7)',
-                        'avenora-card': '0 30px 60px -12px rgba(0, 0, 0, 0.55)',
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS v3 compilado estaticamente em css/bundle.min.css (zero JS de compilação em runtime) -->
 
     <!-- Preload de Alta Prioridade dos Assets do Hero -->
     <link rel="preload" as="image" href="assets/img/medicos-cutout.webp" fetchpriority="high">
@@ -433,7 +400,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto relative z-10">
                 
                 <!-- Card 1: 104 VAGAS -->
-                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/60 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/80 relative overflow-hidden transition-all duration-300">
                     <div class="flex items-baseline">
                         <span id="counter-vagas" class="font-mono font-black text-5xl sm:text-6xl text-white tracking-tight" aria-label="104 vagas">0</span>
                         <span class="font-mono font-black text-3xl sm:text-4xl text-white ml-1">+</span>
@@ -443,7 +410,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <!-- Card 2: 14 CURSOS DE ESPECIALIZAÇÃO -->
-                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/60 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/80 relative overflow-hidden transition-all duration-300">
                     <div class="flex items-baseline">
                         <span id="counter-especialidades" class="font-mono font-black text-5xl sm:text-6xl text-white tracking-tight" aria-label="14 cursos de especialização">0</span>
                     </div>
@@ -452,7 +419,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <!-- Card 3: 100% PÚBLICA E GRATUITA -->
-                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/60 backdrop-blur-md relative overflow-hidden transition-all duration-300">
+                <div class="stat-card p-7 sm:p-8 rounded-2xl md:rounded-3xl bg-brand-surface/80 relative overflow-hidden transition-all duration-300">
                     <div class="flex items-baseline">
                         <span id="counter-gratuito" class="font-mono font-black text-5xl sm:text-6xl text-white tracking-tight" aria-label="100 por cento gratuito">0</span>
                         <span class="font-mono font-black text-3xl sm:text-4xl text-white ml-0.5">%</span>

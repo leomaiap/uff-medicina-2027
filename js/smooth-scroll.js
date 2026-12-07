@@ -13,12 +13,12 @@
         }
 
         const lenis = new Lenis({
-            duration: 1.05,
+            duration: 0.85,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             orientation: 'vertical',
             gestureOrientation: 'vertical',
             smoothWheel: true,
-            wheelMultiplier: 0.95,
+            wheelMultiplier: 1.0,
             touchMultiplier: 1.4,
             syncTouch: false
         });
@@ -31,7 +31,7 @@
             gsap.ticker.add((time) => {
                 lenis.raf(time * 1000);
             });
-            gsap.ticker.lagSmoothing(0);
+            gsap.ticker.lagSmoothing(500, 33);
         } else {
             function fallbackRaf(time) {
                 lenis.raf(time);

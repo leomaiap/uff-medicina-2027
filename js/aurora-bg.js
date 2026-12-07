@@ -315,7 +315,11 @@ void main() {
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
 
-        const canAnimate = () => !document.hidden && !reduce && isBelowHero;
+        const modalEl = document.getElementById('specialty-modal');
+        const isModalVisible = () => Boolean(modalEl && modalEl.getAttribute('aria-hidden') === 'false');
+        const canAnimate = () => !document.hidden && !reduce && isBelowHero && !isModalVisible();
+        const MIN_FRAME_MS = 1000 / 30;
+        let lastRenderTime = 0;
 
         const frame = (now) => {
             raf = 0;
@@ -323,7 +327,13 @@ void main() {
                 last = 0;
                 return;
             }
-            const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
+            if (lastRenderTime && (now - lastRenderTime) < MIN_FRAME_MS) {
+                raf = requestAnimationFrame(frame);
+                return;
+            }
+            lastRenderTime = now;
+
+            const dt = last ? clamp((now - last) / 1000, 0.0005, 0.06) : 1 / 30;
             last = now;
             state.clock += dt * settings.speed;
 
@@ -349,11 +359,17 @@ void main() {
             }
         };
 
+        if (modalEl && 'MutationObserver' in window) {
+            new MutationObserver(() => {
+                if (!isModalVisible()) wake();
+            }).observe(modalEl, { attributes: true, attributeFilter: ['aria-hidden'] });
+        }
+
         const resize = () => {
             const width = Math.max(1, container.clientWidth);
             const height = Math.max(1, container.clientHeight);
-            // Cap DPR para manter 60fps suaves sem sobrecarregar GPU
-            const ratio = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1 : 1.15);
+            // Aurora é um gradiente difuso: renderizar em ~0.4x com upscaling bilinear da GPU reduz ~85% da carga de shader sem perda visual
+            const ratio = isCoarsePointer ? 0.35 : 0.42;
             view.width = width;
             view.height = height;
             canvas.width = Math.max(1, Math.round(width * ratio));

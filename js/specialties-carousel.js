@@ -257,8 +257,8 @@ document.addEventListener("DOMContentLoaded", () => {
                                  height="587"
                                  alt="${spec.title} - Faculdade de Medicina da UFF"
                                  class="spec-card-img"
-                                 loading="eager"
-                                 decoding="sync">
+                                 loading="${realIndex < 4 ? 'eager' : 'lazy'}"
+                                 decoding="async">
                         </div>
                         <div class="spec-card-gradient"></div>
                         <div class="spec-card-body">
@@ -644,12 +644,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     const x = -R * (1 - Math.cos(ang)) * CURVE;
                     const rot = (ang * 180) / Math.PI;
                     const p = Math.max(0, Math.min(1, 1 - steps));
-                    const blurPx = prefersReducedMotion ? 0 : (steps < 0.02 ? 0 : steps * BLUR_STEP);
 
                     el.style.visibility = 'visible';
                     el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translateY(-50%) rotate(${rot.toFixed(2)}deg)`;
                     el.style.opacity = opacity.toFixed(3);
-                    el.style.filter = blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
                     el.style.setProperty('--ow-p', p.toFixed(3));
                     el.style.zIndex = String(Math.round(50 - steps * 4));
                 }
