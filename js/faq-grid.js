@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
             {
                 "num": "4.7",
                 "q": "Onde encontro o conteúdo programático para estudar?",
-                "a": "Anexo III."
+                "a": "No Anexo III, que apresenta o conteúdo programático específico de cada curso."
             },
             {
                 "num": "4.8",
