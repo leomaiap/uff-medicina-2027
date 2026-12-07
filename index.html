@@ -764,23 +764,32 @@
                         </p>
                     </div>
 
-                    <!-- Digits Counter -->
-                    <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center w-full sm:w-auto shrink-0">
-                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
-                            <span id="hud-days" class="font-mono font-black text-2xl sm:text-4xl text-white">50</span>
-                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Dias</span>
+                    <!-- Digits Counter ("Faltam [cronômetro] para iniciar / finalizar") -->
+                    <div id="hud-timer-shell" class="hud-timer-shell w-full sm:w-auto shrink-0" data-timer-state="ending">
+                        <span id="hud-timer-prefix" class="hud-timer-prefix">Faltam</span>
+
+                        <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
+                            <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                                <span id="hud-days" class="font-mono font-black text-2xl sm:text-4xl text-white">04</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Dias</span>
+                            </div>
+                            <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                                <span id="hud-hours" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Horas</span>
+                            </div>
+                            <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                                <span id="hud-minutes" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Min</span>
+                            </div>
+                            <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
+                                <span id="hud-seconds" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Seg</span>
+                            </div>
                         </div>
-                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
-                            <span id="hud-hours" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
-                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Horas</span>
-                        </div>
-                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
-                            <span id="hud-minutes" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
-                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Min</span>
-                        </div>
-                        <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
-                            <span id="hud-seconds" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
-                            <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Seg</span>
+
+                        <div id="hud-timer-suffix-pill" class="hud-timer-suffix-pill">
+                            <span class="hud-timer-dot" aria-hidden="true"></span>
+                            <span id="hud-timer-suffix">para finalizar</span>
                         </div>
                     </div>
                 </div>

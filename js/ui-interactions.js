@@ -6,13 +6,17 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2026-12-07T00:00:00-03:00',
                 target: '2026-12-07T00:00:00-03:00',
-                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 01/2026',
+                timerState: 'starting',
+                timerSuffix: 'para iniciar',
+                eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Período de Isenção da Taxa',
                 desc: 'De <strong class="text-white">07/12</strong> a <strong class="text-white">11/12/2026</strong>, para inscritos no CadÚnico e servidores da UFF. Resultado em <strong class="text-white">16/12/2026</strong>.'
             },
             {
                 until: '2026-12-11T23:59:59-03:00',
                 target: '2026-12-11T23:59:59-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Período de Isenção da Taxa',
                 desc: 'Solicitação aberta até <strong class="text-white">11/12/2026</strong> para inscritos no CadÚnico e servidores da UFF.'
@@ -20,6 +24,8 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2026-12-16T17:00:00-03:00',
                 target: '2026-12-16T17:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para a divulgação',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Resultado da Análise de Isenção',
                 desc: 'Divulgação prevista para <strong class="text-white">16/12/2026</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>.'
@@ -27,13 +33,17 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-01-01T11:00:00-03:00',
                 target: '2027-01-01T11:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para iniciar',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
-                title: 'Abertura das Inscrições (PASUFF)',
+                title: 'Período de Inscrições (PASUFF)',
                 desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11:00h)</strong> a <strong class="text-white">22/01/2027 (16:00h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
             },
             {
                 until: '2027-01-22T16:00:00-03:00',
                 target: '2027-01-22T16:00:00-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Período de Inscrições e Pagamento',
                 desc: 'Inscrições abertas no <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16:00h)</strong>.'
@@ -41,6 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-01-26T17:00:00-03:00',
                 target: '2027-01-26T17:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para a divulgação',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Homologação das Inscrições',
                 desc: 'Homologação e locais de prova divulgados em <strong class="text-white">26/01/2027</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>.'
@@ -48,13 +60,26 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-01-31T07:30:00-03:00',
                 target: '2027-01-31T07:30:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para iniciar',
                 eyebrow: 'Próxima etapa · 1ª Etapa',
                 title: 'Prova Escrita Presencial',
                 desc: 'Dia <strong class="text-white">31/01/2027</strong> na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói).<br>Abertura dos portões: <strong class="text-white">07:30h</strong> · Fechamento: <strong class="text-white">09:00h</strong>.<br>Horário de aplicação: <strong class="text-white">10:00h às 13:00h</strong> (exceto Radiologia e Radiologia do Tórax: 10:00h às 11:00h).'
             },
             {
+                until: '2027-01-31T13:00:00-03:00',
+                target: '2027-01-31T13:00:00-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
+                eyebrow: 'Etapa em andamento · 1ª Etapa',
+                title: 'Prova Escrita Presencial',
+                desc: 'Aplicação hoje (<strong class="text-white">31/01/2027</strong>) na FacMed UFF das <strong class="text-white">10:00h às 13:00h</strong> (Radiologia e Radiologia do Tórax: 10:00h às 11:00h). Fechamento dos portões às <strong class="text-white">09:00h</strong>.'
+            },
+            {
                 until: '2027-02-04T17:00:00-03:00',
                 target: '2027-02-04T17:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para a divulgação',
                 eyebrow: 'Próxima etapa · 1ª Etapa',
                 title: 'Resultado da Prova Escrita',
                 desc: 'Divulgação em <strong class="text-white">04/02/2027</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>. Recursos em 04 e 05/02/2027.'
@@ -62,6 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-02-05T23:59:59-03:00',
                 target: '2027-02-05T23:59:59-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Recurso da Prova Escrita',
                 desc: 'Prazo para recursos da 1ª etapa aberto até <strong class="text-white">05/02/2027</strong>.'
@@ -69,6 +96,8 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-02-12T10:00:00-03:00',
                 target: '2027-02-12T10:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para a divulgação',
                 eyebrow: 'Próxima etapa · 1ª Etapa',
                 title: 'Convocação para a 2ª Etapa',
                 desc: 'Resultado dos recursos da prova escrita e convocação para análise curricular em <strong class="text-white">12/02/2027</strong>.'
@@ -76,13 +105,17 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-02-15T09:00:00-03:00',
                 target: '2027-02-15T09:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para iniciar',
                 eyebrow: 'Próxima etapa · 2ª Etapa',
-                title: 'Entrega de Comprovantes',
+                title: '2ª Etapa: Análise Curricular',
                 desc: 'Entrega presencial na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói), de <strong class="text-white">15/02</strong> a <strong class="text-white">17/02/2027 (09:00h às 16:00h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
             },
             {
                 until: '2027-02-17T16:00:00-03:00',
                 target: '2027-02-17T16:00:00-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: '2ª Etapa: Análise Curricular',
                 desc: 'Entrega presencial de comprovantes na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói) aberta até <strong class="text-white">17/02/2027 (16:00h)</strong>, exceto Anestesiologia, Cardiologia e Pneumologia.'
@@ -90,6 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-02-25T17:00:00-03:00',
                 target: '2027-02-25T17:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para a divulgação',
                 eyebrow: 'Próxima etapa · 2ª Etapa',
                 title: 'Resultado da Análise Curricular',
                 desc: 'Divulgação em <strong class="text-white">25/02/2027</strong> em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>. Recursos em 25 e 26/02/2027.'
@@ -97,6 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-02-26T23:59:59-03:00',
                 target: '2027-02-26T23:59:59-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Recurso da Análise Curricular',
                 desc: 'Prazo para recursos da 2ª etapa aberto até <strong class="text-white">26/02/2027</strong>.'
@@ -104,29 +141,47 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 until: '2027-03-01T13:00:00-03:00',
                 target: '2027-03-01T13:00:00-03:00',
+                timerState: 'starting',
+                timerSuffix: 'para iniciar',
                 eyebrow: 'Próxima etapa · Resultado Final',
-                title: 'Divulgação do Resultado Final',
-                desc: 'Resultado dos recursos e classificação final em <strong class="text-white">01/03/2027</strong>.'
+                title: 'Resultado Final e Matrícula',
+                desc: 'Resultado dos recursos, classificação final e abertura da pré-matrícula em <strong class="text-white">01/03/2027 (13:00h)</strong>.'
             },
             {
                 until: '2027-03-04T23:59:59-03:00',
                 target: '2027-03-04T23:59:59-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Matrícula dos Classificados',
                 desc: 'Pré-matrícula eletrônica aberta de <strong class="text-white">01/03</strong> a <strong class="text-white">04/03/2027</strong>.'
             },
             {
-                until: '2027-03-05T17:00:00-03:00',
+                until: '2027-03-05T09:00:00-03:00',
                 target: '2027-03-05T09:00:00-03:00',
-                eyebrow: 'Etapa final · Edital Unificado CMM Nº 01/2026',
+                timerState: 'starting',
+                timerSuffix: 'para iniciar',
+                eyebrow: 'Etapa final · Edital Unificado CMM Nº 1/2026',
                 title: 'Curso de Integração Acadêmica',
                 desc: 'Integração obrigatória em <strong class="text-white">05/03/2027</strong> na Faculdade de Medicina da UFF.'
+            },
+            {
+                until: '2027-03-05T17:00:00-03:00',
+                target: '2027-03-05T17:00:00-03:00',
+                timerState: 'ending',
+                timerSuffix: 'para finalizar',
+                eyebrow: 'Etapa em andamento · Etapa final',
+                title: 'Curso de Integração Acadêmica',
+                desc: 'Integração obrigatória em andamento hoje (<strong class="text-white">05/03/2027</strong>) na Faculdade de Medicina da UFF.'
             }
         ];
 
         const hudEyebrowEl = document.getElementById('hud-eyebrow');
         const hudTitleEl = document.getElementById('hud-title');
         const hudDescEl = document.getElementById('hud-desc');
+        const hudTimerShellEl = document.getElementById('hud-timer-shell');
+        const hudTimerPrefixEl = document.getElementById('hud-timer-prefix');
+        const hudTimerSuffixEl = document.getElementById('hud-timer-suffix');
         const daysEl = document.getElementById('hud-days');
         const hoursEl = document.getElementById('hud-hours');
         const minutesEl = document.getElementById('hud-minutes');
@@ -155,10 +210,19 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (hudEyebrowEl) hudEyebrowEl.textContent = stage.eyebrow;
                     if (hudTitleEl) hudTitleEl.textContent = stage.title;
                     if (hudDescEl) hudDescEl.innerHTML = stage.desc;
+                    if (hudTimerShellEl) hudTimerShellEl.setAttribute('data-timer-state', stage.timerState || 'starting');
+                    if (hudTimerPrefixEl) {
+                        hudTimerPrefixEl.textContent = 'Faltam';
+                        hudTimerPrefixEl.hidden = false;
+                    }
+                    if (hudTimerSuffixEl) hudTimerSuffixEl.textContent = stage.timerSuffix || 'para iniciar';
                 } else {
-                    if (hudEyebrowEl) hudEyebrowEl.textContent = 'Edital Unificado CMM Nº 01/2026 · Turmas 2027';
+                    if (hudEyebrowEl) hudEyebrowEl.textContent = 'Edital Unificado CMM Nº 1/2026 · Turmas 2027';
                     if (hudTitleEl) hudTitleEl.textContent = 'Processo Seletivo Concluído';
                     if (hudDescEl) hudDescEl.innerHTML = 'Todas as etapas previstas no cronograma foram encerradas. Acompanhe convocações em <a href="https://editais.uff.br/11855" target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline hover:text-white">editais.uff.br/11855 ↗</a>.';
+                    if (hudTimerShellEl) hudTimerShellEl.setAttribute('data-timer-state', 'done');
+                    if (hudTimerPrefixEl) hudTimerPrefixEl.hidden = true;
+                    if (hudTimerSuffixEl) hudTimerSuffixEl.textContent = 'cronograma encerrado';
                 }
                 syncTimelineStepStates(nowMs);
             }

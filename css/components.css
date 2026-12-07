@@ -3338,3 +3338,66 @@
                 transition: none !important;
             }
         }
+
+        /* ============================================================== */
+        /* INDICADOR DO CRONÔMETRO ("Faltam [cronômetro] para iniciar/finalizar") */
+        /* ============================================================== */
+        .hud-timer-shell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .hud-timer-prefix {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(203, 213, 225, 0.9);
+            line-height: 1;
+        }
+        .hud-timer-prefix[hidden] {
+            display: none !important;
+        }
+        .hud-timer-suffix-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.32rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            color: #A7F3D0;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+        }
+        .hud-timer-dot {
+            width: 0.44rem;
+            height: 0.44rem;
+            border-radius: 9999px;
+            background: #34D399;
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+            flex-shrink: 0;
+        }
+        .hud-timer-shell[data-timer-state="ending"] .hud-timer-suffix-pill {
+            color: #FDE68A;
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+        .hud-timer-shell[data-timer-state="ending"] .hud-timer-dot {
+            background: #FBBF24;
+            box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+        }
+        .hud-timer-shell[data-timer-state="done"] .hud-timer-suffix-pill {
+            color: #94A3B8;
+            background: rgba(148, 163, 184, 0.12);
+            border-color: rgba(148, 163, 184, 0.25);
+        }
+        .hud-timer-shell[data-timer-state="done"] .hud-timer-dot {
+            background: #64748B;
+            box-shadow: none;
+        }
