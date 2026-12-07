@@ -1,0 +1,41 @@
+name: Avisos Push do Cronograma (OneSignal)
+
+on:
+  # Executa todos os dias às 08:30h (horário de Brasília = 11:30 UTC)
+  schedule:
+    - cron: '30 11 * * *'
+
+  # Permite disparar manualmente com 1 clique (ex.: para enviar o aviso de hoje imediatamente)
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: 'Data da etapa (YYYY-MM-DD). Deixe em branco para usar a data de hoje (Brasília).'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  send-stage-push:
+    name: Verificar etapa do dia e enviar Web Push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Disparar notificação da etapa (se houver hoje)
+        env:
+          ONESIGNAL_APP_ID: 'a28ba601-eed0-44a7-9b3e-a04164758b47'
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.target_date }}" ]; then
+            python3 scripts/send_stage_push.py --date "${{ inputs.target_date }}"
+          else
+            python3 scripts/send_stage_push.py
+          fi
