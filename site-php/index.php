@@ -537,7 +537,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 <!-- Navigation Controls + Loop Status -->
                 <div class="flex items-center gap-3 self-start sm:self-end shrink-0">
                     <button id="spec-loop-toggle" class="px-3.5 py-2 rounded-full text-xs font-mono font-semibold text-slate-300 hover:text-white bg-white/5 transition-all flex items-center gap-2" aria-label="Pausar ou Retomar Giro Automático">
-                        <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse" id="loop-indicator"></span>
+                        <svg id="loop-icon" width="11" height="11" class="shrink-0 text-slate-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                        </svg>
                         <span id="loop-label">Auto-Loop</span>
                     </button>
                     <button id="spec-prev" class="spec-nav-btn" aria-label="Curso Anterior">
@@ -809,10 +812,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             </div>
                         </div>
 
-                        <div id="hud-timer-suffix-pill" class="hud-timer-suffix-pill">
-                            <span class="hud-timer-dot" aria-hidden="true"></span>
-                            <span id="hud-timer-suffix">para finalizar</span>
-                        </div>
+                        <span id="hud-timer-suffix" class="hud-timer-suffix">para finalizar</span>
                     </div>
                 </div>
             </div>
@@ -839,7 +839,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
                     <div class="push-alerts-actions">
                         <button type="button" id="push-subscribe-btn" class="push-alerts-btn">
-                            <span class="push-alerts-btn-dot" aria-hidden="true"></span>
                             <span id="push-subscribe-label">Ativar notificações</span>
                         </button>
                         <button type="button" id="push-unsubscribe-btn" class="push-alerts-unsub" hidden>

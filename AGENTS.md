@@ -11,3 +11,7 @@ A pasta `site-php/` contém **exatamente** o pacote enxuto pronto para envio ao 
    ```
    (ou `npm run sync:php`). Isso recompila `js/bundle.min.js` e replica automaticamente todas as alterações para `site-php/` sem deixar arquivos órfãos.
 3. Inclua as alterações de `site-php/` no mesmo commit.
+
+## Regra visual obrigatória (UI / Design)
+- **Proibido** usar pílulas/badges decorativos de status (etiquetas arredondadas em volta de textos não clicáveis) e **proibido** usar pontinhos piscando ou brilhando (`animate-pulse`, bolinhas de status luminosas, etc.) em qualquer parte do site. Prefira sempre tipografia limpa e direta.
+

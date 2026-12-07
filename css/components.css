@@ -1797,27 +1797,17 @@
             align-items: center;
             gap: 0.45rem;
         }
-        .spec-cred-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.16rem 0.62rem;
-            border-radius: 9999px;
-            font-size: 0.76rem;
+        .spec-cred-status {
             font-weight: 700;
-            letter-spacing: 0.02em;
-            line-height: 1.3;
+            color: #FFFFFF;
         }
-        .spec-cred-badge.is-yes {
-            background: rgba(16, 185, 129, 0.22);
+        .spec-cred-status.is-yes {
             color: #6EE7B7;
         }
-        .spec-cred-badge.is-no {
-            background: rgba(255, 255, 255, 0.12);
-            color: rgba(255, 255, 255, 0.88);
+        .spec-cred-status.is-no {
+            color: rgba(255, 255, 255, 0.9);
         }
-        .spec-cred-badge.is-pending {
-            background: rgba(245, 158, 11, 0.22);
+        .spec-cred-status.is-pending {
             color: #FCD34D;
         }
         .spec-cred-note {
@@ -3003,18 +2993,6 @@
             color: #A7F3D0;
             box-shadow: none;
         }
-        .push-alerts-btn-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 9999px;
-            background: #FACC15;
-            box-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
-            flex-shrink: 0;
-        }
-        .push-alerts-btn.is-subscribed .push-alerts-btn-dot {
-            background: #34D399;
-            box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
-        }
         .push-alerts-unsub {
             display: inline-flex;
             align-items: center;
@@ -3340,64 +3318,22 @@
         }
 
         /* ============================================================== */
-        /* INDICADOR DO CRONÔMETRO ("Faltam [cronômetro] para iniciar/finalizar") */
+        /* INDICADOR DO CRONÔMETRO (TIPOGRAFIA PURA — SEM PÍLULA/PONTO)    */
         /* ============================================================== */
         .hud-timer-shell {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.48rem;
         }
-        .hud-timer-prefix {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: rgba(203, 213, 225, 0.9);
-            line-height: 1;
+        .hud-timer-prefix,
+        .hud-timer-suffix {
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: rgba(203, 213, 225, 0.88);
+            line-height: 1.2;
         }
         .hud-timer-prefix[hidden] {
             display: none !important;
-        }
-        .hud-timer-suffix-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.32rem 0.85rem;
-            border-radius: 9999px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            line-height: 1.2;
-            color: #A7F3D0;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(52, 211, 153, 0.32);
-            transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
-        }
-        .hud-timer-dot {
-            width: 0.44rem;
-            height: 0.44rem;
-            border-radius: 9999px;
-            background: #34D399;
-            box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
-            flex-shrink: 0;
-        }
-        .hud-timer-shell[data-timer-state="ending"] .hud-timer-suffix-pill {
-            color: #FDE68A;
-            background: rgba(245, 158, 11, 0.14);
-            border-color: rgba(251, 191, 36, 0.35);
-        }
-        .hud-timer-shell[data-timer-state="ending"] .hud-timer-dot {
-            background: #FBBF24;
-            box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
-        }
-        .hud-timer-shell[data-timer-state="done"] .hud-timer-suffix-pill {
-            color: #94A3B8;
-            background: rgba(148, 163, 184, 0.12);
-            border-color: rgba(148, 163, 184, 0.25);
-        }
-        .hud-timer-shell[data-timer-state="done"] .hud-timer-dot {
-            background: #64748B;
-            box-shadow: none;
         }
