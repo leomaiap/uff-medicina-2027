@@ -71,10 +71,16 @@
     function trackPageVisitInternal() {
         const device = isLikelyMobileDevice() ? 'mobile' : 'desktop';
         const ref = typeof document.referrer === 'string' ? document.referrer.slice(0, 260) : '';
+        let utmSource = '';
+        try {
+            const qs = new URLSearchParams(window.location.search || '');
+            utmSource = (qs.get('utm_source') || qs.get('origem') || qs.get('ref') || '').trim().slice(0, 64);
+        } catch (_) { /* ignore */ }
         sendMetricBeacon({
             type: 'visit',
             device: device,
-            referrer: ref
+            referrer: ref,
+            utmSource: utmSource
         });
     }
     if (document.visibilityState !== 'prerender') {

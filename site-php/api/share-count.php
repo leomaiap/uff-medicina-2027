@@ -112,7 +112,38 @@ function uff_is_bot_ua(string $ua): bool {
     );
 }
 
-function uff_classify_referrer(string $rawRef, string $serverHost): string {
+function uff_classify_referrer(string $rawRef, string $serverHost, string $utmSource = ''): string {
+    $utm = strtolower(trim($utmSource));
+    if ($utm !== '') {
+        if (in_array($utm, ['linksfacmed', 'links-facmed', 'links_facmed', 'bio', 'linktree'], true)) {
+            return 'Links FacMed (Bio)';
+        }
+        if (in_array($utm, ['instagram', 'ig'], true)) {
+            return 'Instagram';
+        }
+        if (in_array($utm, ['whatsapp', 'wpp', 'zap'], true)) {
+            return 'WhatsApp';
+        }
+        if (in_array($utm, ['facebook', 'fb'], true)) {
+            return 'Facebook';
+        }
+        if ($utm === 'linkedin') {
+            return 'LinkedIn';
+        }
+        if (in_array($utm, ['telegram', 'tg'], true)) {
+            return 'Telegram';
+        }
+        if (in_array($utm, ['email', 'e-mail', 'newsletter'], true)) {
+            return 'E-mail';
+        }
+        if (in_array($utm, ['uff', 'portal-uff', 'portal_uff', 'site-uff'], true)) {
+            return 'Portal UFF';
+        }
+        if (in_array($utm, ['youtube', 'yt'], true)) {
+            return 'YouTube';
+        }
+    }
+
     $rawRef = trim($rawRef);
     if ($rawRef === '') {
         return 'Direto';
@@ -120,6 +151,9 @@ function uff_classify_referrer(string $rawRef, string $serverHost): string {
     $host = strtolower((string)(parse_url($rawRef, PHP_URL_HOST) ?? ''));
     if ($host === '' || ($serverHost !== '' && $host === $serverHost)) {
         return 'Direto';
+    }
+    if (strpos($host, 'linksfacmed.vercel.app') !== false) {
+        return 'Links FacMed (Bio)';
     }
     if (strpos($host, 'instagram.com') !== false) {
         return 'Instagram';
@@ -141,6 +175,9 @@ function uff_classify_referrer(string $rawRef, string $serverHost): string {
     }
     if (strpos($host, 't.me') !== false || strpos($host, 'telegram.') !== false) {
         return 'Telegram';
+    }
+    if (strpos($host, 'youtube.com') !== false || strpos($host, 'youtu.be') !== false) {
+        return 'YouTube';
     }
     if (strpos($host, 'bing.com') !== false || strpos($host, 'yahoo.') !== false || strpos($host, 'duckduckgo.') !== false) {
         return 'Buscadores';
@@ -297,7 +334,11 @@ if ($method === 'POST') {
 
         $serverHost = strtolower(trim((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '')));
         $serverHost = preg_replace('/:\d+$/', '', $serverHost);
-        $referrerLabel = uff_classify_referrer((string)($payload['referrer'] ?? ''), $serverHost);
+        $referrerLabel = uff_classify_referrer(
+            (string)($payload['referrer'] ?? ''),
+            $serverHost,
+            (string)($payload['utmSource'] ?? '')
+        );
         $isUniqueToday = uff_mark_daily_unique($storageDir, $dayKey);
 
         $fp = @fopen($statsFile, 'c+');
