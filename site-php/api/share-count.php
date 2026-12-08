@@ -1,14 +1,15 @@
 <?php
 /**
- * API interna de métricas (Visitas + Compartilhamentos) — Edital Unificado Medicina UFF 2027
+ * API interna de métricas (Visitas + Compartilhamentos + Relatório de Horário/Local/IA)
+ * Edital Unificado Medicina UFF 2027
  *
- * - POST { "type": "visit", ... }  -> registra 1 visualização (+ visitante único diário, dispositivo e origem)
- * - POST { "type": "share", ... }  -> registra 1 compartilhamento (canal, local e especialidade)
+ * - POST { "type": "visit", ... }  -> registra 1 visualização (+ único diário, dispositivo, origem/IA, hora e cidade/UF)
+ * - POST { "type": "share", ... }  -> registra 1 compartilhamento (canal, local na página e especialidade)
  * - GET ?key=SUA_CHAVE             -> retorna JSON com as métricas internas
- * - GET ?key=SUA_CHAVE&view=1      -> exibe painel visual interno completo
+ * - GET ?key=SUA_CHAVE&view=1      -> exibe painel visual completo com relatório de horário, local e IAs
  *
  * Segurança & LGPD:
- * - Nenhum dado pessoal ou IP bruto é armazenado (apenas hash diário com sal para deduplicação e anti-spam).
+ * - Nenhum dado pessoal ou IP bruto é armazenado em disco (apenas hash com sal para deduplicação, cache geo e anti-spam).
  * - Filtra bots/crawlers conhecidos na contagem de visitas.
  * - A pasta ../data/ é bloqueada pelo .htaccess contra acesso público direto.
  */
@@ -23,6 +24,7 @@ const UFF_SHARE_COOLDOWN_SECONDS = 3;
 const UFF_SHARE_HOURLY_MAX = 30;
 const UFF_VISIT_COOLDOWN_SECONDS = 2;
 const UFF_VISIT_HOURLY_MAX = 120;
+const UFF_RECENT_VISITS_MAX = 40;
 
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
@@ -51,13 +53,16 @@ function uff_default_stats(): array {
         'bySource' => [],
         'bySpecialty' => [],
         'byDay' => [],
-        // Visitas
+        // Visitas + Relatório de horário e local
         'visits' => [
             'total' => 0,
             'unique' => 0,
             'byDevice' => [],
             'byReferrer' => [],
+            'byHour' => [],
+            'byLocation' => [],
             'byDay' => [],
+            'recent' => [],
         ],
         'updatedAt' => null,
     ];
@@ -112,9 +117,200 @@ function uff_is_bot_ua(string $ua): bool {
     );
 }
 
+function uff_get_client_ip(): string {
+    $candidates = [];
+    if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+        $candidates[] = (string)$_SERVER['HTTP_CF_CONNECTING_IP'];
+    }
+    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        $parts = explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']);
+        if (!empty($parts[0])) {
+            $candidates[] = trim($parts[0]);
+        }
+    }
+    if (!empty($_SERVER['REMOTE_ADDR'])) {
+        $candidates[] = (string)$_SERVER['REMOTE_ADDR'];
+    }
+    foreach ($candidates as $ip) {
+        $ip = trim($ip);
+        if (filter_var($ip, FILTER_VALIDATE_IP)) {
+            return $ip;
+        }
+    }
+    return '0.0.0.0';
+}
+
+function uff_is_public_ip(string $ip): bool {
+    return (bool)filter_var(
+        $ip,
+        FILTER_VALIDATE_IP,
+        FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+    );
+}
+
+/**
+ * Resolve localização aproximada (Cidade - UF ou País) sem salvar IP bruto em disco.
+ */
+function uff_resolve_location(string $storageDir, string $ip): string {
+    // 1. Headers de CDN/Proxy (se presentes no servidor)
+    $cfCity = trim((string)($_SERVER['HTTP_CF_IPCITY'] ?? ''));
+    $cfRegion = trim((string)($_SERVER['HTTP_CF_REGION_CODE'] ?? $_SERVER['HTTP_CF_REGION'] ?? ''));
+    $cfCountry = trim((string)($_SERVER['HTTP_CF_IPCOUNTRY'] ?? ''));
+    if ($cfCity !== '') {
+        if ($cfCountry === 'BR' && $cfRegion !== '') {
+            return "{$cfCity} - {$cfRegion}";
+        }
+        return $cfCountry !== '' ? "{$cfCity}, {$cfCountry}" : $cfCity;
+    }
+
+    if (!uff_is_public_ip($ip)) {
+        return 'Rede local';
+    }
+
+    // 2. Cache local por hash do IP (nunca grava IP em texto puro; TTL 7 dias)
+    $ipHash = hash('sha256', 'uff-med-2027-geo|' . $ip);
+    $cacheFile = $storageDir . DIRECTORY_SEPARATOR . '.geo-cache.json';
+    $now = time();
+    $cache = [];
+
+    if (is_file($cacheFile)) {
+        $rawCache = @file_get_contents($cacheFile);
+        $decoded = is_string($rawCache) && $rawCache !== '' ? json_decode($rawCache, true) : null;
+        if (is_array($decoded)) {
+            $cache = $decoded;
+            if (isset($cache[$ipHash]) && is_array($cache[$ipHash])) {
+                $ts = (int)($cache[$ipHash]['ts'] ?? 0);
+                $loc = (string)($cache[$ipHash]['loc'] ?? '');
+                if ($loc !== '' && ($now - $ts) < 604800) {
+                    return $loc;
+                }
+            }
+        }
+    }
+
+    // 3. Consulta leve com timeout curto (1.2s) para nunca atrasar a API
+    $url = 'http://ip-api.com/json/' . rawurlencode($ip) . '?fields=status,country,countryCode,region,city&lang=pt-BR';
+    $responseRaw = null;
+
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        if ($ch !== false) {
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT_MS => 900,
+                CURLOPT_TIMEOUT_MS => 1300,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_USERAGENT => 'UFF-FacMed-Metrics/1.0',
+            ]);
+            $res = curl_exec($ch);
+            if (is_string($res) && $res !== '') {
+                $responseRaw = $res;
+            }
+            curl_close($ch);
+        }
+    } else {
+        $ctx = stream_context_create([
+            'http' => [
+                'timeout' => 1.3,
+                'ignore_errors' => true,
+                'header' => "User-Agent: UFF-FacMed-Metrics/1.0\r\n",
+            ],
+        ]);
+        $res = @file_get_contents($url, false, $ctx);
+        if (is_string($res) && $res !== '') {
+            $responseRaw = $res;
+        }
+    }
+
+    $location = 'Não identificado';
+    if (is_string($responseRaw)) {
+        $geo = json_decode($responseRaw, true);
+        if (is_array($geo) && ($geo['status'] ?? '') === 'success') {
+            $city = trim((string)($geo['city'] ?? ''));
+            $region = trim((string)($geo['region'] ?? ''));
+            $country = trim((string)($geo['country'] ?? ''));
+            $countryCode = strtoupper(trim((string)($geo['countryCode'] ?? '')));
+
+            if ($countryCode === 'BR') {
+                if ($city !== '' && $region !== '') {
+                    $location = "{$city} - {$region}";
+                } elseif ($city !== '') {
+                    $location = $city;
+                } elseif ($region !== '') {
+                    $location = "{$region}, Brasil";
+                } else {
+                    $location = 'Brasil';
+                }
+            } else {
+                if ($city !== '' && $country !== '') {
+                    $location = "{$city}, {$country}";
+                } elseif ($country !== '') {
+                    $location = $country;
+                }
+            }
+        }
+    }
+
+    // Atualiza cache (mantém no máximo 500 entradas válidas)
+    $fp = @fopen($cacheFile, 'c+');
+    if ($fp && flock($fp, LOCK_EX)) {
+        $raw = stream_get_contents($fp);
+        $current = is_string($raw) && $raw !== '' ? json_decode($raw, true) : [];
+        if (!is_array($current)) {
+            $current = [];
+        }
+        foreach ($current as $k => $v) {
+            if (!is_array($v) || ($now - (int)($v['ts'] ?? 0)) > 604800) {
+                unset($current[$k]);
+            }
+        }
+        if (count($current) > 500) {
+            $current = array_slice($current, -400, null, true);
+        }
+        $current[$ipHash] = ['loc' => $location, 'ts' => $now];
+        ftruncate($fp, 0);
+        rewind($fp);
+        fwrite($fp, json_encode($current, JSON_UNESCAPED_UNICODE));
+        fflush($fp);
+        flock($fp, LOCK_UN);
+    }
+    if ($fp) {
+        fclose($fp);
+    }
+
+    return $location;
+}
+
 function uff_classify_referrer(string $rawRef, string $serverHost, string $utmSource = ''): string {
     $utm = strtolower(trim($utmSource));
     if ($utm !== '') {
+        // IAs (ex.: ChatGPT adiciona ?utm_source=chatgpt.com automaticamente)
+        if (strpos($utm, 'chatgpt') !== false || strpos($utm, 'openai') !== false) {
+            return 'ChatGPT';
+        }
+        if (strpos($utm, 'perplexity') !== false) {
+            return 'Perplexity';
+        }
+        if (strpos($utm, 'gemini') !== false) {
+            return 'Gemini';
+        }
+        if (strpos($utm, 'claude') !== false || strpos($utm, 'anthropic') !== false) {
+            return 'Claude';
+        }
+        if (strpos($utm, 'copilot') !== false) {
+            return 'Copilot';
+        }
+        if (strpos($utm, 'grok') !== false) {
+            return 'Grok';
+        }
+        if (strpos($utm, 'deepseek') !== false) {
+            return 'DeepSeek';
+        }
+        if (strpos($utm, 'meta.ai') !== false || $utm === 'meta_ai' || $utm === 'metaai') {
+            return 'Meta AI';
+        }
+
+        // Canais institucionais e redes sociais
         if (in_array($utm, ['linksfacmed', 'links-facmed', 'links_facmed', 'bio', 'linktree'], true)) {
             return 'Links FacMed (Bio)';
         }
@@ -152,6 +348,37 @@ function uff_classify_referrer(string $rawRef, string $serverHost, string $utmSo
     if ($host === '' || ($serverHost !== '' && $host === $serverHost)) {
         return 'Direto';
     }
+
+    // IAs (antes de google./bing. para não misturar Gemini/Copilot com busca comum)
+    if (strpos($host, 'chatgpt.com') !== false || strpos($host, 'chat.openai.com') !== false || strpos($host, 'openai.com') !== false) {
+        return 'ChatGPT';
+    }
+    if (strpos($host, 'gemini.google.com') !== false || strpos($host, 'bard.google.com') !== false) {
+        return 'Gemini';
+    }
+    if (strpos($host, 'perplexity.ai') !== false) {
+        return 'Perplexity';
+    }
+    if (strpos($host, 'claude.ai') !== false) {
+        return 'Claude';
+    }
+    if (strpos($host, 'copilot.microsoft.com') !== false) {
+        return 'Copilot';
+    }
+    if (strpos($host, 'grok.com') !== false) {
+        return 'Grok';
+    }
+    if (strpos($host, 'deepseek.com') !== false) {
+        return 'DeepSeek';
+    }
+    if (strpos($host, 'meta.ai') !== false) {
+        return 'Meta AI';
+    }
+    if (strpos($host, 'poe.com') !== false) {
+        return 'Poe';
+    }
+
+    // Demais origens
     if (strpos($host, 'linksfacmed.vercel.app') !== false) {
         return 'Links FacMed (Bio)';
     }
@@ -185,14 +412,12 @@ function uff_classify_referrer(string $rawRef, string $serverHost, string $utmSo
     return 'Outros';
 }
 
-function uff_daily_visitor_hash(string $dayKey, string $scope): string {
-    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+function uff_daily_visitor_hash(string $dayKey, string $scope, string $ip): string {
     $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
     return hash('sha256', $dayKey . '|' . $scope . '|uff-med-2027|' . $ip . '|' . substr($ua, 0, 120));
 }
 
-function uff_check_rate_limit(string $storageDir, string $scope, int $cooldownSeconds, int $hourlyMax): bool {
-    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+function uff_check_rate_limit(string $storageDir, string $scope, int $cooldownSeconds, int $hourlyMax, string $ip): bool {
     $daySalt = gmdate('Y-m-d') . '|uff-med-2027-rl|' . $scope;
     $key = hash('sha256', $daySalt . '|' . $ip);
 
@@ -248,8 +473,8 @@ function uff_check_rate_limit(string $storageDir, string $scope, int $cooldownSe
 /**
  * Retorna true se este visitante (hash diário sem PII) ainda não foi contado hoje.
  */
-function uff_mark_daily_unique(string $storageDir, string $dayKey): bool {
-    $visitorHash = uff_daily_visitor_hash($dayKey, 'visit');
+function uff_mark_daily_unique(string $storageDir, string $dayKey, string $ip): bool {
+    $visitorHash = uff_daily_visitor_hash($dayKey, 'visit', $ip);
     $uniqFile = $storageDir . DIRECTORY_SEPARATOR . '.unique-visitors.json';
     $fp = @fopen($uniqFile, 'c+');
     if (!$fp) {
@@ -310,9 +535,11 @@ if ($method === 'POST') {
         $eventType = 'share';
     }
 
+    $clientIp = uff_get_client_ip();
     $tz = new DateTimeZone('America/Sao_Paulo');
     $nowDt = new DateTimeImmutable('now', $tz);
     $dayKey = $nowDt->format('Y-m-d');
+    $hourKey = $nowDt->format('H');
 
     if ($eventType === 'visit') {
         $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
@@ -321,7 +548,7 @@ if ($method === 'POST') {
             echo json_encode(['ok' => true, 'ignored' => 'bot']);
             exit;
         }
-        if (!uff_check_rate_limit($storageDir, 'visit', UFF_VISIT_COOLDOWN_SECONDS, UFF_VISIT_HOURLY_MAX)) {
+        if (!uff_check_rate_limit($storageDir, 'visit', UFF_VISIT_COOLDOWN_SECONDS, UFF_VISIT_HOURLY_MAX, $clientIp)) {
             http_response_code(200);
             echo json_encode(['ok' => true, 'throttled' => true]);
             exit;
@@ -339,7 +566,8 @@ if ($method === 'POST') {
             $serverHost,
             (string)($payload['utmSource'] ?? '')
         );
-        $isUniqueToday = uff_mark_daily_unique($storageDir, $dayKey);
+        $locationLabel = uff_resolve_location($storageDir, $clientIp);
+        $isUniqueToday = uff_mark_daily_unique($storageDir, $dayKey, $clientIp);
 
         $fp = @fopen($statsFile, 'c+');
         if (!$fp) {
@@ -358,6 +586,8 @@ if ($method === 'POST') {
             }
             $stats['visits']['byDevice'][$device] = (int)($stats['visits']['byDevice'][$device] ?? 0) + 1;
             $stats['visits']['byReferrer'][$referrerLabel] = (int)($stats['visits']['byReferrer'][$referrerLabel] ?? 0) + 1;
+            $stats['visits']['byHour'][$hourKey] = (int)($stats['visits']['byHour'][$hourKey] ?? 0) + 1;
+            $stats['visits']['byLocation'][$locationLabel] = (int)($stats['visits']['byLocation'][$locationLabel] ?? 0) + 1;
 
             $dayEntry = is_array($stats['visits']['byDay'][$dayKey] ?? null)
                 ? $stats['visits']['byDay'][$dayKey]
@@ -367,6 +597,18 @@ if ($method === 'POST') {
                 $dayEntry['unique'] = (int)($dayEntry['unique'] ?? 0) + 1;
             }
             $stats['visits']['byDay'][$dayKey] = $dayEntry;
+
+            $recent = is_array($stats['visits']['recent'] ?? null) ? $stats['visits']['recent'] : [];
+            array_unshift($recent, [
+                'at' => $nowDt->format('d/m/Y H:i'),
+                'location' => $locationLabel,
+                'source' => $referrerLabel,
+                'device' => $device,
+            ]);
+            if (count($recent) > UFF_RECENT_VISITS_MAX) {
+                $recent = array_slice($recent, 0, UFF_RECENT_VISITS_MAX);
+            }
+            $stats['visits']['recent'] = $recent;
             $stats['updatedAt'] = $nowDt->format(DATE_ATOM);
 
             ftruncate($fp, 0);
@@ -383,7 +625,7 @@ if ($method === 'POST') {
     }
 
     // --- EVENTO DE COMPARTILHAMENTO ---
-    if (!uff_check_rate_limit($storageDir, 'share', UFF_SHARE_COOLDOWN_SECONDS, UFF_SHARE_HOURLY_MAX)) {
+    if (!uff_check_rate_limit($storageDir, 'share', UFF_SHARE_COOLDOWN_SECONDS, UFF_SHARE_HOURLY_MAX, $clientIp)) {
         http_response_code(200);
         echo json_encode(['ok' => true, 'throttled' => true]);
         exit;
@@ -479,6 +721,7 @@ if ($method === 'GET') {
             'mobile' => 'Celular / Tablet',
             'desktop' => 'Computador',
         ];
+        $aiNames = ['ChatGPT', 'Gemini', 'Perplexity', 'Claude', 'Copilot', 'Grok', 'DeepSeek', 'Meta AI', 'Poe'];
 
         $visits = $stats['visits'];
         $totalViews = (int)($visits['total'] ?? 0);
@@ -490,6 +733,22 @@ if ($method === 'GET') {
         arsort($byDevice);
         $byReferrer = is_array($visits['byReferrer'] ?? null) ? $visits['byReferrer'] : [];
         arsort($byReferrer);
+        $byLocation = is_array($visits['byLocation'] ?? null) ? $visits['byLocation'] : [];
+        arsort($byLocation);
+        $byHour = is_array($visits['byHour'] ?? null) ? $visits['byHour'] : [];
+        $recentVisits = is_array($visits['recent'] ?? null) ? $visits['recent'] : [];
+
+        // Separa totais vindos de IA para destaque no painel
+        $byAI = [];
+        $totalAI = 0;
+        foreach ($aiNames as $ai) {
+            if (!empty($byReferrer[$ai])) {
+                $byAI[$ai] = (int)$byReferrer[$ai];
+                $totalAI += (int)$byReferrer[$ai];
+            }
+        }
+        arsort($byAI);
+
         $byMethod = is_array($stats['byMethod'] ?? null) ? $stats['byMethod'] : [];
         arsort($byMethod);
         $bySource = is_array($stats['bySource'] ?? null) ? $stats['bySource'] : [];
@@ -502,28 +761,123 @@ if ($method === 'GET') {
         $allDays = array_unique(array_merge(array_keys($visitDays), array_keys($shareDays)));
         rsort($allDays);
 
+        $maxHourVal = 1;
+        for ($h = 0; $h < 24; $h++) {
+            $hk = str_pad((string)$h, 2, '0', STR_PAD_LEFT);
+            $val = (int)($byHour[$hk] ?? 0);
+            if ($val > $maxHourVal) {
+                $maxHourVal = $val;
+            }
+        }
+
         $updatedLabel = $stats['updatedAt'] ? $esc((string)$stats['updatedAt']) : 'Nenhum dado registrado ainda';
 
         echo "<!DOCTYPE html><html lang=\"pt-BR\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">";
         echo "<title>Métricas Internas — Edital Unificado Medicina UFF 2027</title>";
         echo "<style>body{margin:0;padding:2rem 1.25rem;background:#021610;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}";
-        echo ".wrap{max-width:960px;margin:0 auto}.card{background:rgba(4,43,31,.72);border:1px solid rgba(52,211,153,.22);border-radius:16px;padding:1.25rem 1.45rem;margin-bottom:1.15rem}";
-        echo "h1{margin:0 0 .25rem;font-size:1.35rem;color:#fff}h2{margin:0 0 .85rem;font-size:.9rem;color:#6ee7b7;text-transform:uppercase;letter-spacing:.08em}";
-        echo ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.15rem}";
-        echo ".kpi{background:rgba(4,43,31,.78);border:1px solid rgba(52,211,153,.25);border-radius:16px;padding:1.15rem 1.35rem}";
-        echo ".big{font-size:2.4rem;font-weight:800;color:#34d399;line-height:1.1;font-variant-numeric:tabular-nums}.sub{color:#94a3b8;font-size:.82rem;margin-top:.2rem}";
-        echo ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.15rem}";
+        echo ".wrap{max-width:1020px;margin:0 auto}.card{background:rgba(4,43,31,.72);border:1px solid rgba(52,211,153,.22);border-radius:16px;padding:1.25rem 1.45rem;margin-bottom:1.15rem}";
+        echo "h1{margin:0 0 .25rem;font-size:1.35rem;color:#fff}h2{margin:0 0 .85rem;font-size:.88rem;color:#6ee7b7;text-transform:uppercase;letter-spacing:.08em}";
+        echo ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.15rem}";
+        echo ".kpi{background:rgba(4,43,31,.78);border:1px solid rgba(52,211,153,.25);border-radius:16px;padding:1.1rem 1.3rem}";
+        echo ".big{font-size:2.25rem;font-weight:800;color:#34d399;line-height:1.1;font-variant-numeric:tabular-nums}.sub{color:#94a3b8;font-size:.82rem;margin-top:.2rem}";
+        echo ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}";
         echo "table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.48rem .35rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}";
-        echo "th{color:#94a3b8;font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.num{font-weight:600;color:#fff}</style></head><body><div class=\"wrap\">";
+        echo "th{color:#94a3b8;font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.num{font-weight:600;color:#fff}";
+        echo ".hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;height:124px;padding-top:14px}";
+        echo ".hcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}";
+        echo ".hbar-wrap{width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center}";
+        echo ".hbar{width:100%;min-height:2px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#34d399,#059669)}";
+        echo ".hbar.is-zero{background:rgba(255,255,255,.08)}";
+        echo ".hval{font-size:.66rem;color:#cbd5e1;margin-bottom:3px;font-variant-numeric:tabular-nums}";
+        echo ".hlbl{font-size:.66rem;color:#94a3b8;margin-top:5px;font-variant-numeric:tabular-nums}";
+        echo ".scroll-x{overflow-x:auto}@media(max-width:680px){.hours{min-width:540px}}</style></head><body><div class=\"wrap\">";
 
-        echo "<div class=\"card\"><h1>Métricas — Edital Unificado Medicina UFF 2027</h1><div class=\"sub\">Painel interno (visitas + compartilhamentos) • Última atualização: {$updatedLabel}</div></div>";
+        echo "<div class=\"card\"><h1>Métricas — Edital Unificado Medicina UFF 2027</h1><div class=\"sub\">Painel interno (visitas, horários, locais, IAs e compartilhamentos) • Horário de Brasília • Última atualização: {$updatedLabel}</div></div>";
 
         echo "<div class=\"kpis\">";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalViews}</div><div class=\"sub\">Visualizações de página</div></div>";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalUnique}</div><div class=\"sub\">Visitantes únicos (soma diária)</div></div>";
+        echo "<div class=\"kpi\"><div class=\"big\">{$totalAI}</div><div class=\"sub\">Acessos vindos de IAs</div></div>";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalShares}</div><div class=\"sub\">Compartilhamentos ({$shareRate} dos únicos)</div></div>";
         echo "</div>";
 
+        // Gráfico de horários (00h–23h)
+        echo "<div class=\"card\"><h2>Acessos por horário (00h às 23h — Brasília)</h2><div class=\"scroll-x\"><div class=\"hours\">";
+        for ($h = 0; $h < 24; $h++) {
+            $hk = str_pad((string)$h, 2, '0', STR_PAD_LEFT);
+            $val = (int)($byHour[$hk] ?? 0);
+            $pct = $val > 0 ? max(8, (int)round(($val / $maxHourVal) * 100)) : 3;
+            $zeroCls = $val === 0 ? ' is-zero' : '';
+            $valLabel = $val > 0 ? (string)$val : '';
+            echo "<div class=\"hcol\" title=\"{$hk}h: {$val} acesso(s)\"><span class=\"hval\">{$valLabel}</span><div class=\"hbar-wrap\"><div class=\"hbar{$zeroCls}\" style=\"height:{$pct}%\"></div></div><span class=\"hlbl\">{$hk}</span></div>";
+        }
+        echo "</div></div></div>";
+
+        // Locais + IAs
+        echo "<div class=\"grid\">";
+        echo "<div class=\"card\"><h2>Local dos acessos (Cidade / Estado)</h2><table>";
+        if (!$byLocation) {
+            echo "<tr><td class=\"sub\">Sem dados de localização ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            $shownLoc = 0;
+            foreach ($byLocation as $loc => $v) {
+                if (++$shownLoc > 20) break;
+                echo "<tr><td>" . $esc((string)$loc) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
+            }
+        }
+        echo "</table></div>";
+
+        echo "<div class=\"card\"><h2>Acessos por Inteligência Artificial</h2><table>";
+        if (!$byAI) {
+            echo "<tr><td class=\"sub\">Nenhum redirecionamento de IA registrado ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            foreach ($byAI as $ai => $v) {
+                echo "<tr><td>" . $esc((string)$ai) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
+            }
+        }
+        echo "</table></div></div>";
+
+        // Relatório detalhado dos últimos acessos (Horário + Local + Origem + Dispositivo)
+        echo "<div class=\"card\"><h2>Relatório de acessos recentes (últimos " . UFF_RECENT_VISITS_MAX . ")</h2><div class=\"scroll-x\"><table><thead><tr><th>Data / Hora</th><th>Local</th><th>Origem</th><th>Dispositivo</th></tr></thead><tbody>";
+        if (!$recentVisits) {
+            echo "<tr><td colspan=\"4\" class=\"sub\">Nenhum acesso recente registrado ainda</td></tr>";
+        } else {
+            foreach ($recentVisits as $row) {
+                if (!is_array($row)) continue;
+                $at = $esc((string)($row['at'] ?? '-'));
+                $loc = $esc((string)($row['location'] ?? 'Não identificado'));
+                $src = $esc((string)($row['source'] ?? 'Direto'));
+                $devKey = (string)($row['device'] ?? 'desktop');
+                $dev = $esc($deviceLabels[$devKey] ?? $devKey);
+                echo "<tr><td>{$at}</td><td>{$loc}</td><td>{$src}</td><td>{$dev}</td></tr>";
+            }
+        }
+        echo "</tbody></table></div></div>";
+
+        // Origem geral + Dispositivos
+        echo "<div class=\"grid\">";
+        echo "<div class=\"card\"><h2>Todas as origens das visitas</h2><table>";
+        if (!$byReferrer) {
+            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            foreach ($byReferrer as $k => $v) {
+                echo "<tr><td>" . $esc((string)$k) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
+            }
+        }
+        echo "</table></div>";
+
+        echo "<div class=\"card\"><h2>Visitas por dispositivo</h2><table>";
+        if (!$byDevice) {
+            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            foreach ($byDevice as $k => $v) {
+                $label = $deviceLabels[$k] ?? (string)$k;
+                echo "<tr><td>" . $esc($label) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
+            }
+        }
+        echo "</table></div></div>";
+
+        // Histórico diário
         echo "<div class=\"card\"><h2>Histórico diário (últimos 30 dias)</h2><table><thead><tr><th>Data</th><th class=\"num\">Visualizações</th><th class=\"num\">Únicos</th><th class=\"num\">Compartilhamentos</th></tr></thead><tbody>";
         if (!$allDays) {
             echo "<tr><td colspan=\"4\" class=\"sub\">Nenhum dado registrado ainda</td></tr>";
@@ -538,28 +892,7 @@ if ($method === 'GET') {
         }
         echo "</tbody></table></div>";
 
-        echo "<div class=\"grid\">";
-        echo "<div class=\"card\"><h2>Visitas por dispositivo</h2><table>";
-        if (!$byDevice) {
-            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
-        } else {
-            foreach ($byDevice as $k => $v) {
-                $label = $deviceLabels[$k] ?? (string)$k;
-                echo "<tr><td>" . $esc($label) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
-            }
-        }
-        echo "</table></div>";
-
-        echo "<div class=\"card\"><h2>Origem das visitas</h2><table>";
-        if (!$byReferrer) {
-            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
-        } else {
-            foreach ($byReferrer as $k => $v) {
-                echo "<tr><td>" . $esc((string)$k) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
-            }
-        }
-        echo "</table></div></div>";
-
+        // Compartilhamentos
         echo "<div class=\"grid\">";
         echo "<div class=\"card\"><h2>Compartilhamentos por canal</h2><table>";
         if (!$byMethod) {
