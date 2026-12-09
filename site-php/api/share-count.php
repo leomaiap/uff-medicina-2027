@@ -584,12 +584,14 @@ if ($method === 'POST') {
             echo json_encode(['ok' => false]);
             exit;
         }
+        $totalVisitsCount = 0;
         if (flock($fp, LOCK_EX)) {
             $raw = stream_get_contents($fp);
             $decoded = is_string($raw) && trim($raw) !== '' ? json_decode($raw, true) : null;
             $stats = uff_normalize_stats(is_array($decoded) ? $decoded : null);
 
             $stats['visits']['total'] = (int)$stats['visits']['total'] + 1;
+            $totalVisitsCount = (int)$stats['visits']['total'];
             if ($isUniqueToday) {
                 $stats['visits']['unique'] = (int)$stats['visits']['unique'] + 1;
             }
@@ -629,7 +631,7 @@ if ($method === 'POST') {
         fclose($fp);
 
         http_response_code(200);
-        echo json_encode(['ok' => true]);
+        echo json_encode(['ok' => true, 'visits' => $totalVisitsCount]);
         exit;
     }
 
@@ -699,6 +701,13 @@ if ($method === 'POST') {
 // 2. CONSULTA INTERNA PROTEGIDA POR CHAVE (GET)
 // -----------------------------------------------------------------------------
 if ($method === 'GET') {
+    if (isset($_GET['public']) && $_GET['public'] === '1') {
+        $stats = uff_read_stats($statsFile);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['visits' => (int)($stats['visits']['total'] ?? 0)]);
+        exit;
+    }
+
     $providedKey = (string)($_GET['key'] ?? '');
     if ($providedKey === '' || !hash_equals(UFF_SHARE_ADMIN_KEY, $providedKey)) {
         http_response_code(403);

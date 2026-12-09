@@ -1422,6 +1422,19 @@
                 max-width: 44rem;
                 text-align: left;
             }
+            .site-footer-metrics-line {
+                text-align: left;
+            }
+        }
+        .site-footer-metrics-line {
+            font-size: 0.6875rem;
+            line-height: 1.5;
+            color: rgba(203, 213, 225, 0.45);
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+        .site-footer-metrics-line [hidden] {
+            display: none !important;
         }
 
         /* ==============================================================
