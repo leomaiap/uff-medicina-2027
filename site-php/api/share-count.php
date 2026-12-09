@@ -310,7 +310,10 @@ function uff_classify_referrer(string $rawRef, string $serverHost, string $utmSo
             return 'Meta AI';
         }
 
-        // Canais institucionais e redes sociais
+        // Canais institucionais, QR Code e redes sociais
+        if (strpos($utm, 'qrcode') !== false || strpos($utm, 'qr-code') !== false || strpos($utm, 'qr_code') !== false || $utm === 'qr') {
+            return 'QR Code';
+        }
         if (in_array($utm, ['linksfacmed', 'links-facmed', 'links_facmed', 'bio', 'linktree'], true)) {
             return 'Links FacMed (Bio)';
         }
