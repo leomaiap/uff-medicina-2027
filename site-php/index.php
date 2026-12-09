@@ -192,7 +192,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
-    <link rel="stylesheet" href="css/bundle.min.css?v=02caff95">
+    <link rel="stylesheet" href="css/bundle.min.css?v=88e6dcd3">
 
     <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
     <script src="js/site-config.js?v=eb04718c"></script>
@@ -229,9 +229,9 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 
                 <!-- Logos FacMed & UFF -->
                 <a href="#hero" class="hero-top-logos">
-                    <img src="assets/img/logo facmedwhite.svg" width=\"824\" height=\"197\" alt="Faculdade de Medicina da UFF" class="hero-top-logo-facmed" decoding="async">
+                    <img src="assets/img/logo facmedwhite.svg" width="824" height="197" alt="Faculdade de Medicina da UFF" class="hero-top-logo-facmed" decoding="async">
                     <span class="hero-top-divider" aria-hidden="true"></span>
-                    <img src="assets/img/logo-uff-white.png" width=\"410\" height=\"210\" alt="Universidade Federal Fluminense" class="hero-top-logo-uff" decoding="async">
+                    <img src="assets/img/logo-uff-white.png" width="410" height="210" alt="Universidade Federal Fluminense" class="hero-top-logo-uff" decoding="async">
                 </a>
 
                 <!-- Links discretos em texto (sem botão CTA concorrente) -->
@@ -546,7 +546,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
                     <!-- Selo Redondo FacMed UFF Branco (80% opacidade) à Esquerda -->
                     <div id="wheel-emblem-wrap" class="wheel-emblem-wrap pointer-events-none" aria-hidden="true">
-                        <img src="assets/img/facmed-redondo.svg" width=\"813\" height=\"813\"
+                        <img src="assets/img/facmed-redondo.svg" width="813" height="813"
                              alt=""
                              class="wheel-emblem-img"
                              loading="eager"
@@ -599,7 +599,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sba.png" width=\"352\" height=\"265\" alt="Selo oficial SBA — Sociedade Brasileira de Anestesiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sba.png" width="352" height="265" alt="Selo oficial SBA — Sociedade Brasileira de Anestesiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -616,7 +616,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sbc.png" width=\"252\" height=\"252\" alt="Selo oficial SBC — Sociedade Brasileira de Cardiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sbc.png" width="252" height="252" alt="Selo oficial SBC — Sociedade Brasileira de Cardiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -633,7 +633,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sbd.png" width=\"368\" height=\"368\" alt="Selo oficial SBD — Sociedade Brasileira de Dermatologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sbd.png" width="368" height="368" alt="Selo oficial SBD — Sociedade Brasileira de Dermatologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -650,7 +650,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-fbg.png" width=\"396\" height=\"366\" alt="Selo oficial FBG — Federação Brasileira de Gastroenterologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-fbg.png" width="396" height="366" alt="Selo oficial FBG — Federação Brasileira de Gastroenterologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -667,7 +667,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sbgg.png" width=\"222\" height=\"222\" alt="Selo oficial SBGG — Sociedade Brasileira de Geriatria e Gerontologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sbgg.png" width="222" height="222" alt="Selo oficial SBGG — Sociedade Brasileira de Geriatria e Gerontologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -684,7 +684,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-abn.png" width=\"374\" height=\"374\" alt="Selo oficial ABN — Academia Brasileira de Neurologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-abn.png" width="374" height="374" alt="Selo oficial ABN — Academia Brasileira de Neurologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -701,7 +701,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-aborl-ccf.png" width=\"404\" height=\"125\" alt="Selo oficial ABORL-CCF — Otorrinolaringologia e Cirurgia Cérvico-Facial" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-aborl-ccf.png" width="404" height="125" alt="Selo oficial ABORL-CCF — Otorrinolaringologia e Cirurgia Cérvico-Facial" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -718,7 +718,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-cbr.png" width=\"395\" height=\"184\" alt="Selo oficial CBR — Colégio Brasileiro de Radiologia e Diagnóstico por Imagem" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-cbr.png" width="395" height="184" alt="Selo oficial CBR — Colégio Brasileiro de Radiologia e Diagnóstico por Imagem" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -947,7 +947,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 <!-- Fase 1 Card -->
                 <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
                     <div class="img-reveal-wrap h-52 rounded-2xl mb-6 overflow-hidden">
-                        <img src="assets/img/etapa-prova-escrita.webp" width=\"900\" height=\"600\" 
+                        <img src="assets/img/etapa-prova-escrita.webp" width="900" height="600" 
                              loading="lazy"
                              decoding="async"
                              alt="Candidato preenchendo cartão de respostas da prova escrita do concurso, vista de cima" 
@@ -965,7 +965,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 <!-- Fase 2 Card -->
                 <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group">
                     <div class="img-reveal-wrap h-52 rounded-2xl mb-6 overflow-hidden">
-                        <img src="assets/img/etapa-entrevista-lattes.webp" width=\"900\" height=\"600\" 
+                        <img src="assets/img/etapa-entrevista-lattes.webp" width="900" height="600" 
                              loading="lazy"
                              decoding="async"
                              alt="Conferência presencial de Currículo Lattes e documentos para análise curricular" 
@@ -1066,11 +1066,11 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
             <!-- Logos Institucionais Unidas: Faculdade de Medicina UFF + SGPG + UFF -->
             <div class="site-footer-bottom">
                 <div class="site-footer-logos">
-                    <img src="assets/img/logo facmedwhite.svg" width=\"824\" height=\"197\" alt="Faculdade de Medicina da UFF" class="site-footer-logo-facmed" loading="lazy" decoding="async">
+                    <img src="assets/img/logo facmedwhite.svg" width="824" height="197" alt="Faculdade de Medicina da UFF" class="site-footer-logo-facmed" loading="lazy" decoding="async">
                     <div class="site-footer-divider"></div>
                     <img src="assets/img/logo-sgpg.svg" alt="SGPG - Secretaria Geral de Pós-graduação da UFF" width="744" height="508" class="site-footer-logo-sgpg" loading="lazy" decoding="async">
                     <div class="site-footer-divider"></div>
-                    <img src="assets/img/logo-uff-white.png" width=\"410\" height=\"210\" alt="Universidade Federal Fluminense" class="site-footer-logo-uff" loading="lazy" decoding="async">
+                    <img src="assets/img/logo-uff-white.png" width="410" height="210" alt="Universidade Federal Fluminense" class="site-footer-logo-uff" loading="lazy" decoding="async">
                 </div>
 
                 <div class="site-footer-meta">
@@ -1087,35 +1087,35 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                 </div>
                 <div class="site-footer-societies-grid">
                     <a href="https://www.sbahq.org/centro_ensino/centros-de-ensino-e-treinamento/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Anestesiologia — Credenciado pela Sociedade Brasileira de Anestesiologia (SBA)">
-                        <img src="assets/img/selo-sba.png" width=\"352\" height=\"265\" alt="Sociedade Brasileira de Anestesiologia (SBA)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sba.png" width="352" height="265" alt="Sociedade Brasileira de Anestesiologia (SBA)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Anestesiologia · SBA</span>
                     </a>
                     <a href="https://www.portal.cardiol.br/credenciamento?tab=Credenciamento+Provis%C3%B3rio" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Cardiologia — Credenciado pela Sociedade Brasileira de Cardiologia (SBC)">
-                        <img src="assets/img/selo-sbc.png" width=\"252\" height=\"252\" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sbc.png" width="252" height="252" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Cardiologia · SBC</span>
                     </a>
                     <a href="https://www.sbd.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Dermatologia — Credenciado pela Sociedade Brasileira de Dermatologia (SBD)">
-                        <img src="assets/img/selo-sbd.png" width=\"368\" height=\"368\" alt="Sociedade Brasileira de Dermatologia (SBD)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sbd.png" width="368" height="368" alt="Sociedade Brasileira de Dermatologia (SBD)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Dermatologia · SBD</span>
                     </a>
                     <a href="https://www.fbg.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Gastroenterologia — Reconhecido pela Federação Brasileira de Gastroenterologia (FBG)">
-                        <img src="assets/img/selo-fbg.png" width=\"396\" height=\"366\" alt="Federação Brasileira de Gastroenterologia (FBG)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-fbg.png" width="396" height="366" alt="Federação Brasileira de Gastroenterologia (FBG)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Gastroenterologia · FBG</span>
                     </a>
                     <a href="https://sbgg.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Gerontologia e Geriatria — Credenciado pela Sociedade Brasileira de Geriatria e Gerontologia (SBGG)">
-                        <img src="assets/img/selo-sbgg.png" width=\"222\" height=\"222\" alt="Sociedade Brasileira de Geriatria e Gerontologia (SBGG)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sbgg.png" width="222" height="222" alt="Sociedade Brasileira de Geriatria e Gerontologia (SBGG)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Gerontologia · SBGG</span>
                     </a>
                     <a href="https://abneuro.org.br/institucional/residencias-medicas-e-especializacoes/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Neurologia — Credenciado pela Academia Brasileira de Neurologia (ABN)">
-                        <img src="assets/img/selo-abn.png" width=\"374\" height=\"374\" alt="Academia Brasileira de Neurologia (ABN)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-abn.png" width="374" height="374" alt="Academia Brasileira de Neurologia (ABN)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Neurologia · ABN</span>
                     </a>
                     <a href="https://aborlccf.org.br/residencia-e-treinamento/servicos-credenciados/editais-residencia/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Otorrinolaringologia — Credenciado pela ABORL-CCF">
-                        <img src="assets/img/selo-aborl-ccf.png" width=\"404\" height=\"125\" alt="Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-aborl-ccf.png" width="404" height="125" alt="Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Otorrino · ABORL-CCF</span>
                     </a>
                     <a href="https://cbr.org.br/cbr-formacao/credenciamentos/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Radiologia — Credenciado pelo Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)">
-                        <img src="assets/img/selo-cbr.png" width=\"395\" height=\"184\" alt="Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-cbr.png" width="395" height="184" alt="Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Radiologia · CBR</span>
                     </a>
                 </div>
