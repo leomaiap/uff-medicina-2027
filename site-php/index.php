@@ -1138,7 +1138,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
             <div class="site-footer-metrics-line">
                 <span>Última atualização: 07/12/2026 15:26</span>
-                <span id="footer-visits-wrap" hidden> · <span id="footer-visits-count"></span></span>
             </div>
 
         </div>
