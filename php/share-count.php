@@ -341,6 +341,12 @@ function uff_classify_referrer(string $rawRef, string $serverHost, string $utmSo
         if (in_array($utm, ['youtube', 'yt'], true)) {
             return 'YouTube';
         }
+
+        // Qualquer outro utm_source personalizado (ex.: cartaz_huap, folheto, turma2027)
+        $cleanCustom = preg_replace('/[^a-z0-9_\-\.]/', '', $utm);
+        if ($cleanCustom !== '') {
+            return 'Campanha: ' . substr($cleanCustom, 0, 32);
+        }
     }
 
     $rawRef = trim($rawRef);
