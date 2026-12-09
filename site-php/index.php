@@ -192,10 +192,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
-    <link rel="stylesheet" href="css/bundle.min.css">
+    <link rel="stylesheet" href="css/bundle.min.css?v=877f5187">
 
     <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
-    <script src="js/site-config.js"></script>
+    <script src="js/site-config.js?v=eb04718c"></script>
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
     <!-- Microsoft Clarity -->
@@ -1257,6 +1257,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js"></script>
+    <script defer src="js/bundle.min.js?v=1145e48e"></script>
 </body>
 </html>

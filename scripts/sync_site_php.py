@@ -170,6 +170,19 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 """
 
 
+def file_short_hash(rel_path):
+    import hashlib
+    full = os.path.join(BASE_DIR, rel_path)
+    h = hashlib.sha256()
+    with open(full, 'rb') as fh:
+        while True:
+            chunk = fh.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()[:8]
+
+
 def write_php_index():
     src = os.path.join(BASE_DIR, 'index.html')
     dst = os.path.join(OUT_DIR, 'index.php')
@@ -181,6 +194,14 @@ def write_php_index():
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
         1,
     )
+    # Cache-busting automático para evitar CSS/JS antigos presos no cache de 7 dias do navegador
+    css_v = file_short_hash('css/bundle.min.css')
+    cfg_v = file_short_hash('js/site-config.js')
+    js_v = file_short_hash('js/bundle.min.js')
+    html_content = html_content.replace('href="css/bundle.min.css"', f'href="css/bundle.min.css?v={css_v}"', 1)
+    html_content = html_content.replace('src="js/site-config.js"', f'src="js/site-config.js?v={cfg_v}"', 1)
+    html_content = html_content.replace('src="js/bundle.min.js"', f'src="js/bundle.min.js?v={js_v}"', 1)
+
     php_content = PHP_BASE_URL_HEADER + html_content.replace(
         GITHUB_PAGES_BASE, '<?= $uffBaseUrlEsc ?>'
     )
