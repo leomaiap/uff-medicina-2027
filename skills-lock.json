@@ -1,193 +1,200 @@
 {
-  "version": 1,
   "skills": {
     "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "89496d5dd00f4810205f351759594fc2742bf8eea85a2f2b2d1de59f4bd91576",
-      "installMode": "copy"
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "gsap-core": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5",
+      "installMode": "copy",
       "skillPath": "skills/gsap-core/SKILL.md",
-      "computedHash": "c4a01101d9e1aafbf4b49f75d74f9349790d8741981ba0237c990093863035a6",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-frameworks": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "25f2f1f85c3d7a6431623c50e894af58213cc96d4e6660564be80ca011b883f6",
+      "installMode": "copy",
       "skillPath": "skills/gsap-frameworks/SKILL.md",
-      "computedHash": "4852e85a48088d9044b08ebd1db607915b628c0c3ec7e04300713f546728fbdf",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-performance": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f",
+      "installMode": "copy",
       "skillPath": "skills/gsap-performance/SKILL.md",
-      "computedHash": "863842ac2d7aee53fd4f0025c960173d7ad3e658a5715b89b2211fa280213c1f",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-plugins": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8",
+      "installMode": "copy",
       "skillPath": "skills/gsap-plugins/SKILL.md",
-      "computedHash": "791bda0e6e460511fe82a78e745db519b88ffaeeab4d04a74879a03ca4f41740",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-react": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389",
+      "installMode": "copy",
       "skillPath": "skills/gsap-react/SKILL.md",
-      "computedHash": "7d3b52822681a4158e371f895c58fb7030ecaf33f585a534b7162f9e92c5d893",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-scrolltrigger": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
+      "installMode": "copy",
       "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
-      "computedHash": "1cdc5647693783cb7a662d84a5de434c88a051ed56b4d33597c9b5782b5973e6",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-timeline": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
+      "installMode": "copy",
       "skillPath": "skills/gsap-timeline/SKILL.md",
-      "computedHash": "54981c2feec5a9c0d57988aeb32315af32bdeadd261550d5e9db7a7b1f08b487",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "gsap-utils": {
-      "source": "greensock/gsap-skills",
-      "sourceType": "github",
+      "computedHash": "d05b56284eea0118d481b8c673aff27cae66199282995bfe78315785f561002d",
+      "installMode": "copy",
       "skillPath": "skills/gsap-utils/SKILL.md",
-      "computedHash": "1ab2387f6e694718a4f1b5acf2a4ab16e1b884c3428adf5f6b26d830f00826cf",
-      "installMode": "copy"
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "computedHash": "43dcfbde51ea1f9a77ba9bc5ff3ab80bd7326fcc3a2551e0a06b8e99643f0fbd",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
     },
     "particle-system": {
-      "source": "iart-ai/webgl-animation-skills",
-      "sourceType": "github",
+      "computedHash": "e901340854fb896307236638e7333ac23c21483c6cdf79613daec658169f64b7",
+      "installMode": "copy",
       "skillPath": "skills/particle-system/SKILL.md",
-      "computedHash": "33e9c87a68ed4591c265cf2b88409ddd7026c7ca9ca3dbdc72113ac5144b5761",
-      "installMode": "copy"
+      "source": "iart-ai/webgl-animation-skills",
+      "sourceType": "github"
     },
     "scroll-craft": {
-      "source": "nateherkai/scroll-craft",
-      "sourceType": "github",
+      "computedHash": "313906594cddf8d38d2d5cd3eda0436d7f4c912808d5255e1d579fcb8b8befaf",
       "skillPath": "plugins/nateherk-design/skills/scroll-craft/SKILL.md",
-      "computedHash": "b78387f42dd6ecc70b28c4623919bf3037e4e2dda1f021bdac7346d7b9b83bca"
+      "source": "nateherkai/scroll-craft",
+      "sourceType": "github"
     },
     "shader-glsl": {
-      "source": "iart-ai/webgl-animation-skills",
-      "sourceType": "github",
+      "computedHash": "916275255903d5b259a36ef5d71ba010629e37d61325c0cc52b8e2d462c9ef92",
+      "installMode": "copy",
       "skillPath": "skills/shader-glsl/SKILL.md",
-      "computedHash": "09eb08ac1e1a6fe69260fb70d0880adc1ebc62faf7aa304c5c8a49dc43ebfb91",
-      "installMode": "copy"
+      "source": "iart-ai/webgl-animation-skills",
+      "sourceType": "github"
     },
     "threejs-animation": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "2686d953e17a59121254760b34b3af59c861a29fac28cd5f40f9b054e916ccfb",
+      "installMode": "copy",
       "skillPath": "skills/threejs-animation/SKILL.md",
-      "computedHash": "52acf24ba76b47b094e5734622947fcc85deebf2469bb5c8ef77a1f1dcfc3e5c",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-asset-pipeline": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "9187f3f4ccb4961ed13a903a351e8acc84fd3a8fb270d303b38d88f951f4797e",
+      "installMode": "copy",
       "skillPath": "skills/threejs-asset-pipeline/SKILL.md",
-      "computedHash": "be5c2bbda841382229d99182f88e94eba8974474bd065b994e881bb9cc2058d8",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-fundamentals": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "268a79c9d3f35bd7deffc65293f4bd1bcc141b496c69b0f67e9886fc28def4b2",
+      "installMode": "copy",
       "skillPath": "skills/threejs-fundamentals/SKILL.md",
-      "computedHash": "c0293a5eaf5168cdbeb1e9bfc5d5b7aa24396f604a8695b26a72d833c2352108",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-geometry": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "4762a54ba7a32357b80135b0c33cca56cccfb708c1e23d2f8aabd3bd8acc8a95",
+      "installMode": "copy",
       "skillPath": "skills/threejs-geometry/SKILL.md",
-      "computedHash": "cae4d8f02ffe449edbc33a2a9ba79020dcb415e7c187d48ed8ffc166207d2e77",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-interaction": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "160f06e61488f74734eaf75ef51e8a55624777e3ffa3d6a0fd4f325813ceff87",
+      "installMode": "copy",
       "skillPath": "skills/threejs-interaction/SKILL.md",
-      "computedHash": "3a9d60c473947217f2bd9fbdfb12084e55ae2f240aa6fc718f61c55a73d6fb34",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-lighting": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "025264a0e58480fe4a573391d8e7cba119f45ea1a35643a8d938fa44cc8df42e",
+      "installMode": "copy",
       "skillPath": "skills/threejs-lighting/SKILL.md",
-      "computedHash": "231a7aec3b2d6aa061026397b5453b22518ac9391eb0f31164bfd06dd4bcacd6",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-loaders": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "9947526431eff5a4e0b3f813ad1c701daf50cbdfeb3c50d116af697e87e8bdbd",
+      "installMode": "copy",
       "skillPath": "skills/threejs-loaders/SKILL.md",
-      "computedHash": "f43a0994b7bead131c51361ff347ea7b2db48ec64994a8ee263171c692beac88",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-materials": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "138b23dd0b365bc6ee2f20eebcf1fcfb426b6acaeeda18c57c88039f8628d9aa",
+      "installMode": "copy",
       "skillPath": "skills/threejs-materials/SKILL.md",
-      "computedHash": "8dbeb3cc26e0825e0bb6857bcdab04d997a31d8a2d685d850cdfce98df4c875d",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-performance": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "edc078cf2cb729eb4a808ee3c202f4bdbda40a0beb6e34f2cf7b1f5003f11783",
+      "installMode": "copy",
       "skillPath": "skills/threejs-performance/SKILL.md",
-      "computedHash": "5aa6eb8103c8f882f86a48c65245f1e8f1c48e83abc888e0d7a37833e7d9188b",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-postprocessing": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "d64cfe3bd54fe32a7267aa833bdfb320504747576ddc96500e44767792720e86",
+      "installMode": "copy",
       "skillPath": "skills/threejs-postprocessing/SKILL.md",
-      "computedHash": "21ba7ee7155d7ad8643bafc0a832d29bf87a37b24acd5e4201a0b7c01470ab09",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-react-three-fiber": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "68a27f2c540653a732e8339b35a51d135fc26acbd9a4258e02cc301e2290f594",
+      "installMode": "copy",
       "skillPath": "skills/threejs-react-three-fiber/SKILL.md",
-      "computedHash": "c584eb40814c9dba186a555adb9fa4acba84f4c40d47fd5b30fc90415f8ca53a",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-shaders": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "4ba49c86b4233fb1fb4321509fd7baefaf05fa139c6ce6090a8ef5096616f38d",
+      "installMode": "copy",
       "skillPath": "skills/threejs-shaders/SKILL.md",
-      "computedHash": "af0a4cdfc80390b30a898bb5a3fe30e4f61b304776a9aebbdb7451b0fc1c2c0f",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "threejs-textures": {
-      "source": "CloudAI-X/threejs-skills",
-      "sourceType": "github",
+      "computedHash": "c9d53239206d8d152de16bfa630760f289616c86c43b47e94599be3b19c32d05",
+      "installMode": "copy",
       "skillPath": "skills/threejs-textures/SKILL.md",
-      "computedHash": "73544dc3606b38270ddd909d57fd8a5df8291c3bae432417cf3f797ab1ca1fd3",
-      "installMode": "copy"
+      "source": "CloudAI-X/threejs-skills",
+      "sourceType": "github"
     },
     "unslop": {
-      "source": "heydamir/unslop",
-      "sourceType": "github",
+      "computedHash": "8e3538b4a0c2d8ce4120ee21bbe42275d9fee54923e6d51878e52c0cbfa6b3d2",
+      "installMode": "copy",
       "skillPath": "skills/unslop/SKILL.md",
-      "computedHash": "344778f2d56441639668e65d3bfd4e875fd09db5036a261839ca8c965d198bed",
-      "installMode": "copy"
+      "source": "heydamir/unslop",
+      "sourceType": "github"
     },
     "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "computedHash": "4f68ae07187fb0d1fb78c88b503d089da4cf5a9d9625d1f2e425b1590bf96d92",
+      "installMode": "copy",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a",
-      "installMode": "copy"
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
