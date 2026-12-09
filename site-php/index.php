@@ -1256,6 +1256,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=955bada9"></script>
+    <script defer src="js/bundle.min.js?v=77771b2c"></script>
 </body>
 </html>
