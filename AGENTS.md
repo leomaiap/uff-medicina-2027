@@ -15,3 +15,8 @@ A pasta `site-php/` contém **exatamente** o pacote enxuto pronto para envio ao 
 ## Regra visual obrigatória (UI / Design)
 - **Proibido** usar pílulas/badges decorativos de status (etiquetas arredondadas em volta de textos não clicáveis) e **proibido** usar pontinhos piscando ou brilhando (`animate-pulse`, bolinhas de status luminosas, etc.) em qualquer parte do site. Prefira sempre tipografia limpa e direta.
 
+## Regra da data de "Última atualização" no rodapé
+- Atualize o horário de `Última atualização` no rodapé de `index.html` **somente** quando houver alteração de conteúdo/informação do edital ou texto visível para o candidato (ex.: datas, vagas, regras, FAQ, ementas).
+- **Não** altere essa data/hora em mudanças técnicas, visuais, de performance, métricas/API ou infraestrutura.
+
+
