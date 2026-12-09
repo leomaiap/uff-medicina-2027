@@ -596,7 +596,7 @@ document.addEventListener("DOMContentLoaded", () => {
             let dragMoved = false;
             let pauseAutoUntil = 0;
 
-            const isModalOpen = () => modal && !modal.classList.contains('pointer-events-none');
+            const isModalOpen = () => Boolean(modal && modal.open);
 
             function syncSelection(nextIdx) {
                 if (nextIdx === selectedIdx) return;
@@ -1242,18 +1242,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 150);
         }
 
-        function closeSpecialtyModal(options = {}) {
-            if (!modal || !modal.classList.contains('is-open')) return;
+        function finalizeSpecialtyModalClose(options = {}) {
             const { restoreFocus = true, resumeDelay = 1200 } = options;
-
-            clearTimeout(modalCloseTimer);
-            clearTimeout(modalResumeTimer);
-            clearTimeout(modalSwitchTimer);
-
-            modal.classList.remove('is-open');
-            modal.classList.add('pointer-events-none');
-            modal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
             if (window.__lenis && typeof window.__lenis.start === 'function') {
                 window.__lenis.start();
             }
@@ -1261,14 +1251,39 @@ document.addEventListener("DOMContentLoaded", () => {
             const triggerToFocus = lastModalTrigger;
             lastModalTrigger = null;
             if (restoreFocus && triggerToFocus && typeof triggerToFocus.focus === 'function') {
-                modalCloseTimer = setTimeout(() => {
-                    try { triggerToFocus.focus({ preventScroll: true }); } catch (_) {}
-                }, 260);
+                try { triggerToFocus.focus({ preventScroll: true }); } catch (_) {}
             }
 
+            clearTimeout(modalResumeTimer);
             modalResumeTimer = setTimeout(() => {
                 isUserInteracting = false;
             }, resumeDelay);
+        }
+
+        function closeSpecialtyModal(options = {}) {
+            if (!modal || !modal.open) return;
+
+            clearTimeout(modalCloseTimer);
+            clearTimeout(modalResumeTimer);
+            clearTimeout(modalSwitchTimer);
+
+            modal.classList.remove('is-open');
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const finish = () => {
+                modalCloseTimer = null;
+                if (modal.open) {
+                    modal._closeOptions = options;
+                    modal.close();
+                } else {
+                    finalizeSpecialtyModalClose(options);
+                }
+            };
+
+            if (reduceMotion) {
+                finish();
+            } else {
+                modalCloseTimer = setTimeout(finish, 260);
+            }
         }
 
         function openSpecialtyModal(spec, sourceEl = null) {
@@ -1287,11 +1302,12 @@ document.addEventListener("DOMContentLoaded", () => {
             modalContent.classList.remove('is-switching-next', 'is-switching-prev');
             renderSpecialtyModalContent(spec, currentModalIdx);
 
-            modal.classList.remove('pointer-events-none');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
             if (window.__lenis && typeof window.__lenis.stop === 'function') {
                 window.__lenis.stop();
+            }
+
+            if (!modal.open && typeof modal.showModal === 'function') {
+                modal.showModal();
             }
 
             // Force reflow so open transition always plays smoothly from origin
@@ -1323,17 +1339,29 @@ document.addEventListener("DOMContentLoaded", () => {
             if (btn) btn.onclick = () => navigateSpecialtyModal(1);
         });
         if (modal) {
-            modal.onclick = (e) => {
-                if (e.target === modal) {
-                    closeSpecialtyModal();
-                }
-            };
+            modal.addEventListener('cancel', (e) => {
+                e.preventDefault();
+                closeSpecialtyModal();
+            });
+            modal.addEventListener('close', () => {
+                modal.classList.remove('is-open');
+                const opts = modal._closeOptions || {};
+                modal._closeOptions = null;
+                finalizeSpecialtyModalClose(opts);
+            });
+            if (!('closedBy' in HTMLDialogElement.prototype)) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeSpecialtyModal();
+                    }
+                });
+            }
         }
         document.addEventListener('keydown', (e) => {
-            if (!modal || !modal.classList.contains('is-open')) return;
-            if (e.key === 'Escape') {
-                closeSpecialtyModal();
-            } else if (e.key === 'ArrowRight') {
+            if (!modal || !modal.open || !modal.classList.contains('is-open')) return;
+            const shareDlg = document.getElementById('share-popover');
+            if (shareDlg && shareDlg.open) return;
+            if (e.key === 'ArrowRight') {
                 e.preventDefault();
                 navigateSpecialtyModal(1);
             } else if (e.key === 'ArrowLeft') {

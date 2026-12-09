@@ -171,18 +171,34 @@
 
     // Toast discreto de feedback ("Link copiado!")
     let toastTimer = null;
+    let toastHideTimer = null;
     function showShareToast(message) {
         const toast = document.getElementById('share-toast');
         if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add('is-visible');
         if (toastTimer) clearTimeout(toastTimer);
+        if (toastHideTimer) clearTimeout(toastHideTimer);
+        toast.textContent = message;
+        if (typeof toast.showPopover === 'function') {
+            try {
+                if (toast.matches(':popover-open')) toast.hidePopover();
+                toast.showPopover();
+            } catch (_) { /* ignore */ }
+        }
+        void toast.offsetWidth;
+        toast.classList.add('is-visible');
         toastTimer = setTimeout(function () {
             toast.classList.remove('is-visible');
+            if (typeof toast.hidePopover === 'function') {
+                toastHideTimer = setTimeout(function () {
+                    try {
+                        if (toast.matches(':popover-open')) toast.hidePopover();
+                    } catch (_) { /* ignore */ }
+                }, 260);
+            }
         }, 2800);
     }
 
-    // Popover de compartilhamento (Desktop / fallback quando Web Share nativo não é usado)
+    // Popover de compartilhamento (Nativo <dialog> no top-layer)
     const popover = document.getElementById('share-popover');
     const popoverTitle = document.getElementById('share-popover-title');
     const popoverSubtitle = document.getElementById('share-popover-subtitle');
@@ -195,21 +211,48 @@
 
     let activeShareContext = { source: 'cta', specialty: '' };
     let lastTriggerEl = null;
+    let popoverCloseTimer = null;
+
+    function finalizeSharePopoverClose() {
+        document.body.classList.remove('share-popover-open');
+        const triggerToFocus = lastTriggerEl;
+        lastTriggerEl = null;
+        if (triggerToFocus && typeof triggerToFocus.focus === 'function') {
+            try { triggerToFocus.focus({ preventScroll: true }); } catch (_) {}
+        }
+    }
 
     function closeSharePopover() {
-        if (!popover || !popover.classList.contains('is-open')) return;
+        if (!popover || !popover.open) return;
+        if (popoverCloseTimer) {
+            clearTimeout(popoverCloseTimer);
+            popoverCloseTimer = null;
+        }
         popover.classList.remove('is-open');
-        popover.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('share-popover-open');
-        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-            try { lastTriggerEl.focus({ preventScroll: true }); } catch (_) {}
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finish = function () {
+            popoverCloseTimer = null;
+            if (popover.open) {
+                popover.close();
+            } else {
+                finalizeSharePopoverClose();
+            }
+        };
+        if (reduceMotion) {
+            finish();
+        } else {
+            popoverCloseTimer = setTimeout(finish, 230);
         }
     }
 
     function openSharePopover(source, specialty, triggerEl) {
         if (!popover) return;
+        if (popoverCloseTimer) {
+            clearTimeout(popoverCloseTimer);
+            popoverCloseTimer = null;
+        }
         activeShareContext = { source: source || 'cta', specialty: specialty || '' };
-        lastTriggerEl = triggerEl || null;
+        lastTriggerEl = triggerEl || document.activeElement || null;
 
         const payload = buildSharePayload(specialty);
         if (popoverTitle) {
@@ -245,15 +288,14 @@
             copyBtn.classList.remove('is-copied');
         }
 
-        popover.classList.add('is-open');
-        popover.setAttribute('aria-hidden', 'false');
         document.body.classList.add('share-popover-open');
-
-        if (popoverClose) {
-            setTimeout(function () {
-                try { popoverClose.focus({ preventScroll: true }); } catch (_) {}
-            }, 60);
+        if (!popover.open && typeof popover.showModal === 'function') {
+            popover.showModal();
         }
+        void popover.offsetWidth;
+        requestAnimationFrame(function () {
+            popover.classList.add('is-open');
+        });
     }
 
     async function copyToClipboard(text) {
@@ -306,15 +348,35 @@
             handleShareTrigger(trigger);
             return;
         }
-
-        // Fecha popover ao clicar fora do card
-        if (popover && popover.classList.contains('is-open')) {
-            const card = popover.querySelector('.share-popover-card');
-            if (card && !card.contains(ev.target)) {
-                closeSharePopover();
-            }
-        }
     });
+
+    if (popover) {
+        // Intercepta Esc / closedby="any" para rodar a animação suave de saída
+        popover.addEventListener('cancel', function (ev) {
+            ev.preventDefault();
+            closeSharePopover();
+        });
+        popover.addEventListener('close', function () {
+            popover.classList.remove('is-open');
+            finalizeSharePopoverClose();
+        });
+        // Fallback de light-dismiss para navegadores sem suporte a dialog[closedby="any"] (ex.: Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutsideDialog = function (ev) {
+                const r = popover.getBoundingClientRect();
+                return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+            };
+            let pressedOutside = false;
+            popover.addEventListener('pointerdown', function (ev) {
+                pressedOutside = isOutsideDialog(ev);
+            });
+            popover.addEventListener('pointerup', function (ev) {
+                if (pressedOutside && isOutsideDialog(ev)) {
+                    closeSharePopover();
+                }
+            });
+        }
+    }
 
     if (popoverClose) {
         popoverClose.addEventListener('click', closeSharePopover);
@@ -352,13 +414,6 @@
             }
         });
     }
-
-    document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape' && popover && popover.classList.contains('is-open')) {
-            ev.stopPropagation();
-            closeSharePopover();
-        }
-    }, true);
 
     // =========================================================================
     // BOTÃO FLUTUANTE — APARECE AO CHEGAR EM #cronograma

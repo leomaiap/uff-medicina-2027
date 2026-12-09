@@ -536,17 +536,13 @@
             transform: scale(1.03);
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #08382b; }
-        ::-webkit-scrollbar-thumb { background: #006843; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #10B981; }
-
         /* Institutional Footer (FacMed UFF • SGPG • UFF + Comunicado) */
         .site-footer {
             position: relative;
             z-index: 10;
             border-top: none;
+            content-visibility: auto;
+            contain-intrinsic-size: auto none auto 420px;
         }
         .site-footer-inner {
             max-width: 72rem;
@@ -631,23 +627,42 @@
             flex-shrink: 0;
         }
         /* ============================================================== */
-        /* MODAL DE DETALHES DA ESPECIALIDADE (ESTILO CARD COLORIDO)      */
+        /* MODAL DE DETALHES DA ESPECIALIDADE (NATIVO <dialog>)           */
         /* ============================================================== */
         .spec-modal-backdrop {
+            margin: 0;
+            padding: 0;
+            border: none;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            background: transparent;
+            color: inherit;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .spec-modal-backdrop[open] {
+            display: block;
+        }
+        .spec-modal-backdrop:modal {
+            overscroll-behavior: contain;
+        }
+        .spec-modal-backdrop::backdrop {
             background: rgba(2, 10, 8, 0.76);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
+            overflow: hidden;
+            overscroll-behavior: contain;
             opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 0s linear 0.34s;
+            transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .spec-modal-backdrop.is-open {
             opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 0s linear 0s;
+        }
+        .spec-modal-backdrop.is-open::backdrop {
+            opacity: 1;
         }
         .spec-modal-panel {
             --modal-rgb: 15, 54, 85;
@@ -690,8 +705,10 @@
             transition: background-color 0.42s ease, opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
             scrollbar-width: none;
         }
-        .spec-modal-scroll::-webkit-scrollbar {
-            display: none;
+        @supports not (scrollbar-width: none) {
+            .spec-modal-scroll::-webkit-scrollbar {
+                display: none;
+            }
         }
         .spec-modal-scroll.is-switching-next {
             opacity: 0;
@@ -3126,32 +3143,47 @@
             outline-offset: 3px;
         }
         body.modal-open .floating-share-btn,
-        body:has(#specialty-modal[aria-hidden="false"]) .floating-share-btn,
+        body:has(#specialty-modal[open]) .floating-share-btn,
+        body:has(#share-popover[open]) .floating-share-btn,
         body.share-popover-open .floating-share-btn {
             opacity: 0 !important;
             pointer-events: none !important;
             transform: translate3d(0, 14px, 0) scale(0.95) !important;
         }
 
-        /* Popover de opções de compartilhamento (Desktop / fallback) */
+        /* Popover de opções de compartilhamento (Nativo <dialog>) */
         .share-popover {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 1rem;
+            margin: auto auto 1rem auto;
+            padding: 0;
+            border: none;
+            width: calc(100% - 2rem);
+            max-width: 24rem;
+            background: transparent;
+            color: inherit;
+            overflow: visible;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+        .share-popover[open] {
+            display: block;
+        }
+        .share-popover:modal {
+            overscroll-behavior: contain;
+        }
+        .share-popover::backdrop {
             background: rgba(1, 16, 12, 0.62);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
+            overflow: hidden;
+            overscroll-behavior: contain;
             opacity: 0;
-            pointer-events: none;
             transition: opacity 0.22s ease;
         }
         .share-popover.is-open {
             opacity: 1;
-            pointer-events: auto;
+        }
+        .share-popover.is-open::backdrop {
+            opacity: 1;
         }
         .share-popover-card {
             width: 100%;
@@ -3243,6 +3275,8 @@
         /* Toast de confirmação */
         .share-toast {
             position: fixed;
+            inset: auto;
+            margin: 0;
             left: 50%;
             bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
             z-index: 65;
@@ -3266,7 +3300,7 @@
 
         @media (min-width: 640px) {
             .share-popover {
-                align-items: center;
+                margin: auto;
             }
         }
         @media (max-width: 639px) {
@@ -3280,6 +3314,7 @@
         @media (prefers-reduced-motion: reduce) {
             .floating-share-btn,
             .share-popover,
+            .share-popover::backdrop,
             .share-popover-card,
             .share-toast,
             .share-inline-btn {

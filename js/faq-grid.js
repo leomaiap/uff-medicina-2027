@@ -498,6 +498,5 @@ document.addEventListener('DOMContentLoaded', () => {
     FAQ_CATEGORIES.forEach((cat, idx) => {
         frag.appendChild(buildCategoryCard(cat, idx));
     });
-    faqGrid.innerHTML = '';
-    faqGrid.appendChild(frag);
+    faqGrid.replaceChildren(frag);
 });

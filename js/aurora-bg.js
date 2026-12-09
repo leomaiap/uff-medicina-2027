@@ -316,7 +316,7 @@ void main() {
         };
 
         const modalEl = document.getElementById('specialty-modal');
-        const isModalVisible = () => Boolean(modalEl && modalEl.getAttribute('aria-hidden') === 'false');
+        const isModalVisible = () => Boolean(modalEl && (modalEl.open || modalEl.classList.contains('is-open')));
         const canAnimate = () => !document.hidden && !reduce && isBelowHero && !isModalVisible();
         const MIN_FRAME_MS = 1000 / 30;
         let lastRenderTime = 0;
@@ -359,10 +359,13 @@ void main() {
             }
         };
 
-        if (modalEl && 'MutationObserver' in window) {
-            new MutationObserver(() => {
-                if (!isModalVisible()) wake();
-            }).observe(modalEl, { attributes: true, attributeFilter: ['aria-hidden'] });
+        if (modalEl) {
+            modalEl.addEventListener('close', wake);
+            if ('MutationObserver' in window) {
+                new MutationObserver(() => {
+                    if (!isModalVisible()) wake();
+                }).observe(modalEl, { attributes: true, attributeFilter: ['open'] });
+            }
         }
 
         const resize = () => {
