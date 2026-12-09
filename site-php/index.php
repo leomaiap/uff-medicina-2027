@@ -175,10 +175,10 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     }
     </script>
 
-    <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, Oswald & Space Grotesk -->
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS v3 compilado estaticamente em css/bundle.min.css (zero JS de compilação em runtime) -->
 
@@ -192,7 +192,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
-    <link rel="stylesheet" href="css/bundle.min.css?v=48b992d1">
+    <link rel="stylesheet" href="css/bundle.min.css?v=02caff95">
 
     <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
     <script src="js/site-config.js?v=eb04718c"></script>
@@ -1252,6 +1252,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=c921f1f3"></script>
+    <script defer src="js/bundle.min.js?v=39537117"></script>
 </body>
 </html>

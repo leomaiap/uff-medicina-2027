@@ -77,14 +77,40 @@ AddType text/calendar .ics
 
 
 def rebuild_js_bundle():
+    import subprocess
     parts = []
     for rel in JS_MODULES:
         full = os.path.join(BASE_DIR, rel)
         with open(full, 'r', encoding='utf-8') as fh:
             parts.append(f'// === {rel} ===\n' + fh.read().rstrip() + '\n')
+    raw_bundle = '\n'.join(parts)
     bundle_path = os.path.join(BASE_DIR, 'js', 'bundle.min.js')
+
+    minified = None
+    for cmd in (
+        ['esbuild', '--minify', '--loader=js', '--target=es2020'],
+        ['npx', '--yes', 'esbuild', '--minify', '--loader=js', '--target=es2020'],
+    ):
+        try:
+            proc = subprocess.run(
+                cmd,
+                input=raw_bundle,
+                text=True,
+                capture_output=True,
+                check=True,
+                timeout=30,
+            )
+            if proc.stdout.strip():
+                minified = proc.stdout
+                break
+        except (FileNotFoundError, subprocess.SubprocessError):
+            continue
+
+    output = minified if minified is not None else raw_bundle
     with open(bundle_path, 'w', encoding='utf-8') as out:
-        out.write('\n'.join(parts))
+        out.write(output)
+    mode = 'minificado com esbuild' if minified is not None else 'concatenado (fallback sem esbuild)'
+    print(f'[sync_site_php] js/bundle.min.js {mode}: {len(output)/1024:.1f} KB (antes: {len(raw_bundle)/1024:.1f} KB).')
 
 
 def copy_file(src_rel, dst_rel=None):

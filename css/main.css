@@ -65,17 +65,14 @@ p, .faq-answer, .spec-modal-desc {
 
 .word-inner {
     display: inline-block;
-    will-change: transform, opacity;
     transform-origin: 0% 100%;
 }
 
 .scroll-lit-word {
     display: inline;
     transition: color 0.15s ease, opacity 0.15s ease;
-    will-change: opacity, color;
 }
 
 .kinetic-card-3d {
     transform-style: preserve-3d;
-    will-change: transform, opacity;
 }
