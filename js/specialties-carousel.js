@@ -983,6 +983,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const primaryVagasLabel = showDetailedVagas ? spec.vagasShort : (spec.vagas || spec.vagasShort);
 
             const safeSpecTitle = String(spec.title || '').replace(/"/g, '&quot;');
+            const safeSpecId = String(spec.id || '').replace(/"/g, '&quot;');
             const shareIconSvg = `
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
@@ -997,9 +998,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             <path d="M7 17L17 7M9 7h8v8"/>
                         </svg>
                     </a>
-                    <button type="button" class="spec-modal-cta-secondary spec-modal-share-btn" data-share-trigger data-share-source="modal" data-share-specialty="${safeSpecTitle}">
+                    <button type="button" class="spec-modal-cta-secondary spec-modal-share-btn" data-share-trigger data-share-source="modal" data-share-specialty="${safeSpecTitle}" data-share-specialty-id="${safeSpecId}">
                         ${shareIconSvg}
-                        <span>Compartilhar edital</span>
+                        <span>Compartilhar curso</span>
                     </button>
                     <a href="mailto:concursos.cmm@id.uff.br" class="spec-modal-cta-secondary">
                         concursos.cmm@id.uff.br
@@ -1011,9 +1012,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             <path d="M5 12h14M13 5l7 7-7 7"/>
                         </svg>
                     </button>
-                    <button type="button" class="spec-modal-cta-secondary spec-modal-share-btn" data-share-trigger data-share-source="modal" data-share-specialty="${safeSpecTitle}">
+                    <button type="button" class="spec-modal-cta-secondary spec-modal-share-btn" data-share-trigger data-share-source="modal" data-share-specialty="${safeSpecTitle}" data-share-specialty-id="${safeSpecId}">
                         ${shareIconSvg}
-                        <span>Compartilhar edital</span>
+                        <span>Compartilhar curso</span>
                     </button>
                     <a href="${editalUrl}" target="_blank" rel="noopener noreferrer" class="spec-modal-cta-secondary">
                         Portal de Editais da UFF
@@ -1216,6 +1217,39 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        function syncCourseUrlParam(specId) {
+            if (typeof window.history === 'undefined' || typeof window.history.replaceState !== 'function') return;
+            try {
+                const url = new URL(window.location.href);
+                if (specId) {
+                    url.searchParams.set('curso', specId);
+                } else {
+                    url.searchParams.delete('curso');
+                    url.searchParams.delete('especialidade');
+                }
+                const nextUrl = url.pathname + (url.search ? url.search : '') + (url.hash || '');
+                window.history.replaceState(null, '', nextUrl);
+            } catch (_) { /* ignore file:// or restricted origins */ }
+        }
+
+        function findSpecialtyBySlug(rawValue) {
+            const raw = String(rawValue || '').trim();
+            if (!raw) return null;
+            const norm = (v) => String(v || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            const target = norm(raw);
+            if (!target) return null;
+            return specialties.find((s) =>
+                s.id === raw ||
+                norm(s.id) === target ||
+                norm(s.title) === target
+            ) || null;
+        }
+
         function navigateSpecialtyModal(delta) {
             if (!modal || !modal.classList.contains('is-open') || !modalContent) return;
             const total = specialties.length;
@@ -1224,6 +1258,9 @@ document.addEventListener("DOMContentLoaded", () => {
             clearTimeout(modalSwitchTimer);
             const nextIdx = (currentModalIdx + delta + total) % total;
             currentModalIdx = nextIdx;
+            if (specialties[nextIdx] && specialties[nextIdx].id) {
+                syncCourseUrlParam(specialties[nextIdx].id);
+            }
 
             const outClass = delta > 0 ? 'is-switching-next' : 'is-switching-prev';
             const inClass = delta > 0 ? 'is-switching-prev' : 'is-switching-next';
@@ -1244,6 +1281,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function finalizeSpecialtyModalClose(options = {}) {
             const { restoreFocus = true, resumeDelay = 1200 } = options;
+            syncCourseUrlParam('');
             if (window.__lenis && typeof window.__lenis.start === 'function') {
                 window.__lenis.start();
             }
@@ -1301,6 +1339,9 @@ document.addEventListener("DOMContentLoaded", () => {
             setModalOriginFromElement(sourceEl);
             modalContent.classList.remove('is-switching-next', 'is-switching-prev');
             renderSpecialtyModalContent(spec, currentModalIdx);
+            if (spec.id) {
+                syncCourseUrlParam(spec.id);
+            }
 
             if (window.__lenis && typeof window.__lenis.stop === 'function') {
                 window.__lenis.stop();
@@ -1325,7 +1366,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         window.openSpecialtyById = (specId, sourceEl = null) => {
-            const match = specialties.find((s) => s.id === specId);
+            const match = findSpecialtyBySlug(specId);
             if (match) openSpecialtyModal(match, sourceEl);
         };
 
@@ -1369,6 +1410,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 navigateSpecialtyModal(-1);
             }
         });
+
+        // Deep link: abre automaticamente a ficha do curso quando a URL traz ?curso=<slug> ou #curso=<slug>
+        try {
+            const params = new URLSearchParams(window.location.search || '');
+            let requestedCourse = params.get('curso') || params.get('especialidade') || '';
+            if (!requestedCourse && window.location.hash && window.location.hash.startsWith('#curso=')) {
+                requestedCourse = decodeURIComponent(window.location.hash.slice('#curso='.length));
+            }
+            const deepLinkedSpec = findSpecialtyBySlug(requestedCourse);
+            if (deepLinkedSpec) {
+                requestAnimationFrame(() => {
+                    openSpecialtyModal(deepLinkedSpec, null);
+                });
+            }
+        } catch (_) { /* ignore */ }
 
         // -------------------------------------------------------------
 });

@@ -503,19 +503,19 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
                 <!-- Navigation Controls + Loop Status -->
                 <div class="flex items-center gap-3 self-start sm:self-end shrink-0">
-                    <button id="spec-loop-toggle" class="px-3.5 py-2 rounded-full text-xs font-mono font-semibold text-slate-300 hover:text-white bg-white/5 transition-all flex items-center gap-2" aria-label="Pausar ou Retomar Giro Automático">
+                    <button id="spec-loop-toggle" type="button" class="px-3.5 py-2 rounded-full text-xs font-mono font-semibold text-slate-300 hover:text-white bg-white/5 transition-all flex items-center gap-2" aria-label="Pausar ou Retomar Giro Automático">
                         <svg id="loop-icon" width="11" height="11" class="shrink-0 text-slate-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <rect x="6" y="4" width="4" height="16" rx="1"></rect>
                             <rect x="14" y="4" width="4" height="16" rx="1"></rect>
                         </svg>
                         <span id="loop-label">Auto-Loop</span>
                     </button>
-                    <button id="spec-prev" class="spec-nav-btn" aria-label="Curso Anterior">
+                    <button id="spec-prev" type="button" class="spec-nav-btn" aria-label="Curso Anterior">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path>
                         </svg>
                     </button>
-                    <button id="spec-next" class="spec-nav-btn" aria-label="Próximo Curso">
+                    <button id="spec-next" type="button" class="spec-nav-btn" aria-label="Próximo Curso">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -849,9 +849,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
                             Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16:00h de 22/01/2027 pelo portal <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>.
                         </p>
-                        <p class="text-[11px] sm:text-xs text-slate-400 mt-1.5 max-w-2xl leading-relaxed">
-                            Orientações de como fazer o pagamento: <span class="text-slate-300 italic">a implementar</span>.
-                        </p>
                         <ul class="timeline-subdates">
                             <li><span class="timeline-subdate">26/01/2027</span><span>Homologação das inscrições e locais de prova (<a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors">editais.uff.br/11855</a>)</span></li>
                         </ul>
@@ -1137,7 +1134,7 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
             </div>
 
             <div class="site-footer-metrics-line">
-                <span>Última atualização: 07/12/2026 15:26</span>
+                <span>Última atualização: 09/12/2026 20:18</span>
             </div>
 
         </div>
@@ -1252,6 +1249,6 @@ $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=39537117"></script>
+    <script defer src="js/bundle.min.js?v=6aa49f26"></script>
 </body>
 </html>

@@ -31,15 +31,32 @@
             (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024);
     }
 
-    function buildSharePayload(specialty) {
+    function resolveSpecialtySlug(specialty, specialtyId) {
+        const cleanId = specialtyId ? String(specialtyId).trim() : '';
+        if (cleanId) return cleanId;
+        const cleanName = specialty ? String(specialty).trim() : '';
+        if (!cleanName || !Array.isArray(window.UFF_SPECIALTIES)) return '';
+        const norm = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        const target = norm(cleanName);
+        const found = window.UFF_SPECIALTIES.find((s) => norm(s.title) === target || norm(s.id) === target);
+        return found && found.id ? String(found.id).trim() : '';
+    }
+
+    function buildSharePayload(specialty, specialtyId) {
         const cleanSpec = specialty ? String(specialty).trim() : '';
+        const slug = resolveSpecialtySlug(cleanSpec, specialtyId);
+        let shareUrl = DEFAULT_SHARE_URL;
+        if (slug) {
+            const sep = shareUrl.includes('?') ? '&' : '?';
+            shareUrl = `${shareUrl}${sep}curso=${encodeURIComponent(slug)}`;
+        }
         const title = cleanSpec
             ? `Medicina UFF — Especialização em ${cleanSpec} (Edital 2027)`
             : 'Medicina UFF — Edital Unificado 2027 (Pós-Graduação Gratuita)';
         const text = cleanSpec
             ? `Confira o curso gratuito de Especialização em ${cleanSpec} no Edital Unificado 2027 da Faculdade de Medicina da UFF:`
             : 'Confira o Edital Unificado 2027 da Faculdade de Medicina da UFF — 14 cursos gratuitos de Pós-Graduação e Especialização (104+ vagas):';
-        return { title, text, url: DEFAULT_SHARE_URL, specialty: cleanSpec };
+        return { title, text, url: shareUrl, specialty: cleanSpec, specialtyId: slug };
     }
 
     function sendMetricBeacon(payloadObj) {
@@ -245,16 +262,21 @@
         }
     }
 
-    function openSharePopover(source, specialty, triggerEl) {
+    function openSharePopover(source, specialty, triggerEl, specialtyId) {
         if (!popover) return;
         if (popoverCloseTimer) {
             clearTimeout(popoverCloseTimer);
             popoverCloseTimer = null;
         }
-        activeShareContext = { source: source || 'cta', specialty: specialty || '' };
+        const payload = buildSharePayload(specialty, specialtyId);
+        activeShareContext = {
+            source: source || 'cta',
+            specialty: payload.specialty || '',
+            specialtyId: payload.specialtyId || '',
+            url: payload.url || DEFAULT_SHARE_URL
+        };
         lastTriggerEl = triggerEl || document.activeElement || null;
 
-        const payload = buildSharePayload(specialty);
         if (popoverTitle) {
             popoverTitle.textContent = payload.specialty
                 ? `Compartilhar · ${payload.specialty}`
@@ -262,7 +284,7 @@
         }
         if (popoverSubtitle) {
             popoverSubtitle.textContent = payload.specialty
-                ? 'Envie os detalhes desta especialização e do Edital Unificado 2027.'
+                ? 'Envie o link direto desta especialização no Edital Unificado 2027.'
                 : 'Envie o Edital Unificado 2027 da FacMed UFF pelo canal de sua preferência.';
         }
 
@@ -317,7 +339,8 @@
     async function handleShareTrigger(triggerEl) {
         const source = triggerEl.getAttribute('data-share-source') || 'cta';
         const specialty = triggerEl.getAttribute('data-share-specialty') || '';
-        const payload = buildSharePayload(specialty);
+        const specialtyId = triggerEl.getAttribute('data-share-specialty-id') || '';
+        const payload = buildSharePayload(specialty, specialtyId);
 
         // No celular, usa o menu nativo do sistema (WhatsApp, Instagram, Telegram, etc.)
         if (typeof navigator.share === 'function' && isLikelyMobileDevice()) {
@@ -337,7 +360,7 @@
         }
 
         // No computador (ou fallback), abre o painel limpo de opções
-        openSharePopover(source, specialty, triggerEl);
+        openSharePopover(source, specialty, triggerEl, specialtyId);
     }
 
     // Delegação global de cliques para qualquer botão [data-share-trigger] (inclusive injetado no modal)
@@ -403,11 +426,12 @@
     if (copyBtn) {
         copyBtn.addEventListener('click', async function () {
             try {
-                await copyToClipboard(DEFAULT_SHARE_URL);
+                const urlToCopy = activeShareContext.url || DEFAULT_SHARE_URL;
+                await copyToClipboard(urlToCopy);
                 trackShareInternal('copy', activeShareContext.source, activeShareContext.specialty);
                 copyBtn.classList.add('is-copied');
                 if (copyLabel) copyLabel.textContent = 'Link copiado!';
-                showShareToast('Link do edital copiado!');
+                showShareToast(activeShareContext.specialty ? 'Link do curso copiado!' : 'Link do edital copiado!');
                 setTimeout(closeSharePopover, 850);
             } catch (_) {
                 showShareToast('Não foi possível copiar o link.');
