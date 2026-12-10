@@ -26,71 +26,85 @@ $uffCourses = [
         'title' => 'Análises Clínicas — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Análises Clínicas — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 25 vagas (22 AC + 3 Ext) · 12 Meses. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-analises-clinicas.jpg',
     ],
     'anestesiologia' => [
         'title' => 'Anestesiologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Anestesiologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 02 vagas + CR* · 36 Meses · Credenciamento SBA. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-anestesiologia.jpg',
     ],
     'cardiologia' => [
         'title' => 'Cardiologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Cardiologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 18 vagas (15 AC + 3 Ext) · 2 Anos · Credenciamento SBC. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-cardiologia.jpg',
     ],
     'dermatologia' => [
         'title' => 'Dermatologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Dermatologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 02 vagas · 3 Anos · Credenciamento SBD. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-dermatologia.jpg',
     ],
     'gastroenterologia' => [
         'title' => 'Gastroenterologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Gastroenterologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 01 vaga · 2 Anos · Reconhecimento FBG. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-gastroenterologia.jpg',
     ],
     'gerontologia' => [
         'title' => 'Gerontologia e Geriatria Interdisciplinar — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Gerontologia e Geriatria Interdisciplinar — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 30 vagas (10 Médicos + 20 Demais Profissionais) · 2 Anos (Médicos) / 1 Ano e 6 Meses (Demais Profissionais) · Credenciamento SBGG. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-gerontologia.jpg',
     ],
     'hematologia' => [
         'title' => 'Hematologia Clínica — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Hematologia Clínica — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 02 vagas + CR* · 2 Anos. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-hematologia.jpg',
     ],
     'neurologia' => [
         'title' => 'Neurologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Neurologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 05 vagas + CR* · 3 Anos · Credenciamento ABN. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-neurologia.jpg',
     ],
     'otorrinolaringologia' => [
         'title' => 'Otorrinolaringologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Otorrinolaringologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 01 vaga + CR* · 3 Anos · Credenciamento ABORL-CCF. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-otorrinolaringologia.jpg',
     ],
     'pediatria' => [
         'title' => 'Pediatria — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Pediatria — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 03 vagas + CR* · 3 Anos. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-pediatria.jpg',
     ],
     'pneumologia' => [
         'title' => 'Pneumologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Pneumologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 08 vagas (6 AC + 2 Ext) · 2 Anos. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-pneumologia.jpg',
     ],
     'psiquiatria' => [
         'title' => 'Psiquiatria — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Psiquiatria — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 03 vagas + CR* · 3 Anos. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-psiquiatria.jpg',
     ],
     'radiologia' => [
         'title' => 'Radiologia — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Radiologia — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 02 vagas · 3 Anos · Credenciamento CBR. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-radiologia.jpg',
     ],
     'radiologia-toracica' => [
         'title' => 'Radiologia e Diagnóstico por Imagem do Tórax — Medicina UFF | Edital Unificado 2027 (Gratuita)',
         'ogTitle' => 'Radiologia e Diagnóstico por Imagem do Tórax — Medicina UFF 2027 | Pós-Graduação Gratuita',
         'desc' => 'Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). 02 vagas · 1 Ano e 6 Meses. Inscrições pelo PASUFF.',
+        'image' => 'assets/img/og/curso-radiologia-toracica.jpg',
     ],
 ];
 $uffReqCurso = strtolower(trim((string)($_GET['curso'] ?? $_GET['especialidade'] ?? '')));
@@ -112,12 +126,29 @@ $uffOgDesc = $uffActiveCourse
 $uffOgUrl = $uffActiveCourse
     ? ($uffBaseUrl . '?curso=' . rawurlencode($uffReqCurso))
     : $uffBaseUrl;
+$uffCanonicalUrl = $uffActiveCourse
+    ? ('https://www.medicina.uff.br/editalUnificado/?curso=' . rawurlencode($uffReqCurso))
+    : 'https://www.medicina.uff.br/editalUnificado/';
+$uffOgImageRel = ($uffActiveCourse && !empty($uffActiveCourse['image']) && is_file(__DIR__ . '/' . $uffActiveCourse['image']))
+    ? $uffActiveCourse['image']
+    : 'assets/img/og-preview-uff-2027.jpg';
+$uffOgImage = $uffBaseUrl . $uffOgImageRel;
+$uffOgImageAlt = $uffActiveCourse
+    ? $uffActiveCourse['ogTitle']
+    : 'Medicina UFF — Concurso Unificado 2027 de Pós-Graduação Lato Sensu gratuita';
+
+if (!headers_sent()) {
+    header('Link: <' . $uffCanonicalUrl . '>; rel="canonical"');
+}
 
 $uffPageTitleEsc = htmlspecialchars($uffPageTitle, ENT_QUOTES, 'UTF-8');
 $uffMetaDescEsc = htmlspecialchars($uffMetaDesc, ENT_QUOTES, 'UTF-8');
 $uffOgTitleEsc = htmlspecialchars($uffOgTitle, ENT_QUOTES, 'UTF-8');
 $uffOgDescEsc = htmlspecialchars($uffOgDesc, ENT_QUOTES, 'UTF-8');
 $uffOgUrlEsc = htmlspecialchars($uffOgUrl, ENT_QUOTES, 'UTF-8');
+$uffCanonicalUrlEsc = htmlspecialchars($uffCanonicalUrl, ENT_QUOTES, 'UTF-8');
+$uffOgImageEsc = htmlspecialchars($uffOgImage, ENT_QUOTES, 'UTF-8');
+$uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -142,26 +173,26 @@ $uffOgUrlEsc = htmlspecialchars($uffOgUrl, ENT_QUOTES, 'UTF-8');
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icons/favicon-32.png">
     
     <!-- Canonical Oficial (evita conteúdo duplicado com espelhos/GitHub Pages) & Preview de Link -->
-    <link rel="canonical" href="https://www.medicina.uff.br/editalUnificado/" />
+    <link rel="canonical" href="<?= $uffCanonicalUrlEsc ?>" />
     <meta property="og:site_name" content="Faculdade de Medicina da UFF" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="<?= $uffOgUrlEsc ?>" />
     <meta property="og:title" content="<?= $uffOgTitleEsc ?>" />
     <meta property="og:description" content="<?= $uffOgDescEsc ?>" />
-    <meta property="og:image" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
-    <meta property="og:image:secure_url" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
+    <meta property="og:image" content="<?= $uffOgImageEsc ?>" />
+    <meta property="og:image:secure_url" content="<?= $uffOgImageEsc ?>" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Medicina UFF — Concurso Unificado 2027 de Pós-Graduação Lato Sensu gratuita" />
-    <meta itemprop="image" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
+    <meta property="og:image:alt" content="<?= $uffOgImageAltEsc ?>" />
+    <meta itemprop="image" content="<?= $uffOgImageEsc ?>" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="<?= $uffOgTitleEsc ?>" />
     <meta name="twitter:description" content="<?= $uffOgDescEsc ?>" />
-    <meta name="twitter:image" content="<?= $uffBaseUrlEsc ?>assets/img/og-preview-uff-2027.jpg" />
-    <meta name="twitter:image:alt" content="Medicina UFF — Concurso Unificado 2027 de Pós-Graduação Lato Sensu gratuita" />
+    <meta name="twitter:image" content="<?= $uffOgImageEsc ?>" />
+    <meta name="twitter:image:alt" content="<?= $uffOgImageAltEsc ?>" />
 
     <!-- Dados Estruturados (Schema.org JSON-LD) para destaque no Google -->
     <script type="application/ld+json">

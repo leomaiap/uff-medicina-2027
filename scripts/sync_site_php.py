@@ -55,9 +55,6 @@ AddType text/calendar .ics
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so https://cdn.onesignal.com https://onesignal.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://onesignal.com https://*.onesignal.com https://www.google-analytics.com; connect-src 'self' https://*.clarity.ms https://tally.so https://onesignal.com https://*.onesignal.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' https://cdn.onesignal.com; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
-  <FilesMatch "^(index\\.php|index\\.html)?$">
-    Header always set Link "<https://www.medicina.uff.br/editalUnificado/>; rel=\"canonical\""
-  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -147,6 +144,12 @@ def collect_referenced_assets():
     ):
         assets.add(os.path.relpath(sheet_path, BASE_DIR))
 
+    # Thumbs Open Graph individuais por curso (assets/img/og/curso-*.jpg)
+    for og_path in glob.glob(
+        os.path.join(BASE_DIR, 'assets', 'img', 'og', '*.jpg')
+    ):
+        assets.add(os.path.relpath(og_path, BASE_DIR))
+
     return sorted(assets)
 
 
@@ -204,11 +207,13 @@ def php_single_quoted(value):
 def build_php_header(courses_map):
     lines = ["$uffCourses = ["]
     for slug, meta in courses_map.items():
+        og_rel = f"assets/img/og/curso-{slug}.jpg"
         lines.append(
             f"    {php_single_quoted(slug)} => [\n"
             f"        'title' => {php_single_quoted(meta['title'])},\n"
             f"        'ogTitle' => {php_single_quoted(meta['ogTitle'])},\n"
             f"        'desc' => {php_single_quoted(meta['desc'])},\n"
+            f"        'image' => {php_single_quoted(og_rel)},\n"
             f"    ],"
         )
     lines.append("];")
@@ -257,12 +262,29 @@ $uffOgDesc = $uffActiveCourse
 $uffOgUrl = $uffActiveCourse
     ? ($uffBaseUrl . '?curso=' . rawurlencode($uffReqCurso))
     : $uffBaseUrl;
+$uffCanonicalUrl = $uffActiveCourse
+    ? ('https://www.medicina.uff.br/editalUnificado/?curso=' . rawurlencode($uffReqCurso))
+    : 'https://www.medicina.uff.br/editalUnificado/';
+$uffOgImageRel = ($uffActiveCourse && !empty($uffActiveCourse['image']) && is_file(__DIR__ . '/' . $uffActiveCourse['image']))
+    ? $uffActiveCourse['image']
+    : 'assets/img/og-preview-uff-2027.jpg';
+$uffOgImage = $uffBaseUrl . $uffOgImageRel;
+$uffOgImageAlt = $uffActiveCourse
+    ? $uffActiveCourse['ogTitle']
+    : 'Medicina UFF — Concurso Unificado 2027 de Pós-Graduação Lato Sensu gratuita';
+
+if (!headers_sent()) {{
+    header('Link: <' . $uffCanonicalUrl . '>; rel="canonical"');
+}}
 
 $uffPageTitleEsc = htmlspecialchars($uffPageTitle, ENT_QUOTES, 'UTF-8');
 $uffMetaDescEsc = htmlspecialchars($uffMetaDesc, ENT_QUOTES, 'UTF-8');
 $uffOgTitleEsc = htmlspecialchars($uffOgTitle, ENT_QUOTES, 'UTF-8');
 $uffOgDescEsc = htmlspecialchars($uffOgDesc, ENT_QUOTES, 'UTF-8');
 $uffOgUrlEsc = htmlspecialchars($uffOgUrl, ENT_QUOTES, 'UTF-8');
+$uffCanonicalUrlEsc = htmlspecialchars($uffCanonicalUrl, ENT_QUOTES, 'UTF-8');
+$uffOgImageEsc = htmlspecialchars($uffOgImage, ENT_QUOTES, 'UTF-8');
+$uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
 ?>
 """
 
@@ -305,6 +327,12 @@ def write_php_index():
         count=1,
     )
     html_content = re.sub(
+        r'<link rel="canonical" href="[^"]*"\s*/?>',
+        '<link rel="canonical" href="<?= $uffCanonicalUrlEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
         r'<meta property="og:url" content="[^"]*"\s*/?>',
         '<meta property="og:url" content="<?= $uffOgUrlEsc ?>" />',
         html_content,
@@ -323,6 +351,30 @@ def write_php_index():
         count=1,
     )
     html_content = re.sub(
+        r'<meta property="og:image" content="[^"]*"\s*/?>',
+        '<meta property="og:image" content="<?= $uffOgImageEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta property="og:image:secure_url" content="[^"]*"\s*/?>',
+        '<meta property="og:image:secure_url" content="<?= $uffOgImageEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta property="og:image:alt" content="[^"]*"\s*/?>',
+        '<meta property="og:image:alt" content="<?= $uffOgImageAltEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta itemprop="image" content="[^"]*"\s*/?>',
+        '<meta itemprop="image" content="<?= $uffOgImageEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
         r'<meta name="twitter:title" content="[^"]*"\s*/?>',
         '<meta name="twitter:title" content="<?= $uffOgTitleEsc ?>" />',
         html_content,
@@ -331,6 +383,18 @@ def write_php_index():
     html_content = re.sub(
         r'<meta name="twitter:description" content="[^"]*"\s*/?>',
         '<meta name="twitter:description" content="<?= $uffOgDescEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta name="twitter:image" content="[^"]*"\s*/?>',
+        '<meta name="twitter:image" content="<?= $uffOgImageEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta name="twitter:image:alt" content="[^"]*"\s*/?>',
+        '<meta name="twitter:image:alt" content="<?= $uffOgImageAltEsc ?>" />',
         html_content,
         count=1,
     )
