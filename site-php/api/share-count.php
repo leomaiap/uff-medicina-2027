@@ -26,7 +26,8 @@ const UFF_VISIT_COOLDOWN_SECONDS = 2;
 const UFF_VISIT_HOURLY_MAX = 120;
 const UFF_INTEREST_COOLDOWN_SECONDS = 5;
 const UFF_INTEREST_HOURLY_MAX = 10;
-const UFF_RECENT_VISITS_MAX = 40;
+const UFF_RECENT_VISITS_MAX = 500;
+const UFF_RECENT_INTERESTS_MAX = 500;
 
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow');
@@ -70,7 +71,10 @@ function uff_default_stats(): array {
         'interests' => [
             'total' => 0,
             'byCourse' => [],
+            'bySource' => [],
+            'byDevice' => [],
             'byDay' => [],
+            'recent' => [],
         ],
         'updatedAt' => null,
     ];
@@ -191,7 +195,8 @@ function uff_resolve_location(string $storageDir, string $ip): string {
             if (isset($cache[$ipHash]) && is_array($cache[$ipHash])) {
                 $ts = (int)($cache[$ipHash]['ts'] ?? 0);
                 $loc = (string)($cache[$ipHash]['loc'] ?? '');
-                if ($loc !== '' && ($now - $ts) < 604800) {
+                $ttl = ($loc === 'Não identificado') ? 600 : 604800;
+                if ($loc !== '' && ($now - $ts) < $ttl) {
                     return $loc;
                 }
             }
@@ -598,6 +603,23 @@ if ($method === 'POST') {
         }
         $courseName = $courseLabels[$courseSlug];
 
+        $visitId = strtolower(trim((string)($payload['visitId'] ?? '')));
+        $visitId = substr((string)preg_replace('/[^a-f0-9]/', '', $visitId), 0, 24);
+
+        $device = strtolower(trim((string)($payload['device'] ?? '')));
+        if ($device !== 'mobile' && $device !== 'desktop') {
+            $device = preg_match('/Android|iPhone|iPad|iPod|Mobile/i', $ua) ? 'mobile' : 'desktop';
+        }
+
+        $serverHost = strtolower(trim((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '')));
+        $serverHost = preg_replace('/:\d+$/', '', $serverHost);
+        $referrerLabel = uff_classify_referrer(
+            (string)($payload['referrer'] ?? ''),
+            $serverHost,
+            (string)($payload['utmSource'] ?? '')
+        );
+        $locationLabel = uff_resolve_location($storageDir, $clientIp);
+
         $fp = @fopen($statsFile, 'c+');
         if (!$fp) {
             http_response_code(500);
@@ -609,9 +631,59 @@ if ($method === 'POST') {
             $decoded = is_string($raw) && trim($raw) !== '' ? json_decode($raw, true) : null;
             $stats = uff_normalize_stats(is_array($decoded) ? $decoded : null);
 
+            // Vincula o voto ao acesso correspondente no relatório de acessos recentes
+            $recentVisits = is_array($stats['visits']['recent'] ?? null) ? $stats['visits']['recent'] : [];
+            $matchedVisit = false;
+            if ($visitId !== '') {
+                foreach ($recentVisits as $idx => $row) {
+                    if (is_array($row) && (string)($row['id'] ?? '') === $visitId) {
+                        $recentVisits[$idx]['votedCourse'] = $courseName;
+                        $matchedSrc = trim((string)($row['source'] ?? ''));
+                        if ($referrerLabel === 'Direto' && $matchedSrc !== '' && $matchedSrc !== 'Direto') {
+                            $referrerLabel = $matchedSrc;
+                        }
+                        $matchedLoc = trim((string)($row['location'] ?? ''));
+                        if ($locationLabel === 'Não identificado' && $matchedLoc !== '' && $matchedLoc !== 'Não identificado') {
+                            $locationLabel = $matchedLoc;
+                        }
+                        $matchedVisit = true;
+                        break;
+                    }
+                }
+            }
+            if (!$matchedVisit) {
+                array_unshift($recentVisits, [
+                    'id' => $visitId !== '' ? $visitId : bin2hex(random_bytes(6)),
+                    'at' => $nowDt->format('d/m/Y H:i'),
+                    'location' => $locationLabel,
+                    'source' => $referrerLabel,
+                    'device' => $device,
+                    'votedCourse' => $courseName,
+                ]);
+                if (count($recentVisits) > UFF_RECENT_VISITS_MAX) {
+                    $recentVisits = array_slice($recentVisits, 0, UFF_RECENT_VISITS_MAX);
+                }
+            }
+            $stats['visits']['recent'] = $recentVisits;
+
             $stats['interests']['total'] = (int)($stats['interests']['total'] ?? 0) + 1;
             $stats['interests']['byCourse'][$courseName] = (int)($stats['interests']['byCourse'][$courseName] ?? 0) + 1;
+            $stats['interests']['bySource'][$referrerLabel] = (int)($stats['interests']['bySource'][$referrerLabel] ?? 0) + 1;
+            $stats['interests']['byDevice'][$device] = (int)($stats['interests']['byDevice'][$device] ?? 0) + 1;
             $stats['interests']['byDay'][$dayKey] = (int)($stats['interests']['byDay'][$dayKey] ?? 0) + 1;
+
+            $recentInterests = is_array($stats['interests']['recent'] ?? null) ? $stats['interests']['recent'] : [];
+            array_unshift($recentInterests, [
+                'at' => $nowDt->format('d/m/Y H:i'),
+                'course' => $courseName,
+                'source' => $referrerLabel,
+                'location' => $locationLabel,
+                'device' => $device,
+            ]);
+            if (count($recentInterests) > UFF_RECENT_INTERESTS_MAX) {
+                $recentInterests = array_slice($recentInterests, 0, UFF_RECENT_INTERESTS_MAX);
+            }
+            $stats['interests']['recent'] = $recentInterests;
             $stats['updatedAt'] = $nowDt->format(DATE_ATOM);
 
             ftruncate($fp, 0);
@@ -623,7 +695,7 @@ if ($method === 'POST') {
         fclose($fp);
 
         http_response_code(200);
-        echo json_encode(['ok' => true, 'course' => $courseName], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['ok' => true, 'course' => $courseName, 'source' => $referrerLabel], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
@@ -654,6 +726,7 @@ if ($method === 'POST') {
         );
         $locationLabel = uff_resolve_location($storageDir, $clientIp);
         $isUniqueToday = uff_mark_daily_unique($storageDir, $dayKey, $clientIp);
+        $visitId = bin2hex(random_bytes(6));
 
         $fp = @fopen($statsFile, 'c+');
         if (!$fp) {
@@ -688,10 +761,12 @@ if ($method === 'POST') {
 
             $recent = is_array($stats['visits']['recent'] ?? null) ? $stats['visits']['recent'] : [];
             array_unshift($recent, [
+                'id' => $visitId,
                 'at' => $nowDt->format('d/m/Y H:i'),
                 'location' => $locationLabel,
                 'source' => $referrerLabel,
                 'device' => $device,
+                'votedCourse' => '',
             ]);
             if (count($recent) > UFF_RECENT_VISITS_MAX) {
                 $recent = array_slice($recent, 0, UFF_RECENT_VISITS_MAX);
@@ -708,7 +783,7 @@ if ($method === 'POST') {
         fclose($fp);
 
         http_response_code(200);
-        echo json_encode(['ok' => true, 'visits' => $totalVisitsCount]);
+        echo json_encode(['ok' => true, 'visits' => $totalVisitsCount, 'visitId' => $visitId]);
         exit;
     }
 
@@ -827,6 +902,8 @@ if ($method === 'GET') {
         $shareRate = $totalUnique > 0 ? number_format(($totalShares / $totalUnique) * 100, 1, ',', '.') . '%' : '0,0%';
         $interestByCourse = is_array($interests['byCourse'] ?? null) ? $interests['byCourse'] : [];
         arsort($interestByCourse);
+        $interestBySource = is_array($interests['bySource'] ?? null) ? $interests['bySource'] : [];
+        arsort($interestBySource);
 
         $byDevice = is_array($visits['byDevice'] ?? null) ? $visits['byDevice'] : [];
         arsort($byDevice);
@@ -836,6 +913,22 @@ if ($method === 'GET') {
         arsort($byLocation);
         $byHour = is_array($visits['byHour'] ?? null) ? $visits['byHour'] : [];
         $recentVisits = is_array($visits['recent'] ?? null) ? $visits['recent'] : [];
+
+        // Origens únicas presentes nos acessos recentes para popular o filtro
+        $recentSourceSet = [];
+        $recentVotedCount = 0;
+        foreach ($recentVisits as $rRow) {
+            if (!is_array($rRow)) continue;
+            $rSrc = trim((string)($rRow['source'] ?? 'Direto'));
+            if ($rSrc !== '') {
+                $recentSourceSet[$rSrc] = true;
+            }
+            if (trim((string)($rRow['votedCourse'] ?? '')) !== '') {
+                $recentVotedCount++;
+            }
+        }
+        $recentSources = array_keys($recentSourceSet);
+        sort($recentSources, SORT_NATURAL | SORT_FLAG_CASE);
 
         // Separa totais vindos de IA para destaque no painel
         $byAI = [];
@@ -874,15 +967,20 @@ if ($method === 'GET') {
 
         echo "<!DOCTYPE html><html lang=\"pt-BR\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">";
         echo "<title>Métricas Internas — Edital Unificado Medicina UFF 2027</title>";
-        echo "<style>body{margin:0;padding:2rem 1.25rem;background:#021610;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}";
-        echo ".wrap{max-width:1020px;margin:0 auto}.card{background:rgba(4,43,31,.72);border:1px solid rgba(52,211,153,.22);border-radius:16px;padding:1.25rem 1.45rem;margin-bottom:1.15rem}";
+        echo "<style>";
+        echo "*,*::before,*::after{box-sizing:border-box}";
+        echo "body{margin:0;padding:2rem 1.25rem;background:#021610;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}";
+        echo ".wrap{max-width:1080px;margin:0 auto}.card{background:rgba(4,43,31,.72);border:1px solid rgba(52,211,153,.22);border-radius:16px;padding:1.25rem 1.45rem;margin-bottom:1.15rem}";
+        echo ".card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.85rem}";
+        echo ".card-head h2{margin:0}.card-meta{color:#94a3b8;font-size:.78rem;font-variant-numeric:tabular-nums}";
         echo "h1{margin:0 0 .25rem;font-size:1.35rem;color:#fff}h2{margin:0 0 .85rem;font-size:.88rem;color:#6ee7b7;text-transform:uppercase;letter-spacing:.08em}";
         echo ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem;margin-bottom:1.15rem}";
         echo ".kpi{background:rgba(4,43,31,.78);border:1px solid rgba(52,211,153,.25);border-radius:16px;padding:1.1rem 1.3rem}";
-        echo ".big{font-size:2.25rem;font-weight:800;color:#34d399;line-height:1.1;font-variant-numeric:tabular-nums}.sub{color:#94a3b8;font-size:.82rem;margin-top:.2rem}";
+        echo ".big{font-size:2.25rem;font-weight:800;color:#34d399;line-height:1.1;font-variant-numeric:tabular-nums}.sub{color:#94a3b8;font-size:.82rem;margin-top:.2rem}.muted{color:#64748b}";
         echo ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}";
-        echo "table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.48rem .35rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}";
-        echo "th{color:#94a3b8;font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.num{font-weight:600;color:#fff}";
+        echo "table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.5rem .4rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:middle}";
+        echo "th{color:#94a3b8;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.num{font-weight:600;color:#fff}";
+        echo ".vote-note{color:#a7f3d0;font-size:.84rem}.vote-note strong{color:#fde68a;font-weight:700}";
         echo ".ibar-bg{width:100%;height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.ibar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#fde68a)}";
         echo ".hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;height:124px;padding-top:14px}";
         echo ".hcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}";
@@ -891,9 +989,22 @@ if ($method === 'GET') {
         echo ".hbar.is-zero{background:rgba(255,255,255,.08)}";
         echo ".hval{font-size:.66rem;color:#cbd5e1;margin-bottom:3px;font-variant-numeric:tabular-nums}";
         echo ".hlbl{font-size:.66rem;color:#94a3b8;margin-top:5px;font-variant-numeric:tabular-nums}";
-        echo ".scroll-x{overflow-x:auto}@media(max-width:680px){.hours{min-width:540px}}</style></head><body><div class=\"wrap\">";
+        echo ".toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-bottom:.85rem}";
+        echo ".ctrl{background:rgba(2,22,16,.88);color:#e2e8f0;border:1px solid rgba(52,211,153,.28);border-radius:10px;padding:.38rem .55rem;font-size:.8rem;font-family:inherit;outline:none;min-height:33px}";
+        echo ".ctrl:focus{border-color:#34d399}.ctrl-search{flex:1 1 145px;min-width:130px}";
+        echo ".btn{background:rgba(16,185,129,.16);color:#a7f3d0;border:1px solid rgba(52,211,153,.32);border-radius:10px;padding:.38rem .68rem;font-size:.78rem;font-weight:600;font-family:inherit;cursor:pointer;min-height:33px;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}";
+        echo ".btn:hover:not(:disabled){background:rgba(16,185,129,.28);border-color:rgba(110,231,183,.55);color:#fff}";
+        echo ".btn:disabled{opacity:.38;cursor:not-allowed}";
+        echo ".btn-ghost{background:transparent;color:#94a3b8;border-color:rgba(255,255,255,.14)}.btn-ghost:hover:not(:disabled){color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.06)}";
+        echo ".btn-active{background:rgba(52,211,153,.28);border-color:#34d399;color:#fff}";
+        echo ".pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.85rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.08)}";
+        echo ".pager-info{color:#94a3b8;font-size:.78rem;font-variant-numeric:tabular-nums}.pager-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}";
+        echo ".pager-page{color:#cbd5e1;font-size:.78rem;padding:0 .35rem;font-variant-numeric:tabular-nums}";
+        echo "tr[hidden]{display:none!important}.empty-filter-row td{text-align:center;color:#94a3b8;padding:1rem .5rem}";
+        echo ".scroll-x{overflow-x:auto}@media(max-width:680px){.hours{min-width:540px}}";
+        echo "</style></head><body><div class=\"wrap\">";
 
-        echo "<div class=\"card\"><h1>Métricas — Edital Unificado Medicina UFF 2027</h1><div class=\"sub\">Painel interno (visitas, interesse por curso, horários, locais, IAs e compartilhamentos) • Horário de Brasília • Última atualização: {$updatedLabel}</div></div>";
+        echo "<div class=\"card\"><h1>Métricas — Edital Unificado Medicina UFF 2027</h1><div class=\"sub\">Painel interno (visitas, interesse por curso, origem dos votos, horários, locais, IAs e compartilhamentos) • Horário de Brasília • Última atualização: {$updatedLabel}</div></div>";
 
         echo "<div class=\"kpis\">";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalViews}</div><div class=\"sub\">Visualizações de página</div></div>";
@@ -903,10 +1014,11 @@ if ($method === 'GET') {
         echo "<div class=\"kpi\"><div class=\"big\">{$totalShares}</div><div class=\"sub\">Compartilhamentos ({$shareRate} dos únicos)</div></div>";
         echo "</div>";
 
-        // Termômetro de interesse por especialidade
-        echo "<div class=\"card\"><h2>Interesse por curso (enquete abaixo das especialidades)</h2><table>";
+        // Interesse por curso + Origem dos votos
+        echo "<div class=\"grid\">";
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Interesse por curso (enquete)</h2><span class=\"card-meta\">" . count($interestByCourse) . " curso(s)</span></div><table><tbody>";
         if (!$interestByCourse) {
-            echo "<tr><td class=\"sub\">Nenhum interesse declarado ainda</td><td class=\"num\">0</td></tr>";
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Nenhum interesse declarado ainda</td><td class=\"num\">0</td></tr>";
         } else {
             $maxInt = max(1, (int)max($interestByCourse));
             foreach ($interestByCourse as $course => $v) {
@@ -916,7 +1028,23 @@ if ($method === 'GET') {
                 echo "<tr><td>" . $esc((string)$course) . "<div class=\"ibar-bg\"><div class=\"ibar-fill\" style=\"width:{$barW}%\"></div></div></td><td class=\"num\" style=\"width:110px;vertical-align:top\">{$cnt} <span class=\"sub\">({$pctTotal})</span></td></tr>";
             }
         }
-        echo "</table></div>";
+        echo "</tbody></table></div>";
+
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Origem dos votos (enquete)</h2><span class=\"card-meta\">" . count($interestBySource) . " origem(ns)</span></div><table><tbody>";
+        if (!$interestBySource) {
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Os próximos votos exibirão automaticamente a origem aqui</td><td class=\"num\">0</td></tr>";
+        } else {
+            $totalTrackedVoteSrc = array_sum(array_map('intval', $interestBySource));
+            $maxIntSrc = max(1, (int)max($interestBySource));
+            foreach ($interestBySource as $srcName => $v) {
+                $cnt = (int)$v;
+                $pctSrc = $totalTrackedVoteSrc > 0 ? number_format(($cnt / $totalTrackedVoteSrc) * 100, 1, ',', '.') . '%' : '0,0%';
+                $barW = max(4, (int)round(($cnt / $maxIntSrc) * 100));
+                echo "<tr><td>" . $esc((string)$srcName) . "<div class=\"ibar-bg\"><div class=\"ibar-fill\" style=\"width:{$barW}%\"></div></div></td><td class=\"num\" style=\"width:110px;vertical-align:top\">{$cnt} <span class=\"sub\">({$pctSrc})</span></td></tr>";
+            }
+        }
+        echo "</tbody></table></div>";
+        echo "</div>";
 
         // Gráfico de horários (00h–23h)
         echo "<div class=\"card\"><h2>Acessos por horário (00h às 23h — Brasília)</h2><div class=\"scroll-x\"><div class=\"hours\">";
@@ -930,60 +1058,94 @@ if ($method === 'GET') {
         }
         echo "</div></div></div>";
 
-        // Locais + IAs
-        echo "<div class=\"grid\">";
-        echo "<div class=\"card\"><h2>Local dos acessos (Cidade / Estado)</h2><table>";
-        if (!$byLocation) {
-            echo "<tr><td class=\"sub\">Sem dados de localização ainda</td><td class=\"num\">0</td></tr>";
-        } else {
-            $shownLoc = 0;
-            foreach ($byLocation as $loc => $v) {
-                if (++$shownLoc > 20) break;
-                echo "<tr><td>" . $esc((string)$loc) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
-            }
+        // Relatório detalhado dos últimos acessos (Horário + Local + Origem + Dispositivo + Voto) com filtros e paginação
+        $recentCount = count($recentVisits);
+        echo "<div class=\"card\" id=\"recent-visits-card\">";
+        echo "<div class=\"card-head\"><h2>Relatório de acessos recentes (até " . UFF_RECENT_VISITS_MAX . ")</h2><span class=\"card-meta\" id=\"recent-meta\">{$recentCount} registro(s) • {$recentVotedCount} com voto</span></div>";
+        echo "<div class=\"toolbar\">";
+        echo "<select id=\"f-vote\" class=\"ctrl\" aria-label=\"Filtrar por voto\"><option value=\"all\">Voto: Todos</option><option value=\"voted\">Apenas quem votou</option><option value=\"none\">Sem voto</option></select>";
+        echo "<select id=\"f-source\" class=\"ctrl\" aria-label=\"Filtrar por origem\"><option value=\"all\">Origem: Todas</option>";
+        foreach ($recentSources as $sOpt) {
+            echo "<option value=\"" . $esc($sOpt) . "\">" . $esc($sOpt) . "</option>";
         }
-        echo "</table></div>";
-
-        echo "<div class=\"card\"><h2>Acessos por Inteligência Artificial</h2><table>";
-        if (!$byAI) {
-            echo "<tr><td class=\"sub\">Nenhum redirecionamento de IA registrado ainda</td><td class=\"num\">0</td></tr>";
-        } else {
-            foreach ($byAI as $ai => $v) {
-                echo "<tr><td>" . $esc((string)$ai) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
-            }
-        }
-        echo "</table></div></div>";
-
-        // Relatório detalhado dos últimos acessos (Horário + Local + Origem + Dispositivo)
-        echo "<div class=\"card\"><h2>Relatório de acessos recentes (últimos " . UFF_RECENT_VISITS_MAX . ")</h2><div class=\"scroll-x\"><table><thead><tr><th>Data / Hora</th><th>Local</th><th>Origem</th><th>Dispositivo</th></tr></thead><tbody>";
+        echo "</select>";
+        echo "<select id=\"f-device\" class=\"ctrl\" aria-label=\"Filtrar por dispositivo\"><option value=\"all\">Dispositivo: Todos</option><option value=\"desktop\">Computador</option><option value=\"mobile\">Celular / Tablet</option></select>";
+        echo "<input id=\"f-search\" class=\"ctrl ctrl-search\" type=\"search\" placeholder=\"Buscar curso, origem, local ou data...\" aria-label=\"Buscar nos acessos recentes\">";
+        echo "<select id=\"f-size\" class=\"ctrl\" aria-label=\"Registros por página\"><option value=\"20\" selected>20 por página</option><option value=\"50\">50 por página</option><option value=\"100\">100 por página</option><option value=\"all\">Exibir tudo</option></select>";
+        echo "<button type=\"button\" id=\"f-toggle-all\" class=\"btn\">Exibir tudo</button>";
+        echo "<button type=\"button\" id=\"f-reset\" class=\"btn btn-ghost\">Limpar</button>";
+        echo "</div>";
+        echo "<div class=\"scroll-x\"><table id=\"recent-visits-table\"><thead><tr><th>Data / Hora</th><th>Local</th><th>Origem</th><th>Dispositivo</th><th>Interesse / Voto</th></tr></thead><tbody>";
         if (!$recentVisits) {
-            echo "<tr><td colspan=\"4\" class=\"sub\">Nenhum acesso recente registrado ainda</td></tr>";
+            echo "<tr data-empty=\"1\"><td colspan=\"5\" class=\"sub\">Nenhum acesso recente registrado ainda</td></tr>";
         } else {
             foreach ($recentVisits as $row) {
                 if (!is_array($row)) continue;
-                $at = $esc((string)($row['at'] ?? '-'));
-                $loc = $esc((string)($row['location'] ?? 'Não identificado'));
-                $src = $esc((string)($row['source'] ?? 'Direto'));
+                $rawAt = (string)($row['at'] ?? '-');
+                $rawLoc = (string)($row['location'] ?? 'Não identificado');
+                $rawSrc = (string)($row['source'] ?? 'Direto');
                 $devKey = (string)($row['device'] ?? 'desktop');
-                $dev = $esc($deviceLabels[$devKey] ?? $devKey);
-                echo "<tr><td>{$at}</td><td>{$loc}</td><td>{$src}</td><td>{$dev}</td></tr>";
+                $rawDev = $deviceLabels[$devKey] ?? $devKey;
+                $rawVote = trim((string)($row['votedCourse'] ?? ''));
+
+                $at = $esc($rawAt);
+                $loc = $esc($rawLoc);
+                $src = $esc($rawSrc);
+                $dev = $esc($rawDev);
+                $votedFlag = $rawVote !== '' ? '1' : '0';
+                $voteHtml = $rawVote !== ''
+                    ? "<span class=\"vote-note\">Votou em: <strong>" . $esc($rawVote) . "</strong></span>"
+                    : "<span class=\"muted\">—</span>";
+                $searchBlob = function_exists('mb_strtolower')
+                    ? mb_strtolower("{$rawAt} {$rawLoc} {$rawSrc} {$rawDev} {$rawVote}", 'UTF-8')
+                    : strtolower("{$rawAt} {$rawLoc} {$rawSrc} {$rawDev} {$rawVote}");
+
+                echo "<tr data-voted=\"{$votedFlag}\" data-source=\"" . $esc($rawSrc) . "\" data-device=\"" . $esc($devKey) . "\" data-search=\"" . $esc($searchBlob) . "\">";
+                echo "<td>{$at}</td><td>{$loc}</td><td>{$src}</td><td>{$dev}</td><td>{$voteHtml}</td></tr>";
+            }
+            echo "<tr id=\"recent-no-match\" class=\"empty-filter-row\" hidden><td colspan=\"5\">Nenhum registro corresponde aos filtros selecionados.</td></tr>";
+        }
+        echo "</tbody></table></div>";
+        echo "<div class=\"pager\" id=\"recent-pager\">";
+        echo "<span class=\"pager-info\" id=\"recent-pager-info\"></span>";
+        echo "<div class=\"pager-actions\"><button type=\"button\" class=\"btn\" id=\"recent-prev\">← Anterior</button><span class=\"pager-page\" id=\"recent-page-num\"></span><button type=\"button\" class=\"btn\" id=\"recent-next\">Próxima →</button></div>";
+        echo "</div></div>";
+
+        // Locais + IAs
+        echo "<div class=\"grid\">";
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Local dos acessos (Cidade / Estado)</h2><span class=\"card-meta\">" . count($byLocation) . " local(is)</span></div><table><tbody>";
+        if (!$byLocation) {
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Sem dados de localização ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            foreach ($byLocation as $loc => $v) {
+                echo "<tr><td>" . $esc((string)$loc) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
+            }
+        }
+        echo "</tbody></table></div>";
+
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Acessos por Inteligência Artificial</h2><span class=\"card-meta\">" . count($byAI) . " IA(s)</span></div><table><tbody>";
+        if (!$byAI) {
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Nenhum redirecionamento de IA registrado ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            foreach ($byAI as $ai => $v) {
+                echo "<tr><td>" . $esc((string)$ai) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
             }
         }
         echo "</tbody></table></div></div>";
 
         // Origem geral + Dispositivos
         echo "<div class=\"grid\">";
-        echo "<div class=\"card\"><h2>Todas as origens das visitas</h2><table>";
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Todas as origens das visitas</h2><span class=\"card-meta\">" . count($byReferrer) . " origem(ns)</span></div><table><tbody>";
         if (!$byReferrer) {
-            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
         } else {
             foreach ($byReferrer as $k => $v) {
                 echo "<tr><td>" . $esc((string)$k) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
             }
         }
-        echo "</table></div>";
+        echo "</tbody></table></div>";
 
-        echo "<div class=\"card\"><h2>Visitas por dispositivo</h2><table>";
+        echo "<div class=\"card\"><h2>Visitas por dispositivo</h2><table><tbody>";
         if (!$byDevice) {
             echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
         } else {
@@ -992,58 +1154,122 @@ if ($method === 'GET') {
                 echo "<tr><td>" . $esc($label) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
             }
         }
-        echo "</table></div></div>";
+        echo "</tbody></table></div></div>";
 
-        // Histórico diário
-        echo "<div class=\"card\"><h2>Histórico diário (últimos 30 dias)</h2><table><thead><tr><th>Data</th><th class=\"num\">Visualizações</th><th class=\"num\">Únicos</th><th class=\"num\">Interesses</th><th class=\"num\">Compartilhamentos</th></tr></thead><tbody>";
+        // Histórico diário (todos os dias, paginado de 15 em 15 + Exibir tudo)
+        echo "<div class=\"card\" data-paginate=\"15\"><div class=\"card-head\"><h2>Histórico diário</h2><span class=\"card-meta\">" . count($allDays) . " dia(s)</span></div><div class=\"scroll-x\"><table><thead><tr><th>Data</th><th class=\"num\">Visualizações</th><th class=\"num\">Únicos</th><th class=\"num\">Interesses</th><th class=\"num\">Compartilhamentos</th></tr></thead><tbody>";
         if (!$allDays) {
-            echo "<tr><td colspan=\"5\" class=\"sub\">Nenhum dado registrado ainda</td></tr>";
+            echo "<tr data-empty=\"1\"><td colspan=\"5\" class=\"sub\">Nenhum dado registrado ainda</td></tr>";
         } else {
-            $shown = 0;
             foreach ($allDays as $day) {
-                if (++$shown > 30) break;
                 $vDay = is_array($visitDays[$day] ?? null) ? $visitDays[$day] : ['views' => 0, 'unique' => 0];
                 $iDay = (int)($interestDays[$day] ?? 0);
                 $sDay = (int)($shareDays[$day] ?? 0);
                 echo "<tr><td>" . $esc((string)$day) . "</td><td class=\"num\">" . (int)($vDay['views'] ?? 0) . "</td><td class=\"num\">" . (int)($vDay['unique'] ?? 0) . "</td><td class=\"num\">{$iDay}</td><td class=\"num\">{$sDay}</td></tr>";
             }
         }
-        echo "</tbody></table></div>";
+        echo "</tbody></table></div></div>";
 
         // Compartilhamentos
         echo "<div class=\"grid\">";
-        echo "<div class=\"card\"><h2>Compartilhamentos por canal</h2><table>";
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Compartilhamentos por canal</h2><span class=\"card-meta\">" . count($byMethod) . " canal(is)</span></div><table><tbody>";
         if (!$byMethod) {
-            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
         } else {
             foreach ($byMethod as $k => $v) {
                 $label = $methodLabels[$k] ?? (string)$k;
                 echo "<tr><td>" . $esc($label) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
             }
         }
-        echo "</table></div>";
+        echo "</tbody></table></div>";
 
-        echo "<div class=\"card\"><h2>Compartilhamentos por local na página</h2><table>";
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Compartilhamentos por local na página</h2><span class=\"card-meta\">" . count($bySource) . " local(is)</span></div><table><tbody>";
         if (!$bySource) {
-            echo "<tr><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Sem dados ainda</td><td class=\"num\">0</td></tr>";
         } else {
             foreach ($bySource as $k => $v) {
                 $label = $sourceLabels[$k] ?? (string)$k;
                 echo "<tr><td>" . $esc($label) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
             }
         }
-        echo "</table></div></div>";
+        echo "</tbody></table></div></div>";
 
-        echo "<div class=\"card\"><h2>Especialidades mais compartilhadas</h2><table>";
+        echo "<div class=\"card\" data-paginate=\"10\"><div class=\"card-head\"><h2>Especialidades mais compartilhadas</h2><span class=\"card-meta\">" . count($bySpec) . " curso(s)</span></div><table><tbody>";
         if (!$bySpec) {
-            echo "<tr><td class=\"sub\">Nenhum curso específico compartilhado ainda</td><td class=\"num\">0</td></tr>";
+            echo "<tr data-empty=\"1\"><td class=\"sub\">Nenhum curso específico compartilhado ainda</td><td class=\"num\">0</td></tr>";
         } else {
             foreach ($bySpec as $k => $v) {
                 echo "<tr><td>" . $esc((string)$k) . "</td><td class=\"num\">" . (int)$v . "</td></tr>";
             }
         }
-        echo "</table></div>";
+        echo "</tbody></table></div>";
 
+        // Script leve de filtros + paginação + "Exibir tudo" para todas as tabelas do painel
+        echo "<script>(function(){'use strict';";
+        echo "var rTable=document.getElementById('recent-visits-table');";
+        echo "if(rTable){";
+        echo "var rows=Array.prototype.slice.call(rTable.querySelectorAll('tbody tr[data-voted]'));";
+        echo "var noMatch=document.getElementById('recent-no-match');";
+        echo "var fVote=document.getElementById('f-vote'),fSrc=document.getElementById('f-source'),fDev=document.getElementById('f-device'),fSearch=document.getElementById('f-search'),fSize=document.getElementById('f-size'),fToggle=document.getElementById('f-toggle-all'),fReset=document.getElementById('f-reset');";
+        echo "var pBox=document.getElementById('recent-pager'),pInfo=document.getElementById('recent-pager-info'),pNum=document.getElementById('recent-page-num'),pPrev=document.getElementById('recent-prev'),pNext=document.getElementById('recent-next');";
+        echo "var curPage=1,lastPageSize='20';";
+        echo "function renderRecent(){";
+        echo "var vVal=fVote.value,sVal=fSrc.value,dVal=fDev.value,q=(fSearch.value||'').trim().toLowerCase();";
+        echo "var matched=[];";
+        echo "for(var i=0;i<rows.length;i++){var tr=rows[i];var ok=true;";
+        echo "if(vVal==='voted'&&tr.dataset.voted!=='1')ok=false;";
+        echo "if(ok&&vVal==='none'&&tr.dataset.voted!=='0')ok=false;";
+        echo "if(ok&&sVal!=='all'&&tr.dataset.source!==sVal)ok=false;";
+        echo "if(ok&&dVal!=='all'&&tr.dataset.device!==dVal)ok=false;";
+        echo "if(ok&&q&&(tr.dataset.search||'').indexOf(q)===-1)ok=false;";
+        echo "if(ok)matched.push(tr);tr.hidden=true;}";
+        echo "var total=matched.length;var showAll=fSize.value==='all';var perPage=showAll?Math.max(1,total):parseInt(fSize.value,10)||20;";
+        echo "var totalPages=Math.max(1,Math.ceil(total/perPage));if(curPage>totalPages)curPage=totalPages;";
+        echo "var start=(curPage-1)*perPage,end=Math.min(total,start+perPage);";
+        echo "for(var j=start;j<end;j++){matched[j].hidden=false;}";
+        echo "if(noMatch)noMatch.hidden=!(rows.length>0&&total===0);";
+        echo "if(total===0){pInfo.textContent='0 registro(s)';}else if(showAll){pInfo.textContent='Exibindo todos os '+total+' registro(s)';}else{pInfo.textContent='Mostrando '+(start+1)+'–'+end+' de '+total+' registro(s)';}";
+        echo "pNum.textContent=showAll?'Todos':'Página '+curPage+' de '+totalPages;";
+        echo "pPrev.disabled=showAll||curPage<=1;pNext.disabled=showAll||curPage>=totalPages;";
+        echo "pPrev.hidden=showAll||totalPages<=1;pNext.hidden=showAll||totalPages<=1;pNum.hidden=showAll||totalPages<=1;";
+        echo "fToggle.textContent=showAll?'Paginar ('+lastPageSize+')':'Exibir tudo';fToggle.classList.toggle('btn-active',showAll);";
+        echo "pBox.hidden=rows.length===0;}";
+        echo "function onFilterChange(){curPage=1;if(fSize.value!=='all')lastPageSize=fSize.value;renderRecent();}";
+        echo "[fVote,fSrc,fDev,fSize].forEach(function(el){if(el)el.addEventListener('change',onFilterChange);});";
+        echo "if(fSearch)fSearch.addEventListener('input',onFilterChange);";
+        echo "if(fToggle)fToggle.addEventListener('click',function(){if(fSize.value==='all'){fSize.value=lastPageSize||'20';}else{lastPageSize=fSize.value;fSize.value='all';}curPage=1;renderRecent();});";
+        echo "if(fReset)fReset.addEventListener('click',function(){fVote.value='all';fSrc.value='all';fDev.value='all';fSearch.value='';fSize.value='20';lastPageSize='20';curPage=1;renderRecent();});";
+        echo "if(pPrev)pPrev.addEventListener('click',function(){if(curPage>1){curPage--;renderRecent();}});";
+        echo "if(pNext)pNext.addEventListener('click',function(){curPage++;renderRecent();});";
+        echo "renderRecent();}";
+        echo "var cards=document.querySelectorAll('.card[data-paginate]');";
+        echo "for(var c=0;c<cards.length;c++){(function(card){";
+        echo "var tbody=card.querySelector('tbody');if(!tbody)return;";
+        echo "var rows=Array.prototype.slice.call(tbody.querySelectorAll('tr:not([data-empty])'));";
+        echo "var pageSize=parseInt(card.getAttribute('data-paginate'),10)||10;";
+        echo "if(rows.length<=pageSize)return;";
+        echo "var page=1,showAll=false;";
+        echo "var pager=document.createElement('div');pager.className='pager';";
+        echo "var info=document.createElement('span');info.className='pager-info';";
+        echo "var acts=document.createElement('div');acts.className='pager-actions';";
+        echo "var prev=document.createElement('button');prev.type='button';prev.className='btn';prev.textContent='← Anterior';";
+        echo "var pLbl=document.createElement('span');pLbl.className='pager-page';";
+        echo "var next=document.createElement('button');next.type='button';next.className='btn';next.textContent='Próxima →';";
+        echo "var allBtn=document.createElement('button');allBtn.type='button';allBtn.className='btn';";
+        echo "acts.appendChild(prev);acts.appendChild(pLbl);acts.appendChild(next);acts.appendChild(allBtn);";
+        echo "pager.appendChild(info);pager.appendChild(acts);card.appendChild(pager);";
+        echo "function render(){var total=rows.length;var pages=Math.max(1,Math.ceil(total/pageSize));if(page>pages)page=pages;";
+        echo "var start=showAll?0:(page-1)*pageSize,end=showAll?total:Math.min(total,start+pageSize);";
+        echo "for(var i=0;i<total;i++){rows[i].hidden=!(i>=start&&i<end);}";
+        echo "info.textContent=showAll?'Exibindo todos os '+total+' registro(s)':'Mostrando '+(start+1)+'–'+end+' de '+total;";
+        echo "pLbl.textContent=page+' / '+pages;prev.hidden=showAll;next.hidden=showAll;pLbl.hidden=showAll;";
+        echo "prev.disabled=page<=1;next.disabled=page>=pages;";
+        echo "allBtn.textContent=showAll?'Paginar ('+pageSize+')':'Exibir tudo';allBtn.classList.toggle('btn-active',showAll);}";
+        echo "prev.addEventListener('click',function(){if(page>1){page--;render();}});";
+        echo "next.addEventListener('click',function(){page++;render();});";
+        echo "allBtn.addEventListener('click',function(){showAll=!showAll;page=1;render();});";
+        echo "render();})(cards[c]);}";
+        echo "})();</script>";
         echo "</div></body></html>";
         exit;
     }

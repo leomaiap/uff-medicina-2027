@@ -1437,6 +1437,6 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=3af35f2a"></script>
+    <script defer src="js/bundle.min.js?v=cc0dc2b1"></script>
 </body>
 </html>

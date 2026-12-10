@@ -95,12 +95,27 @@
         wrap.hidden = false;
     }
 
-    // Registra visita da página internamente no servidor PHP (1x por carregamento, sem bloquear render)
-    function trackPageVisitInternal() {
-        const host = (window.location.hostname || '').toLowerCase();
-        const isStaticPreview = host.endsWith('github.io') || window.location.protocol === 'file:';
-        if (!SHARE_ENDPOINT || isStaticPreview) return;
+    const VISIT_CTX_STORAGE_KEY = 'uff_med_2027_visit_ctx_v1';
 
+    function loadSavedVisitContext() {
+        try {
+            const raw = window.sessionStorage.getItem(VISIT_CTX_STORAGE_KEY);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function saveVisitContext(ctx) {
+        try {
+            window.sessionStorage.setItem(VISIT_CTX_STORAGE_KEY, JSON.stringify(ctx));
+        } catch (_) { /* private mode */ }
+    }
+
+    function resolveInitialVisitContext() {
+        const saved = loadSavedVisitContext();
         const device = isLikelyMobileDevice() ? 'mobile' : 'desktop';
         const ref = typeof document.referrer === 'string' ? document.referrer.slice(0, 260) : '';
         let utmSource = '';
@@ -109,11 +124,35 @@
             utmSource = (qs.get('utm_source') || qs.get('origem') || qs.get('ref') || '').trim().slice(0, 64);
         } catch (_) { /* ignore */ }
 
+        let refHost = '';
+        try {
+            refHost = ref ? new URL(ref).hostname.toLowerCase() : '';
+        } catch (_) { /* ignore */ }
+        const isExternalRef = Boolean(refHost && refHost !== currentHost);
+
+        const ctx = {
+            device: device,
+            referrer: isExternalRef ? ref : (typeof saved.referrer === 'string' ? saved.referrer : ref),
+            utmSource: utmSource || (typeof saved.utmSource === 'string' ? saved.utmSource : ''),
+            visitId: typeof saved.visitId === 'string' ? saved.visitId : ''
+        };
+        saveVisitContext(ctx);
+        return ctx;
+    }
+
+    const activeVisitContext = resolveInitialVisitContext();
+
+    // Registra visita da página internamente no servidor PHP (1x por carregamento, sem bloquear render)
+    function trackPageVisitInternal() {
+        const host = (window.location.hostname || '').toLowerCase();
+        const isStaticPreview = host.endsWith('github.io') || window.location.protocol === 'file:';
+        if (!SHARE_ENDPOINT || isStaticPreview) return;
+
         const body = JSON.stringify({
             type: 'visit',
-            device: device,
-            referrer: ref,
-            utmSource: utmSource
+            device: activeVisitContext.device,
+            referrer: activeVisitContext.referrer,
+            utmSource: activeVisitContext.utmSource
         });
 
         try {
@@ -126,6 +165,10 @@
             })
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .then(function (data) {
+                    if (data && typeof data.visitId === 'string' && data.visitId) {
+                        activeVisitContext.visitId = data.visitId;
+                        saveVisitContext(activeVisitContext);
+                    }
                     if (data && typeof data.visits === 'number' && data.visits > 0) {
                         updateFooterVisits(data.visits);
                         return;
@@ -531,10 +574,14 @@
                     window.localStorage.setItem(INTEREST_STORAGE_KEY, slug);
                 } catch (_) { /* ignore */ }
 
-                // Envia para o endpoint interno api/share-count.php
+                // Envia para o endpoint interno api/share-count.php (com origem + vínculo à visita)
                 sendMetricBeacon({
                     type: 'interest',
-                    course: slug
+                    course: slug,
+                    visitId: activeVisitContext.visitId || '',
+                    device: activeVisitContext.device || (isLikelyMobileDevice() ? 'mobile' : 'desktop'),
+                    referrer: activeVisitContext.referrer || '',
+                    utmSource: activeVisitContext.utmSource || ''
                 });
 
                 // Também registra no GA4 e Clarity, se ativos
