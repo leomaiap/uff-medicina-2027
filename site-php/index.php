@@ -322,7 +322,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
-    <link rel="stylesheet" href="css/bundle.min.css?v=964efe4e">
+    <link rel="stylesheet" href="css/bundle.min.css?v=330bd72a">
 
     <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
     <script src="js/site-config.js?v=eb04718c"></script>
@@ -705,6 +705,43 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                     <!-- Populado via JS para leitura linear acessível -->
                 </ul>
 
+            </div>
+
+            <!-- Termômetro discreto de interesse por curso (oculta automaticamente após a escolha) -->
+            <div id="course-interest-box" class="course-interest-wrap max-w-4xl mx-auto px-6 md:px-12 mt-10 sm:mt-12" data-mode-only="published">
+                <form id="course-interest-form" class="course-interest-card" novalidate>
+                    <div class="course-interest-copy">
+                        <h3 class="course-interest-title">Tem interesse em algum curso?</h3>
+                        <p class="course-interest-desc">Conte qual especialização você pretende prestar — rápido e anônimo.</p>
+                    </div>
+                    <div class="course-interest-controls">
+                        <label for="course-interest-select" class="sr-only">Escolha o curso de interesse</label>
+                        <select id="course-interest-select" class="course-interest-select" required>
+                            <option value="" disabled selected>Escolha um curso...</option>
+                            <option value="analises-clinicas">Análises Clínicas</option>
+                            <option value="anestesiologia">Anestesiologia</option>
+                            <option value="cardiologia">Cardiologia</option>
+                            <option value="dermatologia">Dermatologia</option>
+                            <option value="gastroenterologia">Gastroenterologia</option>
+                            <option value="gerontologia">Gerontologia e Geriatria Interdisciplinar</option>
+                            <option value="hematologia">Hematologia Clínica</option>
+                            <option value="neurologia">Neurologia</option>
+                            <option value="otorrinolaringologia">Otorrinolaringologia</option>
+                            <option value="pediatria">Pediatria</option>
+                            <option value="pneumologia">Pneumologia</option>
+                            <option value="psiquiatria">Psiquiatria</option>
+                            <option value="radiologia">Radiologia</option>
+                            <option value="radiologia-toracica">Radiologia e Diagnóstico por Imagem do Tórax</option>
+                        </select>
+                        <button type="submit" id="course-interest-submit" class="course-interest-btn">
+                            <span>Confirmar</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M13 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+                <div id="course-interest-thanks" class="course-interest-thanks" role="status" aria-live="polite" hidden></div>
             </div>
 
         </section>
@@ -1385,6 +1422,6 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=cd13cbfc"></script>
+    <script defer src="js/bundle.min.js?v=ffccbbd3"></script>
 </body>
 </html>

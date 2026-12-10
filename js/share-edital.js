@@ -486,4 +486,78 @@
         window.addEventListener('resize', scheduleFloatingUpdate, { passive: true });
         scheduleFloatingUpdate();
     }
+
+    // =========================================================================
+    // TERMÔMETRO DE INTERESSE POR CURSO (PERGUNTA 1x POR NAVEGADOR)
+    // =========================================================================
+    const INTEREST_STORAGE_KEY = 'uff_med_2027_interest_v1';
+    const interestBox = document.getElementById('course-interest-box');
+    const interestForm = document.getElementById('course-interest-form');
+    const interestSelect = document.getElementById('course-interest-select');
+    const interestThanks = document.getElementById('course-interest-thanks');
+
+    if (interestBox && interestForm && interestSelect && interestThanks) {
+        let savedInterest = '';
+        try {
+            savedInterest = window.localStorage.getItem(INTEREST_STORAGE_KEY) || '';
+        } catch (_) { /* private mode */ }
+
+        if (savedInterest) {
+            // Visitante já informou o curso anteriormente: não pergunta novamente
+            interestBox.hidden = true;
+        } else {
+            interestForm.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                const slug = (interestSelect.value || '').trim();
+                if (!slug) {
+                    interestSelect.focus();
+                    return;
+                }
+                const selectedOpt = interestSelect.options[interestSelect.selectedIndex];
+                const courseLabel = selectedOpt ? selectedOpt.textContent.trim() : slug;
+
+                try {
+                    window.localStorage.setItem(INTEREST_STORAGE_KEY, slug);
+                } catch (_) { /* ignore */ }
+
+                // Envia para o endpoint interno api/share-count.php
+                sendMetricBeacon({
+                    type: 'interest',
+                    course: slug
+                });
+
+                // Também registra no GA4 e Clarity, se ativos
+                try {
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'course_interest', {
+                            course_id: slug,
+                            course_name: courseLabel
+                        });
+                    }
+                    if (typeof window.clarity === 'function') {
+                        window.clarity('set', 'interest_course', courseLabel);
+                        window.clarity('event', 'course_interest');
+                    }
+                } catch (_) { /* ignore */ }
+
+                interestForm.hidden = true;
+                interestThanks.replaceChildren();
+                const msgSpan = document.createElement('span');
+                msgSpan.textContent = `Obrigado! Interesse em ${courseLabel} registrado.`;
+                interestThanks.appendChild(msgSpan);
+
+                if (typeof window.openSpecialtyById === 'function') {
+                    const openBtn = document.createElement('button');
+                    openBtn.type = 'button';
+                    openBtn.className = 'course-interest-open-btn';
+                    openBtn.textContent = 'Ver detalhes do curso →';
+                    openBtn.addEventListener('click', function () {
+                        window.openSpecialtyById(slug, openBtn);
+                    });
+                    interestThanks.appendChild(openBtn);
+                }
+                interestThanks.hidden = false;
+            });
+        }
+    }
 })();

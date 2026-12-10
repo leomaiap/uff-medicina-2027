@@ -24,6 +24,8 @@ const UFF_SHARE_COOLDOWN_SECONDS = 3;
 const UFF_SHARE_HOURLY_MAX = 30;
 const UFF_VISIT_COOLDOWN_SECONDS = 2;
 const UFF_VISIT_HOURLY_MAX = 120;
+const UFF_INTEREST_COOLDOWN_SECONDS = 5;
+const UFF_INTEREST_HOURLY_MAX = 10;
 const UFF_RECENT_VISITS_MAX = 40;
 
 header('X-Content-Type-Options: nosniff');
@@ -64,6 +66,12 @@ function uff_default_stats(): array {
             'byDay' => [],
             'recent' => [],
         ],
+        // Interesse declarado por especialidade (enquete rápida abaixo dos 14 cursos)
+        'interests' => [
+            'total' => 0,
+            'byCourse' => [],
+            'byDay' => [],
+        ],
         'updatedAt' => null,
     ];
 }
@@ -76,6 +84,8 @@ function uff_normalize_stats(?array $decoded): array {
     $merged = array_merge($base, $decoded);
     $visits = is_array($merged['visits'] ?? null) ? $merged['visits'] : [];
     $merged['visits'] = array_merge($base['visits'], $visits);
+    $interests = is_array($merged['interests'] ?? null) ? $merged['interests'] : [];
+    $merged['interests'] = array_merge($base['interests'], $interests);
     return $merged;
 }
 
@@ -540,7 +550,7 @@ if ($method === 'POST') {
     }
 
     $eventType = strtolower(trim((string)($payload['type'] ?? 'share')));
-    if ($eventType !== 'visit' && $eventType !== 'share') {
+    if ($eventType !== 'visit' && $eventType !== 'share' && $eventType !== 'interest') {
         $eventType = 'share';
     }
 
@@ -549,6 +559,73 @@ if ($method === 'POST') {
     $nowDt = new DateTimeImmutable('now', $tz);
     $dayKey = $nowDt->format('Y-m-d');
     $hourKey = $nowDt->format('H');
+
+    if ($eventType === 'interest') {
+        $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+        if (uff_is_bot_ua($ua)) {
+            http_response_code(200);
+            echo json_encode(['ok' => true, 'ignored' => 'bot']);
+            exit;
+        }
+        if (!uff_check_rate_limit($storageDir, 'interest', UFF_INTEREST_COOLDOWN_SECONDS, UFF_INTEREST_HOURLY_MAX, $clientIp)) {
+            http_response_code(200);
+            echo json_encode(['ok' => true, 'throttled' => true]);
+            exit;
+        }
+
+        $courseLabels = [
+            'analises-clinicas' => 'Análises Clínicas',
+            'anestesiologia' => 'Anestesiologia',
+            'cardiologia' => 'Cardiologia',
+            'dermatologia' => 'Dermatologia',
+            'gastroenterologia' => 'Gastroenterologia',
+            'gerontologia' => 'Gerontologia e Geriatria Interdisciplinar',
+            'hematologia' => 'Hematologia Clínica',
+            'neurologia' => 'Neurologia',
+            'otorrinolaringologia' => 'Otorrinolaringologia',
+            'pediatria' => 'Pediatria',
+            'pneumologia' => 'Pneumologia',
+            'psiquiatria' => 'Psiquiatria',
+            'radiologia' => 'Radiologia',
+            'radiologia-toracica' => 'Radiologia e Diagnóstico por Imagem do Tórax',
+        ];
+        $courseSlug = strtolower(trim((string)($payload['course'] ?? $payload['specialty'] ?? '')));
+        $courseSlug = preg_replace('/[^a-z0-9\-]/', '', $courseSlug);
+        if (!isset($courseLabels[$courseSlug])) {
+            http_response_code(400);
+            echo json_encode(['ok' => false, 'error' => 'invalid_course']);
+            exit;
+        }
+        $courseName = $courseLabels[$courseSlug];
+
+        $fp = @fopen($statsFile, 'c+');
+        if (!$fp) {
+            http_response_code(500);
+            echo json_encode(['ok' => false]);
+            exit;
+        }
+        if (flock($fp, LOCK_EX)) {
+            $raw = stream_get_contents($fp);
+            $decoded = is_string($raw) && trim($raw) !== '' ? json_decode($raw, true) : null;
+            $stats = uff_normalize_stats(is_array($decoded) ? $decoded : null);
+
+            $stats['interests']['total'] = (int)($stats['interests']['total'] ?? 0) + 1;
+            $stats['interests']['byCourse'][$courseName] = (int)($stats['interests']['byCourse'][$courseName] ?? 0) + 1;
+            $stats['interests']['byDay'][$dayKey] = (int)($stats['interests']['byDay'][$dayKey] ?? 0) + 1;
+            $stats['updatedAt'] = $nowDt->format(DATE_ATOM);
+
+            ftruncate($fp, 0);
+            rewind($fp);
+            fwrite($fp, json_encode($stats, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            fflush($fp);
+            flock($fp, LOCK_UN);
+        }
+        fclose($fp);
+
+        http_response_code(200);
+        echo json_encode(['ok' => true, 'course' => $courseName], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
 
     if ($eventType === 'visit') {
         $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
@@ -742,10 +819,14 @@ if ($method === 'GET') {
         $aiNames = ['ChatGPT', 'Gemini', 'Perplexity', 'Claude', 'Copilot', 'Grok', 'DeepSeek', 'Meta AI', 'Poe'];
 
         $visits = $stats['visits'];
+        $interests = is_array($stats['interests'] ?? null) ? $stats['interests'] : [];
         $totalViews = (int)($visits['total'] ?? 0);
         $totalUnique = (int)($visits['unique'] ?? 0);
         $totalShares = (int)($stats['total'] ?? 0);
+        $totalInterests = (int)($interests['total'] ?? 0);
         $shareRate = $totalUnique > 0 ? number_format(($totalShares / $totalUnique) * 100, 1, ',', '.') . '%' : '0,0%';
+        $interestByCourse = is_array($interests['byCourse'] ?? null) ? $interests['byCourse'] : [];
+        arsort($interestByCourse);
 
         $byDevice = is_array($visits['byDevice'] ?? null) ? $visits['byDevice'] : [];
         arsort($byDevice);
@@ -776,7 +857,8 @@ if ($method === 'GET') {
 
         $visitDays = is_array($visits['byDay'] ?? null) ? $visits['byDay'] : [];
         $shareDays = is_array($stats['byDay'] ?? null) ? $stats['byDay'] : [];
-        $allDays = array_unique(array_merge(array_keys($visitDays), array_keys($shareDays)));
+        $interestDays = is_array($interests['byDay'] ?? null) ? $interests['byDay'] : [];
+        $allDays = array_unique(array_merge(array_keys($visitDays), array_keys($shareDays), array_keys($interestDays)));
         rsort($allDays);
 
         $maxHourVal = 1;
@@ -795,12 +877,13 @@ if ($method === 'GET') {
         echo "<style>body{margin:0;padding:2rem 1.25rem;background:#021610;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}";
         echo ".wrap{max-width:1020px;margin:0 auto}.card{background:rgba(4,43,31,.72);border:1px solid rgba(52,211,153,.22);border-radius:16px;padding:1.25rem 1.45rem;margin-bottom:1.15rem}";
         echo "h1{margin:0 0 .25rem;font-size:1.35rem;color:#fff}h2{margin:0 0 .85rem;font-size:.88rem;color:#6ee7b7;text-transform:uppercase;letter-spacing:.08em}";
-        echo ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.15rem}";
+        echo ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem;margin-bottom:1.15rem}";
         echo ".kpi{background:rgba(4,43,31,.78);border:1px solid rgba(52,211,153,.25);border-radius:16px;padding:1.1rem 1.3rem}";
         echo ".big{font-size:2.25rem;font-weight:800;color:#34d399;line-height:1.1;font-variant-numeric:tabular-nums}.sub{color:#94a3b8;font-size:.82rem;margin-top:.2rem}";
         echo ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}";
         echo "table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.48rem .35rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}";
         echo "th{color:#94a3b8;font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.num{font-weight:600;color:#fff}";
+        echo ".ibar-bg{width:100%;height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.ibar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#fde68a)}";
         echo ".hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:end;height:124px;padding-top:14px}";
         echo ".hcol{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}";
         echo ".hbar-wrap{width:100%;flex:1;display:flex;align-items:flex-end;justify-content:center}";
@@ -810,14 +893,30 @@ if ($method === 'GET') {
         echo ".hlbl{font-size:.66rem;color:#94a3b8;margin-top:5px;font-variant-numeric:tabular-nums}";
         echo ".scroll-x{overflow-x:auto}@media(max-width:680px){.hours{min-width:540px}}</style></head><body><div class=\"wrap\">";
 
-        echo "<div class=\"card\"><h1>Métricas — Edital Unificado Medicina UFF 2027</h1><div class=\"sub\">Painel interno (visitas, horários, locais, IAs e compartilhamentos) • Horário de Brasília • Última atualização: {$updatedLabel}</div></div>";
+        echo "<div class=\"card\"><h1>Métricas — Edital Unificado Medicina UFF 2027</h1><div class=\"sub\">Painel interno (visitas, interesse por curso, horários, locais, IAs e compartilhamentos) • Horário de Brasília • Última atualização: {$updatedLabel}</div></div>";
 
         echo "<div class=\"kpis\">";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalViews}</div><div class=\"sub\">Visualizações de página</div></div>";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalUnique}</div><div class=\"sub\">Visitantes únicos (soma diária)</div></div>";
+        echo "<div class=\"kpi\"><div class=\"big\">{$totalInterests}</div><div class=\"sub\">Interesses em cursos</div></div>";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalAI}</div><div class=\"sub\">Acessos vindos de IAs</div></div>";
         echo "<div class=\"kpi\"><div class=\"big\">{$totalShares}</div><div class=\"sub\">Compartilhamentos ({$shareRate} dos únicos)</div></div>";
         echo "</div>";
+
+        // Termômetro de interesse por especialidade
+        echo "<div class=\"card\"><h2>Interesse por curso (enquete abaixo das especialidades)</h2><table>";
+        if (!$interestByCourse) {
+            echo "<tr><td class=\"sub\">Nenhum interesse declarado ainda</td><td class=\"num\">0</td></tr>";
+        } else {
+            $maxInt = max(1, (int)max($interestByCourse));
+            foreach ($interestByCourse as $course => $v) {
+                $cnt = (int)$v;
+                $pctTotal = $totalInterests > 0 ? number_format(($cnt / $totalInterests) * 100, 1, ',', '.') . '%' : '0,0%';
+                $barW = max(4, (int)round(($cnt / $maxInt) * 100));
+                echo "<tr><td>" . $esc((string)$course) . "<div class=\"ibar-bg\"><div class=\"ibar-fill\" style=\"width:{$barW}%\"></div></div></td><td class=\"num\" style=\"width:110px;vertical-align:top\">{$cnt} <span class=\"sub\">({$pctTotal})</span></td></tr>";
+            }
+        }
+        echo "</table></div>";
 
         // Gráfico de horários (00h–23h)
         echo "<div class=\"card\"><h2>Acessos por horário (00h às 23h — Brasília)</h2><div class=\"scroll-x\"><div class=\"hours\">";
@@ -896,16 +995,17 @@ if ($method === 'GET') {
         echo "</table></div></div>";
 
         // Histórico diário
-        echo "<div class=\"card\"><h2>Histórico diário (últimos 30 dias)</h2><table><thead><tr><th>Data</th><th class=\"num\">Visualizações</th><th class=\"num\">Únicos</th><th class=\"num\">Compartilhamentos</th></tr></thead><tbody>";
+        echo "<div class=\"card\"><h2>Histórico diário (últimos 30 dias)</h2><table><thead><tr><th>Data</th><th class=\"num\">Visualizações</th><th class=\"num\">Únicos</th><th class=\"num\">Interesses</th><th class=\"num\">Compartilhamentos</th></tr></thead><tbody>";
         if (!$allDays) {
-            echo "<tr><td colspan=\"4\" class=\"sub\">Nenhum dado registrado ainda</td></tr>";
+            echo "<tr><td colspan=\"5\" class=\"sub\">Nenhum dado registrado ainda</td></tr>";
         } else {
             $shown = 0;
             foreach ($allDays as $day) {
                 if (++$shown > 30) break;
                 $vDay = is_array($visitDays[$day] ?? null) ? $visitDays[$day] : ['views' => 0, 'unique' => 0];
+                $iDay = (int)($interestDays[$day] ?? 0);
                 $sDay = (int)($shareDays[$day] ?? 0);
-                echo "<tr><td>" . $esc((string)$day) . "</td><td class=\"num\">" . (int)($vDay['views'] ?? 0) . "</td><td class=\"num\">" . (int)($vDay['unique'] ?? 0) . "</td><td class=\"num\">{$sDay}</td></tr>";
+                echo "<tr><td>" . $esc((string)$day) . "</td><td class=\"num\">" . (int)($vDay['views'] ?? 0) . "</td><td class=\"num\">" . (int)($vDay['unique'] ?? 0) . "</td><td class=\"num\">{$iDay}</td><td class=\"num\">{$sDay}</td></tr>";
             }
         }
         echo "</tbody></table></div>";
