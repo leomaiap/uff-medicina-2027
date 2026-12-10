@@ -1,0 +1,56 @@
+# UFF Medicina 2027 — Configuração para servidor PHP / Apache
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# Bloqueia acesso direto a arquivos ocultos (.env, .git, .htaccess, etc.)
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+AddType text/calendar .ics
+
+# Cabeçalhos de segurança HTTP e política de cache
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so https://cdn.onesignal.com https://onesignal.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://onesignal.com https://*.onesignal.com https://www.google-analytics.com; connect-src 'self' https://*.clarity.ms https://tally.so https://onesignal.com https://*.onesignal.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' https://cdn.onesignal.com; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+  # HTML/PHP/manifest nunca ficam presos no cache -> visitantes sempre recebem a versão nova do ?v=
+  <FilesMatch "\.(php|html?|webmanifest)$">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+
+  # CSS/JS são versionados automaticamente por ?v=<hash>-<filemtime> no index.php
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/manifest+json image/svg+xml text/calendar
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
