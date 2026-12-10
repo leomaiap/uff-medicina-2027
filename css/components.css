@@ -3390,61 +3390,111 @@
         }
 
         /* ============================================================== */
-        /* TERMÔMETRO DISCRETO DE INTERESSE POR CURSO                     */
+        /* TERMÔMETRO DE INTERESSE POR CURSO — MODELO B (BANNER FOTO)     */
         /* ============================================================== */
+        .course-interest-wrap {
+            width: 100%;
+            max-width: 860px;
+            margin: 2.5rem auto 0;
+            padding: 0 1.25rem;
+            box-sizing: border-box;
+        }
         .course-interest-wrap[hidden],
-        .course-interest-card[hidden] {
+        .course-interest-card[hidden],
+        .course-interest-thanks[hidden] {
             display: none !important;
         }
         .course-interest-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.75rem;
+            min-height: 248px;
+            display: flex;
+            align-items: center;
+            background: #062b21;
+            box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.65);
+        }
+        .course-interest-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 28%;
+            display: block;
+            transition: opacity 0.35s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .course-interest-card:hover .course-interest-bg {
+            transform: scale(1.03);
+        }
+        .course-interest-scrim {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(4, 35, 26, 0.88) 0%, rgba(4, 35, 26, 0.94) 100%);
+        }
+        .course-interest-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 37rem;
+            padding: 1.75rem 1.45rem;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            padding: 1.25rem 1.35rem;
-            border-radius: 1.35rem;
-            background: rgba(13, 72, 56, 0.56);
-            border: 1px solid rgba(52, 211, 153, 0.22);
-            box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+            gap: 1.1rem;
         }
         .course-interest-copy {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
+            gap: 0.38rem;
             min-width: 0;
         }
-        .course-interest-title {
-            font-size: 1.05rem;
+        .course-interest-eyebrow {
+            font-size: 0.72rem;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #FDE68A;
+        }
+        .course-interest-title {
+            font-size: 1.5rem;
+            font-weight: 800;
             color: #FFFFFF;
-            line-height: 1.3;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
         }
         .course-interest-desc {
-            font-size: 0.84rem;
-            color: rgba(203, 213, 225, 0.84);
-            line-height: 1.45;
+            font-size: 0.88rem;
+            color: rgba(226, 232, 240, 0.9);
+            line-height: 1.5;
         }
         .course-interest-controls {
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
-            width: 100%;
+            align-items: stretch;
+            gap: 0.75rem;
+            padding-top: 0.15rem;
         }
         .course-interest-select {
+            flex: 1 1 auto;
             width: 100%;
             min-width: 0;
             appearance: none;
             -webkit-appearance: none;
-            background-color: rgba(5, 34, 26, 0.92);
+            background-color: rgba(4, 28, 21, 0.86);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236ee7b7' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 0.95rem center;
+            background-position: right 1.05rem center;
             background-size: 15px 15px;
             color: #F8FAFC;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 500;
-            padding: 0.78rem 2.6rem 0.78rem 1rem;
-            border-radius: 0.95rem;
-            border: 1px solid rgba(52, 211, 153, 0.28);
+            padding: 0.8rem 2.75rem 0.8rem 1.15rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             cursor: pointer;
             transition: border-color 0.2s ease, background-color 0.2s ease;
         }
@@ -3457,29 +3507,16 @@
             background: #062b21;
             color: #F8FAFC;
         }
-        .course-interest-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.78rem 1.35rem;
-            border-radius: 0.95rem;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #021813;
-            background: #34D399;
-            border: none;
-            cursor: pointer;
-            white-space: nowrap;
+        .course-interest-submit {
+            padding: 0.42rem 0.42rem 0.42rem 1.25rem;
+            gap: 0.9rem;
+            font-size: 0.9rem;
+            justify-content: space-between;
             flex-shrink: 0;
-            transition: background-color 0.2s ease, transform 0.2s ease;
         }
-        .course-interest-btn:hover {
-            background: #6EE7B7;
-            transform: translateY(-1px);
-        }
-        .course-interest-btn:active {
-            transform: scale(0.98);
+        .course-interest-submit-circle {
+            width: 2.3rem;
+            height: 2.3rem;
         }
         .course-interest-thanks {
             display: flex;
@@ -3487,15 +3524,13 @@
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem 1rem;
-            padding: 1rem 1.35rem;
-            border-radius: 1.25rem;
-            background: rgba(13, 72, 56, 0.45);
+            padding: 1.15rem 1.5rem;
+            border-radius: 1.35rem;
+            background: rgba(11, 66, 51, 0.78);
             border: 1px solid rgba(52, 211, 153, 0.28);
-            font-size: 0.88rem;
+            box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.55);
+            font-size: 0.92rem;
             color: #ECFDF5;
-        }
-        .course-interest-thanks[hidden] {
-            display: none !important;
         }
         .course-interest-open-btn {
             background: none;
@@ -3503,7 +3538,7 @@
             padding: 0;
             color: #6EE7B7;
             font-weight: 700;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             cursor: pointer;
             text-decoration: underline;
             text-underline-offset: 3px;
@@ -3512,21 +3547,23 @@
         .course-interest-open-btn:hover {
             color: #FFFFFF;
         }
-        @media (min-width: 768px) {
-            .course-interest-card {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                gap: 1.5rem;
-                padding: 1.35rem 1.65rem;
+        @media (min-width: 640px) {
+            .course-interest-scrim {
+                background: linear-gradient(95deg, rgba(4, 35, 26, 0.96) 0%, rgba(6, 50, 38, 0.87) 52%, rgba(6, 50, 38, 0.40) 100%);
+            }
+            .course-interest-content {
+                padding: 2.25rem 2.5rem;
+            }
+            .course-interest-title {
+                font-size: 1.85rem;
             }
             .course-interest-controls {
                 flex-direction: row;
                 align-items: center;
-                width: auto;
-                min-width: 24rem;
             }
-            .course-interest-select {
-                min-width: 16rem;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .course-interest-bg {
+                transition: none !important;
             }
         }

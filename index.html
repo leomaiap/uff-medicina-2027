@@ -555,38 +555,53 @@
 
             </div>
 
-            <!-- Termômetro discreto de interesse por curso (oculta automaticamente após a escolha) -->
-            <div id="course-interest-box" class="course-interest-wrap max-w-4xl mx-auto px-6 md:px-12 mt-10 sm:mt-12" data-mode-only="published">
+            <!-- Termômetro discreto de interesse por curso — Modelo B (encerra automaticamente em 22/01/2027 16:00h e oculta após a escolha) -->
+            <div id="course-interest-box" class="course-interest-wrap" data-mode-only="published">
                 <form id="course-interest-form" class="course-interest-card" novalidate>
-                    <div class="course-interest-copy">
-                        <h3 class="course-interest-title">Tem interesse em algum curso?</h3>
-                        <p class="course-interest-desc">Conte qual especialização você pretende prestar — rápido e anônimo.</p>
-                    </div>
-                    <div class="course-interest-controls">
-                        <label for="course-interest-select" class="sr-only">Escolha o curso de interesse</label>
-                        <select id="course-interest-select" class="course-interest-select" required>
-                            <option value="" disabled selected>Escolha um curso...</option>
-                            <option value="analises-clinicas">Análises Clínicas</option>
-                            <option value="anestesiologia">Anestesiologia</option>
-                            <option value="cardiologia">Cardiologia</option>
-                            <option value="dermatologia">Dermatologia</option>
-                            <option value="gastroenterologia">Gastroenterologia</option>
-                            <option value="gerontologia">Gerontologia e Geriatria Interdisciplinar</option>
-                            <option value="hematologia">Hematologia Clínica</option>
-                            <option value="neurologia">Neurologia</option>
-                            <option value="otorrinolaringologia">Otorrinolaringologia</option>
-                            <option value="pediatria">Pediatria</option>
-                            <option value="pneumologia">Pneumologia</option>
-                            <option value="psiquiatria">Psiquiatria</option>
-                            <option value="radiologia">Radiologia</option>
-                            <option value="radiologia-toracica">Radiologia e Diagnóstico por Imagem do Tórax</option>
-                        </select>
-                        <button type="submit" id="course-interest-submit" class="course-interest-btn">
-                            <span>Confirmar</span>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 12h14M13 5l7 7-7 7"/>
-                            </svg>
-                        </button>
+                    <img id="course-interest-bg"
+                         src="assets/img/especialidades/cardiologia.webp"
+                         width="800"
+                         height="1000"
+                         alt=""
+                         class="course-interest-bg"
+                         loading="lazy"
+                         decoding="async"
+                         aria-hidden="true">
+                    <div class="course-interest-scrim" aria-hidden="true"></div>
+                    <div class="course-interest-content">
+                        <div class="course-interest-copy">
+                            <span class="course-interest-eyebrow">Seu próximo passo na UFF</span>
+                            <h3 class="course-interest-title">Tem interesse em algum curso?</h3>
+                            <p class="course-interest-desc">Selecione a especialização que você pretende prestar — sem cadastro e sem pedir seus dados.</p>
+                        </div>
+                        <div class="course-interest-controls">
+                            <label for="course-interest-select" class="sr-only">Escolha o curso de interesse</label>
+                            <select id="course-interest-select" class="course-interest-select" required>
+                                <option value="" disabled selected>Escolha um curso...</option>
+                                <option value="analises-clinicas">Análises Clínicas</option>
+                                <option value="anestesiologia">Anestesiologia</option>
+                                <option value="cardiologia">Cardiologia</option>
+                                <option value="dermatologia">Dermatologia</option>
+                                <option value="gastroenterologia">Gastroenterologia</option>
+                                <option value="gerontologia">Gerontologia e Geriatria Interdisciplinar</option>
+                                <option value="hematologia">Hematologia Clínica</option>
+                                <option value="neurologia">Neurologia</option>
+                                <option value="otorrinolaringologia">Otorrinolaringologia</option>
+                                <option value="pediatria">Pediatria</option>
+                                <option value="pneumologia">Pneumologia</option>
+                                <option value="psiquiatria">Psiquiatria</option>
+                                <option value="radiologia">Radiologia</option>
+                                <option value="radiologia-toracica">Radiologia e Diagnóstico por Imagem do Tórax</option>
+                            </select>
+                            <button type="submit" id="course-interest-submit" class="avenora-btn course-interest-submit">
+                                <span>Confirmar</span>
+                                <span class="avenora-btn-circle course-interest-submit-circle">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
                     </div>
                 </form>
                 <div id="course-interest-thanks" class="course-interest-thanks" role="status" aria-live="polite" hidden></div>

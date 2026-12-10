@@ -488,13 +488,15 @@
     }
 
     // =========================================================================
-    // TERMÔMETRO DE INTERESSE POR CURSO (PERGUNTA 1x POR NAVEGADOR)
+    // TERMÔMETRO DE INTERESSE POR CURSO (1x POR NAVEGADOR, ATÉ 22/01/2027 16:00h)
     // =========================================================================
     const INTEREST_STORAGE_KEY = 'uff_med_2027_interest_v1';
+    const INTEREST_DEADLINE_MS = Date.parse('2027-01-22T16:00:00-03:00');
     const interestBox = document.getElementById('course-interest-box');
     const interestForm = document.getElementById('course-interest-form');
     const interestSelect = document.getElementById('course-interest-select');
     const interestThanks = document.getElementById('course-interest-thanks');
+    const interestBg = document.getElementById('course-interest-bg');
 
     if (interestBox && interestForm && interestSelect && interestThanks) {
         let savedInterest = '';
@@ -502,10 +504,19 @@
             savedInterest = window.localStorage.getItem(INTEREST_STORAGE_KEY) || '';
         } catch (_) { /* private mode */ }
 
-        if (savedInterest) {
-            // Visitante já informou o curso anteriormente: não pergunta novamente
+        const isPastDeadline = Number.isFinite(INTEREST_DEADLINE_MS) && Date.now() > INTEREST_DEADLINE_MS;
+
+        if (savedInterest || isPastDeadline) {
+            // Oculta definitivamente após o visitante responder ou após o fim das inscrições (22/01/2027 16:00h)
             interestBox.hidden = true;
         } else {
+            // Troca a foto cinematográfica de fundo em tempo real conforme o curso escolhido
+            interestSelect.addEventListener('change', function () {
+                const slug = (interestSelect.value || '').trim();
+                if (!slug || !interestBg) return;
+                interestBg.src = `assets/img/especialidades/${encodeURIComponent(slug)}.webp`;
+            });
+
             interestForm.addEventListener('submit', function (ev) {
                 ev.preventDefault();
                 const slug = (interestSelect.value || '').trim();
