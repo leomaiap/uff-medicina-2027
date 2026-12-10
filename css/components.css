@@ -45,7 +45,7 @@
             padding: 0.5rem 0.5rem 0.5rem 1.75rem;
             border-radius: 9999px;
             font-weight: 700;
-            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease, box-shadow 0.3s ease;
             box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.45);
         }
 
@@ -53,6 +53,10 @@
             transform: translateY(-3px);
             background-color: #F8FAFC;
             box-shadow: 0 20px 40px -5px rgba(0, 158, 94, 0.45);
+        }
+
+        .avenora-btn:active {
+            transform: translateY(0) scale(0.98);
         }
 
         .avenora-btn-circle {
@@ -373,13 +377,25 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.25s ease;
+            transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
         }
         .spec-nav-btn:hover {
             background: #10B981;
             border: none;
             color: #08382b;
             transform: scale(1.06);
+        }
+        .spec-nav-btn:active {
+            transform: scale(0.94);
+        }
+        .spec-modal-cta-primary:active,
+        .spec-modal-cta-secondary:active,
+        .share-inline-btn:active,
+        .share-opt-btn:active {
+            transform: scale(0.98);
+        }
+        .holo-medallion:active .holo-medallion-disc {
+            transform: perspective(760px) scale(0.97);
         }
 
         /* ==============================================================

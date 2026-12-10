@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 trigger: heading,
                                 start: 'top 88%',
                                 end: 'top 55%',
-                                toggleActions: 'play none none reverse'
+                                once: true
                             }
                         }
                     );
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             scrollTrigger: {
                                 trigger: '#vagas',
                                 start: 'top 86%',
-                                toggleActions: 'play none none reverse'
+                                once: true
                             }
                         }
                     );
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             scrollTrigger: {
                                 trigger: '#especialidades',
                                 start: 'top 82%',
-                                toggleActions: 'play none none reverse'
+                                once: true
                             }
                         }
                     );
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             trigger: '#disciplinas-section',
                             start: 'top 86%',
                             end: 'top 52%',
-                            toggleActions: 'play none none reverse'
+                            once: true
                         }
                     });
 
@@ -217,6 +217,28 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
+                // 10.4b. Seção Cursos Credenciados (#credenciados): Entrada escalonada dos 8 selos dourados holográficos
+                const credMedallions = gsap.utils.toArray('#credenciados .holo-medallion');
+                if (credMedallions.length) {
+                    gsap.fromTo(credMedallions,
+                        { y: 34, opacity: 0, scale: 0.92 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            scale: 1,
+                            duration: 0.72,
+                            stagger: 0.065,
+                            ease: 'power3.out',
+                            clearProps: 'transform',
+                            scrollTrigger: {
+                                trigger: '#credenciados',
+                                start: 'top 84%',
+                                once: true
+                            }
+                        }
+                    );
+                }
+
                 // 10.5. Seção Cronograma: Painel HUD de Contagem Regressiva + Linha do Tempo desenhada pelo Scroll
                 const hudPanel = document.querySelector('#cronograma .glass-card');
                 if (hudPanel) {
@@ -231,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             scrollTrigger: {
                                 trigger: hudPanel,
                                 start: 'top 86%',
-                                toggleActions: 'play none none reverse'
+                                once: true
                             }
                         }
                     );
@@ -250,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 scrollTrigger: {
                                     trigger: hudPanel,
                                     start: 'top 80%',
-                                    toggleActions: 'play none none reverse'
+                                    once: true
                                 }
                             }
                         );
@@ -273,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 trigger: step,
                                 start: 'top 86%',
                                 end: 'top 55%',
-                                toggleActions: 'play none none reverse'
+                                once: true
                             }
                         });
 
@@ -334,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             scrollTrigger: {
                                 trigger: card,
                                 start: 'top 86%',
-                                toggleActions: 'play none none reverse'
+                                once: true
                             }
                         }
                     );
@@ -355,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     scrollTrigger: {
                                         trigger: card,
                                         start: 'top 80%',
-                                        toggleActions: 'play none none reverse'
+                                        once: true
                                     }
                                 }
                             );
@@ -382,27 +404,31 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
-                // 10.7. Seção FAQ (#faq): Surgimento em cascata rítmica (Domino Unfold) conforme rola
-                const faqCards = gsap.utils.toArray('#faq .faq-card');
-                if (faqCards.length) {
-                    faqCards.forEach((card, i) => {
-                        gsap.fromTo(card,
-                            { y: 35, x: i % 2 === 0 ? -20 : 20, opacity: 0, scale: 0.98 },
-                            {
-                                y: 0,
-                                x: 0,
-                                opacity: 1,
-                                scale: 1,
-                                duration: 0.65,
-                                ease: 'power3.out',
-                                scrollTrigger: {
-                                    trigger: card,
-                                    start: 'top 90%',
-                                    toggleActions: 'play none none reverse'
-                                }
+                // 10.7. Seção FAQ (#faq): Surgimento em cascata suave das 8 categorias ao rolar
+                const bindFaqCardsAnimation = () => {
+                    const faqCards = gsap.utils.toArray('#faq .faq-cat-card');
+                    if (!faqCards.length) return false;
+                    gsap.fromTo(faqCards,
+                        { y: 28, opacity: 0, scale: 0.985 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            scale: 1,
+                            duration: 0.62,
+                            stagger: 0.06,
+                            ease: 'power3.out',
+                            clearProps: 'transform',
+                            scrollTrigger: {
+                                trigger: '#faq-grid',
+                                start: 'top 86%',
+                                once: true
                             }
-                        );
-                    });
+                        }
+                    );
+                    return true;
+                };
+                if (!bindFaqCardsAnimation()) {
+                    requestAnimationFrame(bindFaqCardsAnimation);
                 }
 
                 // 10.8. Seção Final CTA: Expansão cinematográfica ligada ao scroll + botões em destaque
@@ -438,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 scrollTrigger: {
                                     trigger: finalCtaCard,
                                     start: 'top 70%',
-                                    toggleActions: 'play none none reverse'
+                                    once: true
                                 }
                             }
                         );

@@ -628,6 +628,33 @@ document.addEventListener("DOMContentLoaded", () => {
                     const isTouchLike = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
                     const gyroBtn = document.getElementById('holo-gyro-btn');
                     let gyroActive = false;
+
+                    // 1b) Brilho holográfico suave ligado ao scroll (100% GPU transform, pausado quando fora da tela ou em hover/giroscópio)
+                    let scrollHoloRaf = 0;
+                    const flushScrollHolo = () => {
+                        scrollHoloRaf = 0;
+                        if (!sectionInView || gyroActive) return;
+                        const rect = credSection.getBoundingClientRect();
+                        const vh = window.innerHeight || 1;
+                        // Progresso -1 .. 1 enquanto a seção atravessa a viewport
+                        const p = Math.max(-1, Math.min(1, ((vh * 0.5) - (rect.top + rect.height * 0.5)) / (vh * 0.65)));
+                        for (let i = 0; i < medData.length; i++) {
+                            const item = medData[i];
+                            if (activeItem === item) continue;
+                            const wave = p + item.phase * 2.2;
+                            if (item.cd) {
+                                item.cd.style.transform = `rotate(${(item.baseAngle + wave * 28).toFixed(1)}deg) translateZ(0)`;
+                            }
+                            if (item.prism) {
+                                item.prism.style.transform = `translate3d(${(wave * 14).toFixed(1)}px, ${(-wave * 10).toFixed(1)}px, 0)`;
+                            }
+                        }
+                    };
+                    window.addEventListener('scroll', () => {
+                        if (!sectionInView || gyroActive || scrollHoloRaf) return;
+                        scrollHoloRaf = requestAnimationFrame(flushScrollHolo);
+                    }, { passive: true });
+                    flushScrollHolo();
                     let baseBeta = null;
                     let baseGamma = null;
                     let curNx = 0.5;
