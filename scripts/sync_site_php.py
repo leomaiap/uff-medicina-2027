@@ -177,16 +177,44 @@ Allow: /
 Sitemap: {OFFICIAL_PROD_URL}sitemap.xml
 """
 
-PROD_SITEMAP_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{OFFICIAL_PROD_URL}</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
-"""
+def build_prod_sitemap_xml(courses_map):
+    from datetime import date
+    from xml.sax.saxutils import escape
+
+    lastmod = date.today().isoformat()
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+        '  <url>',
+        f'    <loc>{escape(OFFICIAL_PROD_URL)}</loc>',
+        f'    <lastmod>{lastmod}</lastmod>',
+        '    <changefreq>weekly</changefreq>',
+        '    <priority>1.0</priority>',
+        '    <image:image>',
+        f'      <image:loc>{escape(OFFICIAL_PROD_URL + "assets/img/og-preview-uff-2027.jpg")}</image:loc>',
+        '      <image:title>Medicina UFF — Edital Unificado 2027 (Pós-Graduação Gratuita)</image:title>',
+        '    </image:image>',
+        '  </url>',
+    ]
+    for slug, meta in courses_map.items():
+        course_url = f'{OFFICIAL_PROD_URL}?curso={slug}'
+        img_url = f'{OFFICIAL_PROD_URL}assets/img/og/curso-{slug}.jpg'
+        img_title = escape(meta.get('ogTitle') or meta.get('title') or slug)
+        lines.extend([
+            '  <url>',
+            f'    <loc>{escape(course_url)}</loc>',
+            f'    <lastmod>{lastmod}</lastmod>',
+            '    <changefreq>weekly</changefreq>',
+            '    <priority>0.85</priority>',
+            '    <image:image>',
+            f'      <image:loc>{escape(img_url)}</image:loc>',
+            f'      <image:title>{img_title}</image:title>',
+            '    </image:image>',
+            '  </url>',
+        ])
+    lines.append('</urlset>')
+    return '\n'.join(lines) + '\n'
 
 def extract_course_og_map():
     import json
@@ -468,7 +496,7 @@ def main():
     with open(os.path.join(OUT_DIR, 'robots.txt'), 'w', encoding='utf-8') as fh:
         fh.write(PROD_ROBOTS_TXT)
     with open(os.path.join(OUT_DIR, 'sitemap.xml'), 'w', encoding='utf-8') as fh:
-        fh.write(PROD_SITEMAP_XML)
+        fh.write(build_prod_sitemap_xml(extract_course_og_map()))
 
     # 3. API interna de métricas de compartilhamento + proteção da pasta data/
     copy_file('php/share-count.php', 'api/share-count.php')

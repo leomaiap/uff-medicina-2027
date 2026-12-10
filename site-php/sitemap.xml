@@ -1,9 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.medicina.uff.br/editalUnificado/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og-preview-uff-2027.jpg</image:loc>
+      <image:title>Medicina UFF — Edital Unificado 2027 (Pós-Graduação Gratuita)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=analises-clinicas</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-analises-clinicas.jpg</image:loc>
+      <image:title>Análises Clínicas — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=anestesiologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-anestesiologia.jpg</image:loc>
+      <image:title>Anestesiologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=cardiologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-cardiologia.jpg</image:loc>
+      <image:title>Cardiologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=dermatologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-dermatologia.jpg</image:loc>
+      <image:title>Dermatologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=gastroenterologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-gastroenterologia.jpg</image:loc>
+      <image:title>Gastroenterologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=gerontologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-gerontologia.jpg</image:loc>
+      <image:title>Gerontologia e Geriatria Interdisciplinar — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=hematologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-hematologia.jpg</image:loc>
+      <image:title>Hematologia Clínica — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=neurologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-neurologia.jpg</image:loc>
+      <image:title>Neurologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=otorrinolaringologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-otorrinolaringologia.jpg</image:loc>
+      <image:title>Otorrinolaringologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=pediatria</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-pediatria.jpg</image:loc>
+      <image:title>Pediatria — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=pneumologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-pneumologia.jpg</image:loc>
+      <image:title>Pneumologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=psiquiatria</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-psiquiatria.jpg</image:loc>
+      <image:title>Psiquiatria — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=radiologia</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-radiologia.jpg</image:loc>
+      <image:title>Radiologia — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.medicina.uff.br/editalUnificado/?curso=radiologia-toracica</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.medicina.uff.br/editalUnificado/assets/img/og/curso-radiologia-toracica.jpg</image:loc>
+      <image:title>Radiologia e Diagnóstico por Imagem do Tórax — Medicina UFF 2027 | Pós-Graduação Gratuita</image:title>
+    </image:image>
   </url>
 </urlset>
