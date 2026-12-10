@@ -198,6 +198,10 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+        const heroUrgencyEl = document.getElementById('hero-urgency-line');
+        const heroUrgencyStageEl = document.getElementById('hero-urgency-stage');
+        const heroUrgencyTimeEl = document.getElementById('hero-urgency-time');
+
         function updateCountdown() {
             if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
             const nowMs = Date.now();
@@ -216,6 +220,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         hudTimerPrefixEl.hidden = false;
                     }
                     if (hudTimerSuffixEl) hudTimerSuffixEl.textContent = stage.timerSuffix || 'para iniciar';
+                    if (heroUrgencyEl) heroUrgencyEl.setAttribute('data-timer-state', stage.timerState || 'starting');
+                    if (heroUrgencyStageEl) heroUrgencyStageEl.textContent = stage.title;
                 } else {
                     if (hudEyebrowEl) hudEyebrowEl.textContent = 'Edital Unificado CMM Nº 1/2026 · Turmas 2027';
                     if (hudTitleEl) hudTitleEl.textContent = 'Processo Seletivo Concluído';
@@ -223,6 +229,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (hudTimerShellEl) hudTimerShellEl.setAttribute('data-timer-state', 'done');
                     if (hudTimerPrefixEl) hudTimerPrefixEl.hidden = true;
                     if (hudTimerSuffixEl) hudTimerSuffixEl.textContent = 'cronograma encerrado';
+                    if (heroUrgencyEl) heroUrgencyEl.setAttribute('data-timer-state', 'done');
+                    if (heroUrgencyStageEl) heroUrgencyStageEl.textContent = 'Processo Seletivo Concluído';
+                    if (heroUrgencyTimeEl) heroUrgencyTimeEl.textContent = 'Ver convocações';
                 }
                 syncTimelineStepStates(nowMs);
             }
@@ -237,6 +246,14 @@ document.addEventListener("DOMContentLoaded", () => {
             hoursEl.textContent = h < 10 ? '0' + h : String(h);
             minutesEl.textContent = m < 10 ? '0' + m : String(m);
             secondsEl.textContent = s < 10 ? '0' + s : String(s);
+
+            if (stage && heroUrgencyTimeEl) {
+                const suffix = stage.timerSuffix || 'para iniciar';
+                const compact = d > 0
+                    ? `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`
+                    : `${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+                heroUrgencyTimeEl.textContent = `Faltam ${compact} ${suffix}`;
+            }
         }
 
         if (daysEl) {
@@ -272,9 +289,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const vagasSection = document.getElementById('vagas');
             if (vagasSection) {
                 const counters = [
-                    { id: 'counter-vagas', target: 104, duration: 2.2 },
-                    { id: 'counter-especialidades', target: 14, duration: 1.6 },
-                    { id: 'counter-gratuito', target: 100, duration: 2.0 }
+                    { id: 'counter-vagas', target: 104, duration: 1.5, delay: 0 },
+                    { id: 'counter-especialidades', target: 14, duration: 1.25, delay: 0.12 },
+                    { id: 'counter-gratuito', target: 100, duration: 1.4, delay: 0.24 }
                 ];
 
                 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -285,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (el) el.textContent = c.target;
                     });
                 } else {
-                    // Incremento numerico suave (0 -> target) engatilhado no scroll
+                    // Incremento numérico suave escalonado (0 -> target) com tabular-nums e assentamento limpo
                     counters.forEach(c => {
                         const el = document.getElementById(c.id);
                         if (!el) return;
@@ -293,7 +310,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         gsap.to(proxy, {
                             val: c.target,
                             duration: c.duration,
-                            ease: 'power2.out',
+                            delay: c.delay,
+                            ease: 'power3.out',
                             scrollTrigger: {
                                 trigger: '#vagas',
                                 start: 'top 85%',
@@ -301,6 +319,10 @@ document.addEventListener("DOMContentLoaded", () => {
                             },
                             onUpdate: () => {
                                 el.textContent = Math.round(proxy.val);
+                            },
+                            onComplete: () => {
+                                el.textContent = c.target;
+                                gsap.fromTo(el, { scale: 1.06 }, { scale: 1, duration: 0.35, ease: 'power2.out', clearProps: 'transform' });
                             }
                         });
                     });

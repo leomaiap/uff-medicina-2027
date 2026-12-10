@@ -36,6 +36,9 @@
 
 /* Avenora Pill Primary Button */
         .avenora-btn {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
             display: inline-flex;
             align-items: center;
             justify-content: space-between;
@@ -48,15 +51,49 @@
             transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease, box-shadow 0.3s ease;
             box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.45);
         }
+        .avenora-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -45%;
+            width: 36%;
+            pointer-events: none;
+            background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(167, 243, 208, 0.48) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: translateX(-120%) skewX(-22deg);
+            animation: avenoraBtnSheen 5.6s cubic-bezier(0.25, 0.8, 0.25, 1) 1.6s infinite;
+        }
+        @keyframes avenoraBtnSheen {
+            0%, 74% { transform: translateX(-120%) skewX(-22deg); }
+            100% { transform: translateX(480%) skewX(-22deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .avenora-btn::after {
+                animation: none;
+                display: none;
+            }
+        }
 
         .avenora-btn:hover {
             transform: translateY(-3px);
             background-color: #F8FAFC;
             box-shadow: 0 20px 40px -5px rgba(0, 158, 94, 0.45);
         }
+        .avenora-btn:hover::after {
+            animation: none;
+            transform: translateX(480%) skewX(-22deg);
+            transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+        }
 
         .avenora-btn:active {
             transform: translateY(0) scale(0.98);
+        }
+
+        #counter-vagas,
+        #counter-especialidades,
+        #counter-gratuito {
+            font-variant-numeric: tabular-nums;
+            display: inline-block;
         }
 
         .avenora-btn-circle {

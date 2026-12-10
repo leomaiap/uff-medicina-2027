@@ -322,7 +322,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
-    <link rel="stylesheet" href="css/bundle.min.css?v=37081cf4">
+    <link rel="stylesheet" href="css/bundle.min.css?v=964efe4e">
 
     <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
     <script src="js/site-config.js?v=eb04718c"></script>
@@ -422,12 +422,18 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <!-- CTA Modo Edital Publicado (editalPublicado: true) -->
-                <div class="mt-6 md:mt-7 flex items-center justify-center" data-mode-only="published">
+                <div class="mt-6 md:mt-7 flex flex-col items-center justify-center gap-3" data-mode-only="published">
                     <a href="#especialidades" class="avenora-btn text-sm sm:text-base">
                         <span>Explorar 14 Cursos</span>
                         <span class="avenora-btn-circle">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </span>
+                    </a>
+                    <a href="#cronograma" id="hero-urgency-line" class="hero-urgency-line">
+                        <span id="hero-urgency-stage" class="hero-urgency-stage">Cronograma oficial</span>
+                        <span class="hero-urgency-sep" aria-hidden="true">·</span>
+                        <span id="hero-urgency-time" class="hero-urgency-time">Ver datas e prazos</span>
+                        <span class="hero-urgency-arrow" aria-hidden="true">→</span>
                     </a>
                 </div>
 
@@ -1379,6 +1385,6 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=e578c1e1"></script>
+    <script defer src="js/bundle.min.js?v=cd13cbfc"></script>
 </body>
 </html>

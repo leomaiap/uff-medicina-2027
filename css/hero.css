@@ -231,6 +231,55 @@
     margin-top: auto;
 }
 
+.hero-urgency-line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: rgba(226, 232, 240, 0.88);
+    text-decoration: none;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    transition: color 0.2s ease;
+}
+.hero-urgency-line:hover {
+    color: #ffffff;
+}
+.hero-urgency-stage {
+    font-weight: 700;
+    color: #6ee7b7;
+}
+.hero-urgency-line[data-timer-state="ending"] .hero-urgency-stage {
+    color: #fde68a;
+}
+.hero-urgency-sep {
+    display: none;
+    opacity: 0.55;
+}
+.hero-urgency-time {
+    font-family: 'Space Grotesk', monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: #f8fafc;
+}
+.hero-urgency-arrow {
+    color: #6ee7b7;
+    transition: transform 0.2s ease;
+}
+.hero-urgency-line:hover .hero-urgency-arrow {
+    transform: translateX(3px);
+}
+@media (min-width: 640px) {
+    .hero-urgency-line {
+        font-size: 0.88rem;
+    }
+    .hero-urgency-sep {
+        display: inline;
+    }
+}
+
 /* ==============================================================
    MOBILE (iPhone / Android) — hero consistente em qualquer resolução
    ============================================================== */
