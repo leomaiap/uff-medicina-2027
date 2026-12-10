@@ -20,6 +20,19 @@ $uffDir = preg_replace('/[^a-zA-Z0-9_\/.\-]/', '', $uffDir);
 $uffBaseUrl = $uffProto . '://' . $uffCandidateHost . ($uffDir ? $uffDir . '/' : '/');
 $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
+// Cache-busting dinâmico (hash + data de modificação do arquivo no servidor via filemtime)
+$uffAssetVer = static function (string $relPath, string $fallbackHash = ''): string {
+    $mtime = @filemtime(__DIR__ . '/' . ltrim($relPath, '/'));
+    if ($mtime !== false) {
+        return ($fallbackHash !== '' ? $fallbackHash . '-' : '') . (string)$mtime;
+    }
+    return $fallbackHash !== '' ? $fallbackHash : '1';
+};
+$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', '7c24d04d'), ENT_QUOTES, 'UTF-8');
+$uffCfgVer = htmlspecialchars($uffAssetVer('js/site-config.js', 'eb04718c'), ENT_QUOTES, 'UTF-8');
+$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', 'cc0dc2b1'), ENT_QUOTES, 'UTF-8');
+$uffManifestVer = htmlspecialchars($uffAssetVer('manifest.webmanifest', '278407d3'), ENT_QUOTES, 'UTF-8');
+
 // Preview dinâmico (WhatsApp / Telegram / Open Graph) quando compartilhado com ?curso=<slug>
 $uffCourses = [
     'analises-clinicas' => [
@@ -132,12 +145,16 @@ $uffCanonicalUrl = $uffActiveCourse
 $uffOgImageRel = ($uffActiveCourse && !empty($uffActiveCourse['image']) && is_file(__DIR__ . '/' . $uffActiveCourse['image']))
     ? $uffActiveCourse['image']
     : 'assets/img/og-preview-uff-2027.jpg';
-$uffOgImage = $uffBaseUrl . $uffOgImageRel;
+$uffOgImage = $uffBaseUrl . $uffOgImageRel . '?v=' . $uffAssetVer($uffOgImageRel);
 $uffOgImageAlt = $uffActiveCourse
     ? $uffActiveCourse['ogTitle']
     : 'Medicina UFF — Concurso Unificado 2027 de Pós-Graduação Lato Sensu gratuita';
 
 if (!headers_sent()) {
+    // Garante que todos os visitantes sempre carreguem o HTML atualizado (com novos ?v= de CSS/JS)
+    header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
     header('Link: <' . $uffCanonicalUrl . '>; rel="canonical"');
 }
 
@@ -162,7 +179,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <meta name="description" content="<?= $uffMetaDescEsc ?>">
     <meta name="author" content="Faculdade de Medicina — Universidade Federal Fluminense (UFF)">
     <meta name="theme-color" content="#006843">
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="manifest" href="manifest.webmanifest?v=<?= $uffManifestVer ?>">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Medicina UFF">
@@ -322,10 +339,10 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
-    <link rel="stylesheet" href="css/bundle.min.css?v=7c24d04d">
+    <link rel="stylesheet" href="css/bundle.min.css?v=<?= $uffCssVer ?>">
 
     <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
-    <script src="js/site-config.js?v=eb04718c"></script>
+    <script src="js/site-config.js?v=<?= $uffCfgVer ?>"></script>
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
     <!-- Microsoft Clarity -->
@@ -1437,6 +1454,6 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <!-- ============================================================== -->
     <!-- BUNDLE JAVASCRIPT ÚNICO (1 REQUEST PARA TODOS OS MÓDULOS)      -->
     <!-- ============================================================== -->
-    <script defer src="js/bundle.min.js?v=cc0dc2b1"></script>
+    <script defer src="js/bundle.min.js?v=<?= $uffJsVer ?>"></script>
 </body>
 </html>

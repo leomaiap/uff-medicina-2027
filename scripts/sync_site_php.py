@@ -47,7 +47,7 @@ AddType image/webp .webp
 AddType application/manifest+json .webmanifest
 AddType text/calendar .ics
 
-# Cabeçalhos de segurança HTTP
+# Cabeçalhos de segurança HTTP e política de cache
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set X-Content-Type-Options "nosniff"
@@ -55,6 +55,18 @@ AddType text/calendar .ics
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://www.clarity.ms https://scripts.clarity.ms https://tally.so https://cdn.onesignal.com https://onesignal.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://onesignal.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://onesignal.com https://*.onesignal.com https://www.google-analytics.com; connect-src 'self' https://*.clarity.ms https://tally.so https://onesignal.com https://*.onesignal.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; worker-src 'self' https://cdn.onesignal.com; frame-src https://tally.so https://*.tally.so; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+  # HTML/PHP/manifest nunca ficam presos no cache -> visitantes sempre recebem a versão nova do ?v=
+  <FilesMatch "\\.(php|html?|webmanifest)$">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+
+  # CSS/JS são versionados automaticamente por ?v=<hash>-<filemtime> no index.php
+  <FilesMatch "\\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -63,12 +75,14 @@ AddType text/calendar .ics
 
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 0 seconds"
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
 """
 
@@ -204,7 +218,7 @@ def php_single_quoted(value):
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
-def build_php_header(courses_map):
+def build_php_header(courses_map, css_hash, cfg_hash, js_hash, manifest_hash):
     lines = ["$uffCourses = ["]
     for slug, meta in courses_map.items():
         og_rel = f"assets/img/og/curso-{slug}.jpg"
@@ -241,6 +255,19 @@ $uffDir = preg_replace('/[^a-zA-Z0-9_\\/.\\-]/', '', $uffDir);
 $uffBaseUrl = $uffProto . '://' . $uffCandidateHost . ($uffDir ? $uffDir . '/' : '/');
 $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
 
+// Cache-busting dinâmico (hash + data de modificação do arquivo no servidor via filemtime)
+$uffAssetVer = static function (string $relPath, string $fallbackHash = ''): string {{
+    $mtime = @filemtime(__DIR__ . '/' . ltrim($relPath, '/'));
+    if ($mtime !== false) {{
+        return ($fallbackHash !== '' ? $fallbackHash . '-' : '') . (string)$mtime;
+    }}
+    return $fallbackHash !== '' ? $fallbackHash : '1';
+}};
+$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', {php_single_quoted(css_hash)}), ENT_QUOTES, 'UTF-8');
+$uffCfgVer = htmlspecialchars($uffAssetVer('js/site-config.js', {php_single_quoted(cfg_hash)}), ENT_QUOTES, 'UTF-8');
+$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', {php_single_quoted(js_hash)}), ENT_QUOTES, 'UTF-8');
+$uffManifestVer = htmlspecialchars($uffAssetVer('manifest.webmanifest', {php_single_quoted(manifest_hash)}), ENT_QUOTES, 'UTF-8');
+
 // Preview dinâmico (WhatsApp / Telegram / Open Graph) quando compartilhado com ?curso=<slug>
 {courses_php}
 $uffReqCurso = strtolower(trim((string)($_GET['curso'] ?? $_GET['especialidade'] ?? '')));
@@ -268,12 +295,16 @@ $uffCanonicalUrl = $uffActiveCourse
 $uffOgImageRel = ($uffActiveCourse && !empty($uffActiveCourse['image']) && is_file(__DIR__ . '/' . $uffActiveCourse['image']))
     ? $uffActiveCourse['image']
     : 'assets/img/og-preview-uff-2027.jpg';
-$uffOgImage = $uffBaseUrl . $uffOgImageRel;
+$uffOgImage = $uffBaseUrl . $uffOgImageRel . '?v=' . $uffAssetVer($uffOgImageRel);
 $uffOgImageAlt = $uffActiveCourse
     ? $uffActiveCourse['ogTitle']
     : 'Medicina UFF — Concurso Unificado 2027 de Pós-Graduação Lato Sensu gratuita';
 
 if (!headers_sent()) {{
+    // Garante que todos os visitantes sempre carreguem o HTML atualizado (com novos ?v= de CSS/JS)
+    header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
     header('Link: <' . $uffCanonicalUrl . '>; rel="canonical"');
 }}
 
@@ -398,16 +429,18 @@ def write_php_index():
         html_content,
         count=1,
     )
-    # Cache-busting automático para evitar CSS/JS antigos presos no cache de 7 dias do navegador
+    # Cache-busting dinâmico (hash + filemtime no servidor PHP) para forçar reload em todos os visitantes a cada upload
     css_v = file_short_hash('css/bundle.min.css')
     cfg_v = file_short_hash('js/site-config.js')
     js_v = file_short_hash('js/bundle.min.js')
-    html_content = html_content.replace('href="css/bundle.min.css"', f'href="css/bundle.min.css?v={css_v}"', 1)
-    html_content = html_content.replace('src="js/site-config.js"', f'src="js/site-config.js?v={cfg_v}"', 1)
-    html_content = html_content.replace('src="js/bundle.min.js"', f'src="js/bundle.min.js?v={js_v}"', 1)
+    manifest_v = file_short_hash('manifest.webmanifest')
+    html_content = html_content.replace('href="css/bundle.min.css"', 'href="css/bundle.min.css?v=<?= $uffCssVer ?>"', 1)
+    html_content = html_content.replace('src="js/site-config.js"', 'src="js/site-config.js?v=<?= $uffCfgVer ?>"', 1)
+    html_content = html_content.replace('src="js/bundle.min.js"', 'src="js/bundle.min.js?v=<?= $uffJsVer ?>"', 1)
+    html_content = html_content.replace('href="manifest.webmanifest"', 'href="manifest.webmanifest?v=<?= $uffManifestVer ?>"', 1)
 
     courses_map = extract_course_og_map()
-    php_header = build_php_header(courses_map)
+    php_header = build_php_header(courses_map, css_v, cfg_v, js_v, manifest_v)
     php_content = php_header + html_content.replace(
         GITHUB_PAGES_BASE, '<?= $uffBaseUrlEsc ?>'
     )
