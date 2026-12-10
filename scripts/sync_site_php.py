@@ -171,7 +171,50 @@ PROD_SITEMAP_XML = f"""<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 """
 
-PHP_BASE_URL_HEADER = """<?php
+def extract_course_og_map():
+    import json
+    import subprocess
+    js_path = os.path.join(BASE_DIR, 'js', 'specialties-data.js')
+    node_script = (
+        "const fs = require('fs');"
+        "const code = fs.readFileSync(process.argv[1], 'utf8') + '\\nmodule.exports = specialties;';"
+        "const mod = { exports: [] };"
+        "new Function('module', 'exports', code)(mod, mod.exports);"
+        "const out = {};"
+        "for (const s of mod.exports) {"
+        "  if (!s || !s.id || !s.title) continue;"
+        "  const sealLabel = s.seal && s.seal.label ? s.seal.label : '';"
+        "  const bits = [s.vagasShort || s.vagas || '', s.duration || '', sealLabel].filter(Boolean);"
+        "  out[s.id] = {"
+        "    title: `${s.title} — Medicina UFF | Edital Unificado 2027 (Gratuita)`,"
+        "    ogTitle: `${s.title} — Medicina UFF 2027 | Pós-Graduação Gratuita`,"
+        "    desc: `Especialização gratuita na Faculdade de Medicina da UFF (Turmas 2027). ${bits.join(' · ')}. Inscrições pelo PASUFF.`"
+        "  };"
+        "}"
+        "process.stdout.write(JSON.stringify(out));"
+    )
+    raw = subprocess.check_output(['node', '-e', node_script, js_path], text=True)
+    return json.loads(raw)
+
+
+def php_single_quoted(value):
+    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def build_php_header(courses_map):
+    lines = ["$uffCourses = ["]
+    for slug, meta in courses_map.items():
+        lines.append(
+            f"    {php_single_quoted(slug)} => [\n"
+            f"        'title' => {php_single_quoted(meta['title'])},\n"
+            f"        'ogTitle' => {php_single_quoted(meta['ogTitle'])},\n"
+            f"        'desc' => {php_single_quoted(meta['desc'])},\n"
+            f"    ],"
+        )
+    lines.append("];")
+    courses_php = "\n".join(lines)
+
+    return f"""<?php
 $uffRawProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
     ? strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
     : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');
@@ -179,19 +222,47 @@ $uffProto = ($uffRawProto === 'https' || $uffRawProto === 'http') ? $uffRawProto
 
 // Evita Host Header Injection: prioriza SERVER_NAME configurado no servidor e valida formato estrito
 $uffCandidateHost = trim((string)($_SERVER['SERVER_NAME'] ?? $_SERVER['HTTP_HOST'] ?? 'localhost'));
-if (!preg_match('/^[a-z0-9.-]+(?::[0-9]{1,5})?$/i', $uffCandidateHost)) {
+if (!preg_match('/^[a-z0-9.-]+(?::[0-9]{{1,5}})?$/i', $uffCandidateHost)) {{
     $uffCandidateHost = 'localhost';
-}
+}}
 $uffServerPort = (int)($_SERVER['SERVER_PORT'] ?? 0);
 if (strpos($uffCandidateHost, ':') === false && $uffServerPort > 0
-    && !(($uffProto === 'http' && $uffServerPort === 80) || ($uffProto === 'https' && $uffServerPort === 443))) {
+    && !(($uffProto === 'http' && $uffServerPort === 80) || ($uffProto === 'https' && $uffServerPort === 443))) {{
     $uffCandidateHost .= ':' . $uffServerPort;
-}
+}}
 
 $uffDir = rtrim(str_replace('\\\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 $uffDir = preg_replace('/[^a-zA-Z0-9_\\/.\\-]/', '', $uffDir);
 $uffBaseUrl = $uffProto . '://' . $uffCandidateHost . ($uffDir ? $uffDir . '/' : '/');
 $uffBaseUrlEsc = htmlspecialchars($uffBaseUrl, ENT_QUOTES, 'UTF-8');
+
+// Preview dinâmico (WhatsApp / Telegram / Open Graph) quando compartilhado com ?curso=<slug>
+{courses_php}
+$uffReqCurso = strtolower(trim((string)($_GET['curso'] ?? $_GET['especialidade'] ?? '')));
+$uffReqCurso = preg_replace('/[^a-z0-9\\-]/', '', $uffReqCurso);
+$uffActiveCourse = ($uffReqCurso !== '' && isset($uffCourses[$uffReqCurso])) ? $uffCourses[$uffReqCurso] : null;
+
+$uffPageTitle = $uffActiveCourse
+    ? $uffActiveCourse['title']
+    : 'Medicina UFF — Edital Unificado 2027 | Pós-Graduação e Especialização Gratuita';
+$uffMetaDesc = $uffActiveCourse
+    ? $uffActiveCourse['desc']
+    : 'Edital Unificado 2027 da Faculdade de Medicina da UFF (CMM nº 01/2026). 14 cursos gratuitos de Pós-Graduação Lato Sensu e especialização médica em Niterói — inscrições via PASUFF, cronograma, vagas e credenciamentos.';
+$uffOgTitle = $uffActiveCourse
+    ? $uffActiveCourse['ogTitle']
+    : 'Medicina UFF — Edital Unificado 2027 | Pós-Graduação Gratuita';
+$uffOgDesc = $uffActiveCourse
+    ? $uffActiveCourse['desc']
+    : 'Pós-graduação Lato Sensu gratuita na Faculdade de Medicina da UFF. 14 cursos, 104+ vagas, cronograma, sociedades credenciadoras e edital (Turmas 2027).';
+$uffOgUrl = $uffActiveCourse
+    ? ($uffBaseUrl . '?curso=' . rawurlencode($uffReqCurso))
+    : $uffBaseUrl;
+
+$uffPageTitleEsc = htmlspecialchars($uffPageTitle, ENT_QUOTES, 'UTF-8');
+$uffMetaDescEsc = htmlspecialchars($uffMetaDesc, ENT_QUOTES, 'UTF-8');
+$uffOgTitleEsc = htmlspecialchars($uffOgTitle, ENT_QUOTES, 'UTF-8');
+$uffOgDescEsc = htmlspecialchars($uffOgDesc, ENT_QUOTES, 'UTF-8');
+$uffOgUrlEsc = htmlspecialchars($uffOgUrl, ENT_QUOTES, 'UTF-8');
 ?>
 """
 
@@ -220,6 +291,49 @@ def write_php_index():
         '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
         1,
     )
+    # Metadados dinâmicos por curso (?curso=<slug>) para preview rico no WhatsApp/Telegram
+    html_content = re.sub(
+        r'<title>.*?</title>',
+        '<title><?= $uffPageTitleEsc ?></title>',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta name="description" content="[^"]*">',
+        '<meta name="description" content="<?= $uffMetaDescEsc ?>">',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta property="og:url" content="[^"]*"\s*/?>',
+        '<meta property="og:url" content="<?= $uffOgUrlEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta property="og:title" content="[^"]*"\s*/?>',
+        '<meta property="og:title" content="<?= $uffOgTitleEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta property="og:description" content="[^"]*"\s*/?>',
+        '<meta property="og:description" content="<?= $uffOgDescEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta name="twitter:title" content="[^"]*"\s*/?>',
+        '<meta name="twitter:title" content="<?= $uffOgTitleEsc ?>" />',
+        html_content,
+        count=1,
+    )
+    html_content = re.sub(
+        r'<meta name="twitter:description" content="[^"]*"\s*/?>',
+        '<meta name="twitter:description" content="<?= $uffOgDescEsc ?>" />',
+        html_content,
+        count=1,
+    )
     # Cache-busting automático para evitar CSS/JS antigos presos no cache de 7 dias do navegador
     css_v = file_short_hash('css/bundle.min.css')
     cfg_v = file_short_hash('js/site-config.js')
@@ -228,7 +342,9 @@ def write_php_index():
     html_content = html_content.replace('src="js/site-config.js"', f'src="js/site-config.js?v={cfg_v}"', 1)
     html_content = html_content.replace('src="js/bundle.min.js"', f'src="js/bundle.min.js?v={js_v}"', 1)
 
-    php_content = PHP_BASE_URL_HEADER + html_content.replace(
+    courses_map = extract_course_og_map()
+    php_header = build_php_header(courses_map)
+    php_content = php_header + html_content.replace(
         GITHUB_PAGES_BASE, '<?= $uffBaseUrlEsc ?>'
     )
     with open(dst, 'w', encoding='utf-8') as out:
