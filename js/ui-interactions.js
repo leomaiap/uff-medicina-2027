@@ -188,19 +188,68 @@ document.addEventListener("DOMContentLoaded", () => {
         const secondsEl = document.getElementById('hud-seconds');
         let lastStageKey = null;
 
+        let lastTimelineStateKey = '';
+
+        function formatDateBr(ms) {
+            try {
+                return new Intl.DateTimeFormat('pt-BR', {
+                    timeZone: 'America/Sao_Paulo',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                }).format(new Date(ms));
+            } catch (_) {
+                const d = new Date(ms);
+                const dd = String(d.getDate()).padStart(2, '0');
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                return `${dd}/${mm}/${d.getFullYear()}`;
+            }
+        }
+
         function syncTimelineStepStates(nowMs) {
-            document.querySelectorAll('.timeline-step[data-step-start][data-step-end]').forEach((step) => {
+            const container = document.getElementById('cronograma-timeline');
+            const steps = Array.from(document.querySelectorAll('.timeline-step[data-step-start][data-step-end]'));
+            let hasCurrent = false;
+            let hasPast = false;
+            let firstUpcoming = null;
+            const stateBits = [];
+
+            steps.forEach((step) => {
                 const startMs = Date.parse(step.getAttribute('data-step-start'));
                 const endMs = Date.parse(step.getAttribute('data-step-end'));
                 if (Number.isNaN(startMs) || Number.isNaN(endMs)) return;
-                step.classList.toggle('is-current', nowMs >= startMs && nowMs <= endMs);
-                step.classList.toggle('is-past', nowMs > endMs);
+                const isCurrent = nowMs >= startMs && nowMs <= endMs;
+                const isPast = nowMs > endMs;
+                step.classList.toggle('is-current', isCurrent);
+                step.classList.toggle('is-past', isPast);
+
+                const statusEl = step.querySelector('.timeline-status-txt');
+                if (statusEl) {
+                    statusEl.textContent = isCurrent ? '· Em andamento' : '';
+                }
+
+                if (isCurrent) hasCurrent = true;
+                if (isPast) hasPast = true;
+                if (!isPast && !firstUpcoming) firstUpcoming = step;
+                stateBits.push(isCurrent ? 'C' : (isPast ? 'P' : 'F'));
             });
-            document.querySelectorAll('.timeline-subdates li[data-sub-end]').forEach((sub) => {
-                const subEndMs = Date.parse(sub.getAttribute('data-sub-end'));
-                if (Number.isNaN(subEndMs)) return;
-                sub.classList.toggle('is-past', nowMs > subEndMs);
-            });
+
+            const todayLabel = formatDateBr(nowMs);
+            const stateKey = stateBits.join('') + '|' + todayLabel;
+            if (stateKey === lastTimelineStateKey) return;
+            lastTimelineStateKey = stateKey;
+
+            const existingDivider = document.getElementById('timeline-now-divider');
+            if (existingDivider) existingDivider.remove();
+
+            // Exibe "Próximas datas a partir de ..." somente quando NÃO há nenhuma etapa em andamento
+            if (container && !hasCurrent && hasPast && firstUpcoming && firstUpcoming.parentNode === container) {
+                const divider = document.createElement('div');
+                divider.id = 'timeline-now-divider';
+                divider.className = 'timeline-now-divider';
+                divider.textContent = `Próximas datas a partir de ${todayLabel}`;
+                container.insertBefore(divider, firstUpcoming);
+            }
         }
 
         const heroUrgencyEl = document.getElementById('hero-urgency-line');
