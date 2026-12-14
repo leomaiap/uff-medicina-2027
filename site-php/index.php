@@ -28,9 +28,9 @@ $uffAssetVer = static function (string $relPath, string $fallbackHash = ''): str
     }
     return $fallbackHash !== '' ? $fallbackHash : '1';
 };
-$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', '7c24d04d'), ENT_QUOTES, 'UTF-8');
+$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', 'ada36703'), ENT_QUOTES, 'UTF-8');
 $uffCfgVer = htmlspecialchars($uffAssetVer('js/site-config.js', 'eb04718c'), ENT_QUOTES, 'UTF-8');
-$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', 'cc0dc2b1'), ENT_QUOTES, 'UTF-8');
+$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', '71aa51ca'), ENT_QUOTES, 'UTF-8');
 $uffManifestVer = htmlspecialchars($uffAssetVer('manifest.webmanifest', '278407d3'), ENT_QUOTES, 'UTF-8');
 
 // Preview dinâmico (WhatsApp / Telegram / Open Graph) quando compartilhado com ?curso=<slug>
@@ -1028,7 +1028,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                 <!-- Passo 1: Isenção -->
                 <div class="timeline-step relative pl-6 sm:pl-10 group"
                      data-step-start="2026-12-07T00:00:00-03:00"
-                     data-step-end="2026-12-16T23:59:59-03:00">
+                     data-step-end="2026-12-11T23:59:59-03:00">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
                     <div class="timeline-step-card">
                         <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">07/12 a 11/12/2026</span>
@@ -1037,7 +1037,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                             Para inscritos no CadÚnico e servidores da UFF.
                         </p>
                         <ul class="timeline-subdates">
-                            <li><span class="timeline-subdate">16/12/2026</span><span>Resultado da análise de isenção</span></li>
+                            <li data-sub-end="2026-12-16T23:59:59-03:00"><span class="timeline-subdate">16/12/2026</span><span>Resultado da análise de isenção</span></li>
                         </ul>
                         <div class="cal-wrap" data-cal-event="isencao"></div>
                     </div>
@@ -1046,7 +1046,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                 <!-- Passo 2: Inscrições e Homologação -->
                 <div class="timeline-step relative pl-6 sm:pl-10 group"
                      data-step-start="2027-01-01T11:00:00-03:00"
-                     data-step-end="2027-01-26T23:59:59-03:00">
+                     data-step-end="2027-01-22T16:00:00-03:00">
                     <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-surface border-4 border-brand-emerald timeline-dot"></div>
                     <div class="timeline-step-card">
                         <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">01/01 (11:00h) a 22/01/2027 (16:00h)</span>
@@ -1055,7 +1055,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                             Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16:00h de 22/01/2027 pelo portal <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>.
                         </p>
                         <ul class="timeline-subdates">
-                            <li><span class="timeline-subdate">26/01/2027</span><span>Homologação das inscrições e locais de prova (<a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors">editais.uff.br/11855</a>)</span></li>
+                            <li data-sub-end="2027-01-26T23:59:59-03:00"><span class="timeline-subdate">26/01/2027</span><span>Homologação das inscrições e locais de prova (<a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" class="font-mono text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors">editais.uff.br/11855</a>)</span></li>
                         </ul>
                         <div class="cal-wrap" data-cal-event="inscricoes"></div>
                     </div>
@@ -1073,15 +1073,15 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                             Na FacMed UFF (Rua Ataíde Parreiras, 100 — Niterói).
                         </p>
                         <ul class="timeline-subdates">
-                            <li><span class="timeline-subdate">07:30h</span><span>Abertura dos portões</span></li>
-                            <li><span class="timeline-subdate">09:00h</span><span>Fechamento impreterível dos portões</span></li>
-                            <li><span class="timeline-subdate">10:00h às 13:00h</span><span>Horário de aplicação (demais cursos)</span></li>
-                            <li><span class="timeline-subdate">10:00h às 11:00h</span><span>Horário de aplicação — <strong class="text-white">Radiologia</strong> e <strong class="text-white">Radiologia e Diagnóstico por Imagem do Tórax</strong> (1h de prova)</span></li>
+                            <li data-sub-end="2027-01-31T09:00:00-03:00"><span class="timeline-subdate">07:30h</span><span>Abertura dos portões</span></li>
+                            <li data-sub-end="2027-01-31T09:00:00-03:00"><span class="timeline-subdate">09:00h</span><span>Fechamento impreterível dos portões</span></li>
+                            <li data-sub-end="2027-01-31T13:00:00-03:00"><span class="timeline-subdate">10:00h às 13:00h</span><span>Horário de aplicação (demais cursos)</span></li>
+                            <li data-sub-end="2027-01-31T11:00:00-03:00"><span class="timeline-subdate">10:00h às 11:00h</span><span>Horário de aplicação — <strong class="text-white">Radiologia</strong> e <strong class="text-white">Radiologia e Diagnóstico por Imagem do Tórax</strong> (1h de prova)</span></li>
                         </ul>
                         <ul class="timeline-subdates mt-3 pt-2 border-t border-white/10">
-                            <li><span class="timeline-subdate">04/02/2027</span><span>Resultado da prova escrita</span></li>
-                            <li><span class="timeline-subdate">04/02 a 05/02/2027</span><span>Recurso da prova escrita</span></li>
-                            <li><span class="timeline-subdate">12/02/2027</span><span>Resultado do recurso e convocação para a 2ª etapa</span></li>
+                            <li data-sub-end="2027-02-04T23:59:59-03:00"><span class="timeline-subdate">04/02/2027</span><span>Resultado da prova escrita</span></li>
+                            <li data-sub-end="2027-02-05T23:59:59-03:00"><span class="timeline-subdate">04/02 a 05/02/2027</span><span>Recurso da prova escrita</span></li>
+                            <li data-sub-end="2027-02-12T23:59:59-03:00"><span class="timeline-subdate">12/02/2027</span><span>Resultado do recurso e convocação para a 2ª etapa</span></li>
                         </ul>
                         <div class="cal-wrap" data-cal-event="fase1"></div>
                     </div>
@@ -1099,8 +1099,8 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                             Entrega presencial de comprovantes na <strong class="text-white">Secretaria Geral de Pós-Graduação (6º andar)</strong> (Rua Ataíde Parreiras, 100 — Niterói) pelos candidatos habilitados, exceto <strong class="text-white">Anestesiologia</strong>, <strong class="text-white">Cardiologia</strong> e <strong class="text-white">Pneumologia</strong>.
                         </p>
                         <ul class="timeline-subdates">
-                            <li><span class="timeline-subdate">25/02/2027</span><span>Resultado da análise curricular</span></li>
-                            <li><span class="timeline-subdate">25/02 a 26/02/2027</span><span>Recurso da análise curricular</span></li>
+                            <li data-sub-end="2027-02-25T23:59:59-03:00"><span class="timeline-subdate">25/02/2027</span><span>Resultado da análise curricular</span></li>
+                            <li data-sub-end="2027-02-26T23:59:59-03:00"><span class="timeline-subdate">25/02 a 26/02/2027</span><span>Recurso da análise curricular</span></li>
                         </ul>
                         <div class="cal-wrap" data-cal-event="fase2"></div>
                     </div>
@@ -1115,9 +1115,9 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                         <span class="text-xs font-mono font-semibold text-slate-300 tracking-wider uppercase step-date-tag">01/03 a 05/03/2027</span>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">Resultado Final, Matrícula e Integração</h4>
                         <ul class="timeline-subdates mt-2">
-                            <li><span class="timeline-subdate">01/03/2027</span><span>Resultado dos recursos e resultado final</span></li>
-                            <li><span class="timeline-subdate">01/03 a 04/03/2027</span><span>Matrícula dos candidatos classificados</span></li>
-                            <li><span class="timeline-subdate">05/03/2027</span><span>Curso de Integração Acadêmica (obrigatório)</span></li>
+                            <li data-sub-end="2027-03-01T23:59:59-03:00"><span class="timeline-subdate">01/03/2027</span><span>Resultado dos recursos e resultado final</span></li>
+                            <li data-sub-end="2027-03-04T23:59:59-03:00"><span class="timeline-subdate">01/03 a 04/03/2027</span><span>Matrícula dos candidatos classificados</span></li>
+                            <li data-sub-end="2027-03-05T23:59:59-03:00"><span class="timeline-subdate">05/03/2027</span><span>Curso de Integração Acadêmica (obrigatório)</span></li>
                         </ul>
                         <div class="cal-wrap" data-cal-event="integracao"></div>
                     </div>

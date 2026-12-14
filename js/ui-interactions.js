@@ -196,6 +196,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 step.classList.toggle('is-current', nowMs >= startMs && nowMs <= endMs);
                 step.classList.toggle('is-past', nowMs > endMs);
             });
+            document.querySelectorAll('.timeline-subdates li[data-sub-end]').forEach((sub) => {
+                const subEndMs = Date.parse(sub.getAttribute('data-sub-end'));
+                if (Number.isNaN(subEndMs)) return;
+                sub.classList.toggle('is-past', nowMs > subEndMs);
+            });
         }
 
         const heroUrgencyEl = document.getElementById('hero-urgency-line');

@@ -1836,7 +1836,21 @@
             top: 1.5rem;
         }
         .timeline-step.is-past {
-            opacity: 0.58;
+            opacity: 0.38;
+            filter: saturate(0.4);
+            transition: opacity 0.25s ease, filter 0.25s ease;
+        }
+        .timeline-step.is-past:hover {
+            opacity: 0.72;
+        }
+        .timeline-step.is-past .timeline-dot {
+            border-color: rgba(148, 163, 184, 0.35);
+            background-color: #06271e;
+        }
+        .timeline-subdates li.is-past {
+            opacity: 0.45;
+            text-decoration: line-through;
+            text-decoration-color: rgba(148, 163, 184, 0.4);
         }
         .spec-cred-row {
             display: inline-flex;
