@@ -2,103 +2,120 @@
  * UFF Medicina 2027 - Tipografia Cinética e Revelações no Scroll
  * Curtain Rise nos títulos, leitura iluminada nos parágrafos e micro-interações
  */
-document.addEventListener('DOMContentLoaded', () => {
+const initKineticTypography = () => {
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
-            // Image reveals in lower sections
-            gsap.utils.toArray('.img-reveal-wrap').forEach((wrap) => {
-                const img = wrap.querySelector('img');
-                if (img) {
-                    gsap.fromTo(img, 
-                        { scale: 1.15, y: -15 }, 
-                        {
-                            scale: 1,
-                            y: 15,
-                            scrollTrigger: {
-                                trigger: wrap,
-                                start: 'top bottom',
-                                end: 'bottom top',
-                                scrub: true
-                            }
-                        }
-                    );
-                }
-            });
+            const isMobileViewport = window.innerWidth < 768;
 
+            // Image reveals in lower sections (apenas desktop para evitar scrub contínuo em mobile)
+            if (!isMobileViewport) {
+                gsap.utils.toArray('.img-reveal-wrap').forEach((wrap) => {
+                    const img = wrap.querySelector('img');
+                    if (img) {
+                        gsap.fromTo(img,
+                            { scale: 1.15, y: -15 },
+                            {
+                                scale: 1,
+                                y: 15,
+                                scrollTrigger: {
+                                    trigger: wrap,
+                                    start: 'top bottom',
+                                    end: 'bottom top',
+                                    scrub: true
+                                }
+                            }
+                        );
+                    }
+                });
+            }
 
             // 10. KINETIC TYPOGRAPHY & SCROLL-INTERACTIVE CHOREOGRAPHY
-            //     (INSPIRADO EM THE ROMANS — AUTÊNTICO & FLUIDO)
-            // -------------------------------------------------------------
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (!reduceMotion) {
 
-                // Helper: Divide títulos em máscaras de palavras para revelação editorial (Curtain Rise)
+                // Helper: Usa textContent (sem forced reflow de innerText) e evita multiplicar nós DOM no mobile
                 const splitHeadingWords = (el) => {
-                    if (!el || el.dataset.splitDone) return [];
+                    if (!el || el.dataset.splitDone || isMobileViewport) return [];
                     el.dataset.splitDone = 'true';
-                    const words = el.innerText.trim().split(/\s+/);
+                    const words = (el.textContent || '').trim().split(/\s+/).filter(Boolean);
                     el.innerHTML = words.map(w => `<span class="word-mask"><span class="word-inner">${w}</span></span>`).join(' ');
                     return el.querySelectorAll('.word-inner');
                 };
 
-                // Helper: Divide parágrafos em palavras que acendem progressivamente com o scroll (Scrub Reading)
                 const splitParagraphLitWords = (el) => {
-                    if (!el || el.dataset.litDone) return [];
+                    if (!el || el.dataset.litDone || isMobileViewport) return [];
                     el.dataset.litDone = 'true';
-                    const words = el.innerText.trim().split(/\s+/);
+                    const words = (el.textContent || '').trim().split(/\s+/).filter(Boolean);
                     el.innerHTML = words.map(w => `<span class="scroll-lit-word" style="opacity: 0.25;">${w}</span>`).join(' ');
                     return el.querySelectorAll('.scroll-lit-word');
                 };
 
-                // 10.1. Títulos de todas as seções no <main>: Subida cinética das palavras + reação elástica ao scroll
+                // 10.1. Títulos de todas as seções no <main>
                 const sectionHeadings = document.querySelectorAll('#main-content h2, #disciplinas-section h3');
                 sectionHeadings.forEach((heading) => {
                     const wordInners = splitHeadingWords(heading);
-                    if (!wordInners.length) return;
-
-                    gsap.fromTo(wordInners,
-                        { yPercent: 120, rotateZ: 5, opacity: 0 },
-                        {
-                            yPercent: 0,
-                            rotateZ: 0,
-                            opacity: 1,
-                            stagger: 0.045,
-                            duration: 0.85,
-                            ease: 'power3.out',
-                            scrollTrigger: {
-                                trigger: heading,
-                                start: 'top 88%',
-                                end: 'top 55%',
-                                once: true
+                    if (wordInners.length) {
+                        gsap.fromTo(wordInners,
+                            { yPercent: 120, rotateZ: 5, opacity: 0 },
+                            {
+                                yPercent: 0,
+                                rotateZ: 0,
+                                opacity: 1,
+                                stagger: 0.045,
+                                duration: 0.85,
+                                ease: 'power3.out',
+                                scrollTrigger: {
+                                    trigger: heading,
+                                    start: 'top 88%',
+                                    end: 'top 55%',
+                                    once: true
+                                }
                             }
-                        }
-                    );
+                        );
+                    } else if (isMobileViewport) {
+                        gsap.fromTo(heading,
+                            { y: 18, opacity: 0 },
+                            {
+                                y: 0,
+                                opacity: 1,
+                                duration: 0.55,
+                                ease: 'power2.out',
+                                scrollTrigger: {
+                                    trigger: heading,
+                                    start: 'top 90%',
+                                    once: true
+                                }
+                            }
+                        );
+                    }
                 });
 
-                // 10.2. Subtítulos editoriais com iluminação progressiva palavra por palavra controlada pelo Scroll (Scrub)
-                const scrubSubtitles = document.querySelectorAll(
-                    '#especialidades > div:first-child p, #cronograma > div:first-child p, #selecao > div:first-child p, #main-content > section:last-of-type p'
-                );
-                scrubSubtitles.forEach((p) => {
-                    const litWords = splitParagraphLitWords(p);
-                    if (!litWords.length) return;
-
-                    gsap.fromTo(litWords,
-                        { opacity: 0.22, y: 6 },
-                        {
-                            opacity: 1,
-                            y: 0,
-                            stagger: 0.05,
-                            ease: 'none',
-                            scrollTrigger: {
-                                trigger: p,
-                                start: 'top 88%',
-                                end: 'top 52%',
-                                scrub: 0.4
-                            }
-                        }
+                // 10.2. Subtítulos editoriais com iluminação progressiva no desktop
+                if (!isMobileViewport) {
+                    const scrubSubtitles = document.querySelectorAll(
+                        '#especialidades > div:first-child p, #cronograma > div:first-child p, #selecao > div:first-child p, #main-content > section:last-of-type p'
                     );
-                });
+                    scrubSubtitles.forEach((p) => {
+                        const litWords = splitParagraphLitWords(p);
+                        if (!litWords.length) return;
+
+                        gsap.fromTo(litWords,
+                            { opacity: 0.22, y: 6 },
+                            {
+                                opacity: 1,
+                                y: 0,
+                                stagger: 0.05,
+                                ease: 'none',
+                                scrollTrigger: {
+                                    trigger: p,
+                                    start: 'top 88%',
+                                    end: 'top 52%',
+                                    scrub: 0.4
+                                }
+                            }
+                        );
+                    });
+                }
 
                 // 10.3. Cards de Indicadores (#vagas): Entrada 3D com inclinação e surgimento escalonado
                 const statCards = gsap.utils.toArray('#vagas .stat-card');
@@ -472,4 +489,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-});
+};
+if (typeof window.__uffWhenMotionReady === 'function') {
+    window.__uffWhenMotionReady(initKineticTypography);
+} else {
+    document.addEventListener('DOMContentLoaded', initKineticTypography);
+}

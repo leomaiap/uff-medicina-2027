@@ -473,7 +473,7 @@ def write_php_index():
     cfg_v = file_short_hash('js/site-config.js')
     js_v = file_short_hash('js/bundle.min.js')
     manifest_v = file_short_hash('manifest.webmanifest')
-    html_content = html_content.replace('href="css/bundle.min.css"', 'href="css/bundle.min.css?v=<?= $uffCssVer ?>"', 1)
+    html_content = html_content.replace('href="css/bundle.min.css"', 'href="css/bundle.min.css?v=<?= $uffCssVer ?>"')
     html_content = html_content.replace('src="js/site-config.js"', 'src="js/site-config.js?v=<?= $uffCfgVer ?>"', 1)
     html_content = html_content.replace('src="js/bundle.min.js"', 'src="js/bundle.min.js?v=<?= $uffJsVer ?>"', 1)
     html_content = html_content.replace('href="manifest.webmanifest"', 'href="manifest.webmanifest?v=<?= $uffManifestVer ?>"', 1)

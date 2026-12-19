@@ -1415,22 +1415,22 @@
             max-width: 46rem;
             font-size: 0.6875rem;
             line-height: 1.55;
-            color: rgba(203, 213, 225, 0.56);
+            color: rgba(226, 232, 240, 0.86);
             text-align: center;
             font-weight: 400;
         }
         .site-footer-disclaimer-link {
-            color: rgba(248, 250, 252, 0.78);
+            color: #F1F5F9;
             text-decoration: underline;
             text-underline-offset: 3px;
-            text-decoration-color: rgba(255, 255, 255, 0.25);
+            text-decoration-color: rgba(241, 245, 249, 0.55);
             margin-left: 0.25rem;
             white-space: nowrap;
             transition: color 0.15s ease, text-decoration-color 0.15s ease;
         }
         .site-footer-disclaimer-link:hover {
             color: #FFFFFF;
-            text-decoration-color: rgba(255, 255, 255, 0.7);
+            text-decoration-color: rgba(255, 255, 255, 0.85);
         }
         @media (min-width: 640px) {
             .site-footer-inner {
@@ -1499,7 +1499,7 @@
         .site-footer-metrics-line {
             font-size: 0.6875rem;
             line-height: 1.5;
-            color: rgba(203, 213, 225, 0.45);
+            color: rgba(226, 232, 240, 0.84);
             text-align: center;
             font-variant-numeric: tabular-nums;
         }
@@ -1915,24 +1915,35 @@
             top: 1.15rem;
         }
         .timeline-step.is-past {
-            opacity: 0.36;
-            filter: saturate(0.35);
-            transition: opacity 0.25s ease, filter 0.25s ease;
-        }
-        .timeline-step.is-past:hover {
-            opacity: 0.72;
+            color: #9cbab0;
+            transition: color 0.25s ease;
         }
         .timeline-step.is-past .timeline-dot {
-            border-color: rgba(148, 163, 184, 0.4);
+            border-color: rgba(148, 163, 184, 0.45);
             background-color: #06271e;
+        }
+        .timeline-step.is-past h4,
+        .timeline-step.is-past p,
+        .timeline-step.is-past .step-date-tag,
+        .timeline-step.is-past .timeline-minor-text {
+            color: #9cbab0;
         }
         .timeline-step.is-past h4,
         .timeline-step.is-past .timeline-minor-row {
             text-decoration: line-through;
-            text-decoration-color: rgba(148, 163, 184, 0.45);
+            text-decoration-color: rgba(156, 186, 176, 0.55);
         }
         .timeline-step.is-past .timeline-minor-date {
-            color: #94a3b8;
+            color: #a6c4ba;
+        }
+        .timeline-step.is-past a {
+            color: #7ee6bc;
+        }
+        .timeline-step.is-past:hover h4,
+        .timeline-step.is-past:hover p,
+        .timeline-step.is-past:hover .timeline-minor-text,
+        .timeline-step.is-past:hover .timeline-minor-date {
+            color: #cbd5e1;
         }
         .timeline-step.is-past .cal-wrap {
             display: none;
@@ -2517,7 +2528,7 @@
         }
         .site-footer-societies-note {
             font-size: 0.69rem;
-            color: rgba(203, 213, 225, 0.5);
+            color: rgba(226, 232, 240, 0.86);
             line-height: 1.35;
         }
         .site-footer-societies-grid {
@@ -2534,7 +2545,7 @@
             gap: 0.48rem;
             padding: 0.35rem 0.25rem;
             text-decoration: none;
-            opacity: 0.82;
+            opacity: 0.94;
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
         .site-footer-society-item:hover {
@@ -2557,7 +2568,7 @@
             font-size: 0.67rem;
             font-weight: 500;
             line-height: 1.25;
-            color: rgba(203, 213, 225, 0.68);
+            color: rgba(226, 232, 240, 0.9);
             text-align: center;
             transition: color 0.2s ease;
         }
@@ -2757,8 +2768,25 @@
             }
         }
         .holo-seals-footnote {
-            color: rgba(148, 163, 184, 0.78);
+            color: rgba(226, 232, 240, 0.88);
         }
+        /* Reserva de largura/altura contra CLS em contadores animados e grades montadas via JS */
+        #counter-vagas,
+        #counter-especialidades,
+        #counter-gratuito,
+        #hud-days,
+        #hud-hours,
+        #hud-minutes,
+        #hud-seconds {
+            font-variant-numeric: tabular-nums;
+            display: inline-block;
+        }
+        #counter-vagas { min-width: 3ch; }
+        #counter-especialidades { min-width: 2ch; }
+        #counter-gratuito { min-width: 3ch; }
+        #hud-days, #hud-hours, #hud-minutes, #hud-seconds { min-width: 2ch; }
+        #spec-cards-track { min-height: 29rem; }
+        #faq-grid { min-height: 24rem; }
         .holo-gyro-btn {
             margin: 1rem auto 0;
             display: inline-flex;

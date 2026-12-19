@@ -1,51 +1,13 @@
 /**
  * UFF Medicina 2027 - Hero Depth Parallax
  * Desktop Mouse Movement + Mobile Gyroscope (DeviceOrientation)
+ * Posicionamento do Hero controlado 100% por CSS puro para CLS zero no mobile.
  */
-document.addEventListener('DOMContentLoaded', () => {
+const initHeroParallax = () => {
     const hero = document.getElementById('hero');
     const bgLayer = document.getElementById('hero-bg-layer');
     const textLayer = document.getElementById('hero-text-layer');
     const doctorsLayer = document.getElementById('hero-doctors-layer');
-
-    // -----------------------------------------------------------------
-    // CÁLCULO DINÂMICO DE ALTURA E POSIÇÃO DOS MÉDICOS & TÍTULO NO MOBILE
-    // Calcula a posição do texto com base na navbar e a altura dos médicos
-    // garantindo leitura 100% livre e visual 3D perfeito em qualquer resolução
-    // -----------------------------------------------------------------
-    function adjustHeroMobileLayout() {
-        if (!hero || !textLayer || !doctorsLayer) return;
-
-        if (window.innerWidth >= 768) {
-            textLayer.style.top = '';
-            textLayer.style.position = '';
-            doctorsLayer.style.top = '';
-            doctorsLayer.style.height = '';
-            return;
-        }
-
-        textLayer.style.position = 'relative';
-        textLayer.style.top = '0px';
-
-        const heroH = hero.clientHeight || window.innerHeight;
-        const titleTop = textLayer.offsetTop;
-        const titleHeight = textLayer.offsetHeight || 76;
-        const titleBottom = titleTop + titleHeight;
-
-        const doctorsTop = Math.max(100, Math.min(Math.round(heroH * 0.30), titleBottom + 2));
-        doctorsLayer.style.top = `${doctorsTop}px`;
-        doctorsLayer.style.height = `${Math.max(240, heroH - doctorsTop)}px`;
-    }
-
-    adjustHeroMobileLayout();
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(adjustHeroMobileLayout).catch(() => {});
-    }
-    window.addEventListener('load', adjustHeroMobileLayout, { once: true });
-    window.addEventListener('resize', adjustHeroMobileLayout, { passive: true });
-    window.addEventListener('orientationchange', () => {
-        setTimeout(adjustHeroMobileLayout, 100);
-    }, { passive: true });
 
     if (typeof gsap === 'undefined') return;
     if (typeof ScrollTrigger !== 'undefined') {
@@ -188,4 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
             window.addEventListener('click', enableOnFirstGesture, { once: true });
         }
     }
-});
+};
+if (typeof window.__uffWhenMotionReady === 'function') {
+    window.__uffWhenMotionReady(initHeroParallax);
+} else {
+    document.addEventListener('DOMContentLoaded', initHeroParallax);
+}

@@ -5,6 +5,43 @@
 @import './scrolly-jaleco.css';
 @import './components.css';
 
+@font-face {
+    font-family: 'Plus Jakarta Sans Fallback';
+    src: local('Arial'), local('Roboto'), local('Helvetica Neue'), local('Liberation Sans');
+    font-weight: 100 500;
+    size-adjust: 104%;
+    ascent-override: 93%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans Fallback';
+    src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Neue Bold'), local('Liberation Sans Bold');
+    font-weight: 600 900;
+    size-adjust: 104%;
+    ascent-override: 93%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Space Grotesk Fallback';
+    src: local('Arial'), local('Roboto'), local('Helvetica Neue'), local('Liberation Sans');
+    font-weight: 100 500;
+    size-adjust: 101%;
+    ascent-override: 95%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: 'Space Grotesk Fallback';
+    src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Neue Bold'), local('Liberation Sans Bold');
+    font-weight: 600 900;
+    size-adjust: 101%;
+    ascent-override: 95%;
+    descent-override: 25%;
+    line-gap-override: 0%;
+}
+
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: clip; }
@@ -32,7 +69,7 @@ body {
     overscroll-behavior-y: none;
     overscroll-behavior-x: none;
     background-color: #08382b;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     touch-action: pan-y;
 }

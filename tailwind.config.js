@@ -29,9 +29,9 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Plus Jakarta Sans Fallback"', 'system-ui', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        mono: ['"Space Grotesk"', 'monospace'],
+        mono: ['"Space Grotesk"', '"Space Grotesk Fallback"', 'monospace'],
       },
       boxShadow: {
         'glow-emerald': '0 0 45px -5px rgba(16, 185, 129, 0.4)',

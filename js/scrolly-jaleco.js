@@ -3,7 +3,7 @@
  * Saída natural do Hero com paralaxe multi-plano + pinagem dedicada aos 48 keyframes do médico
  * Sorteio aleatório feminino/masculino + 4 pilares informativos
  */
-document.addEventListener('DOMContentLoaded', () => {
+const initScrollyJaleco = () => {
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
     
     const hero = document.getElementById('hero');
@@ -742,7 +742,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const sobreHeading = document.getElementById('sobre-heading');
                     if (sobreHeading && !sobreHeading.dataset.splitDone) {
                         sobreHeading.dataset.splitDone = 'true';
-                        const rawWords = sobreHeading.innerText.trim().split(/\s+/);
+                        const rawWords = (sobreHeading.textContent || '').trim().split(/\s+/).filter(Boolean);
                         sobreHeading.innerHTML = rawWords.map(w => `<span class="word-mask"><span class="word-inner">${w}</span></span>`).join(' ');
                     }
                     const sobreWordInners = sobreHeading ? sobreHeading.querySelectorAll('.word-inner') : [];
@@ -874,9 +874,20 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Respiro final (0.92 -> 1.00) exibindo o médico completo antes de despinar para #vagas
                     coatTl.to({}, { duration: 0.08 }, 0.92);
 
-                    window.addEventListener('load', () => {
-                        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-                    }, { once: true });
+                    if (document.readyState === 'complete') {
+                        requestAnimationFrame(() => {
+                            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                        });
+                    } else {
+                        window.addEventListener('load', () => {
+                            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                        }, { once: true });
+                    }
                 }
 
-});
+};
+if (typeof window.__uffWhenMotionReady === 'function') {
+    window.__uffWhenMotionReady(initScrollyJaleco);
+} else {
+    document.addEventListener('DOMContentLoaded', initScrollyJaleco);
+}

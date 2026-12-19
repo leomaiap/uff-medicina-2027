@@ -374,11 +374,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `;
         };
-        const splitAt = Math.ceil(cat.items.length / 2);
-        const leftColHtml = cat.items.slice(0, splitAt).map((item, idx) => renderItem(item, idx)).join('');
-        const rightColHtml = cat.items.slice(splitAt).map((item, idx) => renderItem(item, splitAt + idx)).join('');
-        const itemsHtml = `<div class="faq-q-col">${leftColHtml}</div><div class="faq-q-col">${rightColHtml}</div>`;
-
         const bodyId = `faq-cat-panel-${cat.num}`;
         card.innerHTML = `
             <span class="faq-cat-num" aria-hidden="true">${cat.num}</span>
@@ -406,9 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="faq-cat-toolbar-hint">Clique em cada pergunta para ler a resposta</span>
                         <button type="button" class="faq-cat-expand-all" data-expanded-all="false">Abrir todas</button>
                     </div>
-                    <div class="faq-q-grid">
-                        ${itemsHtml}
-                    </div>
+                    <div class="faq-q-grid"></div>
                 </div>
             </div>
         `;
@@ -416,6 +409,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const catTrigger = card.querySelector('.faq-cat-trigger');
         const ctaText = card.querySelector('.faq-cat-cta-text');
         const expandAllBtn = card.querySelector('.faq-cat-expand-all');
+        const qGridEl = card.querySelector('.faq-q-grid');
+        let hydrated = false;
+
+        function ensureQuestionsHydrated() {
+            if (hydrated || !qGridEl) return;
+            hydrated = true;
+            const splitAt = Math.ceil(cat.items.length / 2);
+            const leftColHtml = cat.items.slice(0, splitAt).map((item, idx) => renderItem(item, idx)).join('');
+            const rightColHtml = cat.items.slice(splitAt).map((item, idx) => renderItem(item, splitAt + idx)).join('');
+            qGridEl.innerHTML = `<div class="faq-q-col">${leftColHtml}</div><div class="faq-q-col">${rightColHtml}</div>`;
+            qGridEl.querySelectorAll('.faq-q-trigger').forEach((qBtn) => {
+                qBtn.addEventListener('click', () => {
+                    const item = qBtn.closest('.faq-q-item');
+                    if (!item) return;
+                    const willOpenQ = !item.classList.contains('is-open');
+                    item.classList.toggle('is-open', willOpenQ);
+                    qBtn.setAttribute('aria-expanded', willOpenQ ? 'true' : 'false');
+                    syncExpandAllLabel();
+                });
+            });
+        }
 
         function syncExpandAllLabel() {
             if (!expandAllBtn) return;
@@ -426,6 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function setCardOpen(open) {
+            if (open) ensureQuestionsHydrated();
             card.classList.toggle('is-open', open);
             catTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
             if (ctaText) {
@@ -472,6 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (expandAllBtn) {
             expandAllBtn.addEventListener('click', () => {
+                ensureQuestionsHydrated();
                 const shouldOpenAll = expandAllBtn.dataset.expandedAll !== 'true';
                 card.querySelectorAll('.faq-q-item').forEach((item) => {
                     item.classList.toggle('is-open', shouldOpenAll);
@@ -481,17 +497,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 syncExpandAllLabel();
             });
         }
-
-        card.querySelectorAll('.faq-q-trigger').forEach((qBtn) => {
-            qBtn.addEventListener('click', () => {
-                const item = qBtn.closest('.faq-q-item');
-                if (!item) return;
-                const willOpenQ = !item.classList.contains('is-open');
-                item.classList.toggle('is-open', willOpenQ);
-                qBtn.setAttribute('aria-expanded', willOpenQ ? 'true' : 'false');
-                syncExpandAllLabel();
-            });
-        });
 
         return card;
     }

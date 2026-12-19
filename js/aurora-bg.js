@@ -422,26 +422,15 @@ void main() {
     };
 
     const scheduleAurora = () => {
-        const onInteract = () => {
-            window.removeEventListener('scroll', onInteract);
-            window.removeEventListener('pointerdown', onInteract);
+        if ((window.scrollY || window.pageYOffset || 0) > 10) {
+            bootAurora();
+            return;
+        }
+        const onScroll = () => {
+            window.removeEventListener('scroll', onScroll);
             bootAurora();
         };
-        window.addEventListener('scroll', onInteract, { passive: true, once: true });
-        window.addEventListener('pointerdown', onInteract, { passive: true, once: true });
-
-        const kickIdle = () => {
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(bootAurora, { timeout: 2800 });
-            } else {
-                setTimeout(bootAurora, 1800);
-            }
-        };
-        if (document.readyState === 'complete') {
-            setTimeout(kickIdle, 600);
-        } else {
-            window.addEventListener('load', () => setTimeout(kickIdle, 600), { once: true });
-        }
+        window.addEventListener('scroll', onScroll, { passive: true, once: true });
     };
     scheduleAurora();
 })();

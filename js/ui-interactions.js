@@ -343,43 +343,52 @@ document.addEventListener("DOMContentLoaded", () => {
             const vagasSection = document.getElementById('vagas');
             if (vagasSection) {
                 const counters = [
-                    { id: 'counter-vagas', target: 104, duration: 1.5, delay: 0 },
-                    { id: 'counter-especialidades', target: 14, duration: 1.25, delay: 0.12 },
-                    { id: 'counter-gratuito', target: 100, duration: 1.4, delay: 0.24 }
+                    { id: 'counter-vagas', target: 104, duration: 1350, delay: 0 },
+                    { id: 'counter-especialidades', target: 14, duration: 1100, delay: 120 },
+                    { id: 'counter-gratuito', target: 100, duration: 1250, delay: 220 }
                 ];
 
                 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-                if (prefersReducedMotion || typeof gsap === 'undefined') {
+                const setFinal = () => {
                     counters.forEach(c => {
                         const el = document.getElementById(c.id);
                         if (el) el.textContent = c.target;
                     });
+                };
+
+                if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+                    setFinal();
                 } else {
-                    // Incremento numérico suave escalonado (0 -> target) com tabular-nums e assentamento limpo
-                    counters.forEach(c => {
-                        const el = document.getElementById(c.id);
-                        if (!el) return;
-                        const proxy = { val: 0 };
-                        gsap.to(proxy, {
-                            val: c.target,
-                            duration: c.duration,
-                            delay: c.delay,
-                            ease: 'power3.out',
-                            scrollTrigger: {
-                                trigger: '#vagas',
-                                start: 'top 85%',
-                                once: true
-                            },
-                            onUpdate: () => {
-                                el.textContent = Math.round(proxy.val);
-                            },
-                            onComplete: () => {
-                                el.textContent = c.target;
-                                gsap.fromTo(el, { scale: 1.06 }, { scale: 1, duration: 0.35, ease: 'power2.out', clearProps: 'transform' });
-                            }
+                    const runCounters = () => {
+                        counters.forEach(c => {
+                            const el = document.getElementById(c.id);
+                            if (!el) return;
+                            const startAnim = () => {
+                                const t0 = performance.now();
+                                const tick = (now) => {
+                                    const p = Math.min(1, (now - t0) / c.duration);
+                                    const eased = 1 - Math.pow(1 - p, 3);
+                                    el.textContent = String(Math.round(c.target * eased));
+                                    if (p < 1) {
+                                        requestAnimationFrame(tick);
+                                    } else {
+                                        el.textContent = String(c.target);
+                                    }
+                                };
+                                requestAnimationFrame(tick);
+                            };
+                            if (c.delay > 0) setTimeout(startAnim, c.delay);
+                            else startAnim();
                         });
-                    });
+                    };
+
+                    const counterIo = new IntersectionObserver((entries) => {
+                        if (entries.some((e) => e.isIntersecting)) {
+                            counterIo.disconnect();
+                            runCounters();
+                        }
+                    }, { threshold: 0.15 });
+                    counterIo.observe(vagasSection);
                 }
             }
 
