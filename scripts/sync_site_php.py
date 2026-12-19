@@ -63,26 +63,27 @@ AddType text/calendar .ics
     Header always set Expires "0"
   </FilesMatch>
 
-  # CSS/JS são versionados automaticamente por ?v=<hash>-<filemtime> no index.php
-  <FilesMatch "\\.(css|js)$">
-    Header set Cache-Control "public, max-age=2592000"
+  # CSS/JS/imagens/fontes versionados: cache longo em visitas repetidas
+  <FilesMatch "\\.(css|js|webp|png|jpg|jpeg|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/manifest+json image/svg+xml text/calendar
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/manifest+json image/svg+xml text/calendar font/woff2
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType application/manifest+json "access plus 0 seconds"
-  ExpiresByType image/webp "access plus 1 month"
-  ExpiresByType image/png "access plus 1 month"
-  ExpiresByType image/jpeg "access plus 1 month"
-  ExpiresByType image/svg+xml "access plus 1 month"
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
 """
 
@@ -262,6 +263,16 @@ def build_php_header(courses_map, css_hash, cfg_hash, js_hash, manifest_hash):
     courses_php = "\n".join(lines)
 
     return f"""<?php
+// Compactação gzip via PHP caso o Apache não esteja aplicando mod_deflate (economia ~75% no HTML)
+if (PHP_SAPI !== 'cli'
+    && extension_loaded('zlib')
+    && !ini_get('zlib.output_compression')
+    && !in_array('ob_gzhandler', ob_list_handlers(), true)
+    && isset($_SERVER['HTTP_ACCEPT_ENCODING'])
+    && strpos((string)$_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false) {{
+    @ob_start('ob_gzhandler');
+}}
+
 $uffRawProto = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']))
     ? strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]))
     : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http');

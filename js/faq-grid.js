@@ -348,10 +348,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const renderItem = (item, qIdx) => {
             const panelId = `faq-q-${cat.num}-${qIdx}`;
+            const btnId = `faq-btn-${cat.num}-${qIdx}`;
             const openFirst = qIdx === 0;
             return `
                 <div class="faq-q-item${openFirst ? ' is-open' : ''}">
-                    <button type="button"
+                    <button id="${btnId}"
+                            type="button"
                             class="faq-q-trigger"
                             aria-expanded="${openFirst ? 'true' : 'false'}"
                             aria-controls="${panelId}">
@@ -364,7 +366,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             </svg>
                         </span>
                     </button>
-                    <div id="${panelId}" class="faq-q-answer-wrap" role="region">
+                    <div id="${panelId}" class="faq-q-answer-wrap" role="region" aria-labelledby="${btnId}">
                         <div class="faq-q-answer-inner">
                             <p class="faq-q-answer">${item.a}</p>
                         </div>

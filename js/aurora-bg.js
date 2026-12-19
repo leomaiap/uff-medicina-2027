@@ -414,11 +414,34 @@ void main() {
         resize();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(initAuroraBackground, { timeout: 400 });
+    let auroraStarted = false;
+    const bootAurora = () => {
+        if (auroraStarted) return;
+        auroraStarted = true;
+        initAuroraBackground();
+    };
+
+    const scheduleAurora = () => {
+        const onInteract = () => {
+            window.removeEventListener('scroll', onInteract);
+            window.removeEventListener('pointerdown', onInteract);
+            bootAurora();
+        };
+        window.addEventListener('scroll', onInteract, { passive: true, once: true });
+        window.addEventListener('pointerdown', onInteract, { passive: true, once: true });
+
+        const kickIdle = () => {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(bootAurora, { timeout: 2800 });
+            } else {
+                setTimeout(bootAurora, 1800);
+            }
+        };
+        if (document.readyState === 'complete') {
+            setTimeout(kickIdle, 600);
         } else {
-            setTimeout(initAuroraBackground, 150);
+            window.addEventListener('load', () => setTimeout(kickIdle, 600), { once: true });
         }
-    });
+    };
+    scheduleAurora();
 })();

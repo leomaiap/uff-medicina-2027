@@ -924,6 +924,45 @@ document.addEventListener("DOMContentLoaded", () => {
                             // Falha silenciosa se bloqueador de anúncios impedir OneSignal
                         }
                     });
+
+                    let oneSignalLoaded = false;
+                    const loadOneSignalSdk = () => {
+                        if (oneSignalLoaded) return;
+                        oneSignalLoaded = true;
+                        const s = document.createElement('script');
+                        s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+                        s.defer = true;
+                        document.head.appendChild(s);
+                    };
+
+                    const initParams = new URLSearchParams(window.location.search || '');
+                    if (initParams.get('desativar_avisos') === '1') {
+                        loadOneSignalSdk();
+                    } else {
+                        pushBtn.addEventListener('pointerenter', loadOneSignalSdk, { once: true });
+                        pushBtn.addEventListener('click', loadOneSignalSdk, { once: true });
+                        if ('IntersectionObserver' in window) {
+                            const pushIo = new IntersectionObserver((entries) => {
+                                if (entries.some((e) => e.isIntersecting)) {
+                                    pushIo.disconnect();
+                                    loadOneSignalSdk();
+                                }
+                            }, { rootMargin: '500px 0px' });
+                            pushIo.observe(pushCard);
+                        }
+                        const kickPushIdle = () => {
+                            if ('requestIdleCallback' in window) {
+                                requestIdleCallback(loadOneSignalSdk, { timeout: 4500 });
+                            } else {
+                                setTimeout(loadOneSignalSdk, 4000);
+                            }
+                        };
+                        if (document.readyState === 'complete') {
+                            setTimeout(kickPushIdle, 3000);
+                        } else {
+                            window.addEventListener('load', () => setTimeout(kickPushIdle, 3000), { once: true });
+                        }
+                    }
                 }
 
                 pushBtn.addEventListener('click', async () => {

@@ -1284,7 +1284,7 @@
             min-width: 1.35rem;
             font-size: 0.72rem;
             font-weight: 600;
-            color: rgba(255, 255, 255, 0.48);
+            color: rgba(255, 255, 255, 0.72);
             font-variant-numeric: tabular-nums;
             padding-top: 0.1rem;
         }
@@ -1999,7 +1999,7 @@
             display: block;
             margin-top: 0.22rem;
             font-size: 0.72rem;
-            color: rgba(255, 255, 255, 0.48);
+            color: rgba(255, 255, 255, 0.72);
         }
 
         /* ==============================================================

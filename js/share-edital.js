@@ -17,10 +17,38 @@
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
         window.gtag('config', GA4_ID, { anonymize_ip: true });
-        const gaScript = document.createElement('script');
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
-        document.head.appendChild(gaScript);
+
+        let gaLoaded = false;
+        const loadGaScript = function () {
+            if (gaLoaded) return;
+            gaLoaded = true;
+            const gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+            document.head.appendChild(gaScript);
+        };
+        const onFirstInteract = function () {
+            window.removeEventListener('scroll', onFirstInteract);
+            window.removeEventListener('pointerdown', onFirstInteract);
+            window.removeEventListener('keydown', onFirstInteract);
+            loadGaScript();
+        };
+        window.addEventListener('scroll', onFirstInteract, { passive: true, once: true });
+        window.addEventListener('pointerdown', onFirstInteract, { passive: true, once: true });
+        window.addEventListener('keydown', onFirstInteract, { once: true });
+
+        const kickGaIdle = function () {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(loadGaScript, { timeout: 3500 });
+            } else {
+                setTimeout(loadGaScript, 3000);
+            }
+        };
+        if (document.readyState === 'complete') {
+            setTimeout(kickGaIdle, 1800);
+        } else {
+            window.addEventListener('load', function () { setTimeout(kickGaIdle, 1800); }, { once: true });
+        }
     }
 
     function isLikelyMobileDevice() {

@@ -101,7 +101,7 @@
                 comoCredenciar: 'Desempenho satisfatório nas avaliações quadrimestrais e anuais aplicadas pela SBA, aprovação no Trabalho de Conclusão de Curso (TCC), assiduidade e desempenho satisfatório nas atividades clínicas, com carga horária de 60 horas semanais.',
                 image: 'assets/img/especialidades/anestesiologia.webp',
                 seal: {
-                    src: 'assets/img/selo-sba.png',
+                    src: 'assets/img/selo-sba.webp',
                     alt: 'Selo SBA - Sociedade Brasileira de Anestesiologia',
                     label: 'Credenciamento SBA',
                     eyebrow: 'Credenciamento oficial',
@@ -151,7 +151,7 @@
                 comoCredenciar: 'Aprovação na prova de Título de Especialista em Cardiologia (TEC), observadas as exigências de formação em Clínica Médica e os demais requisitos estabelecidos pela SBC.',
                 image: 'assets/img/especialidades/cardiologia.webp',
                 seal: {
-                    src: 'assets/img/selo-sbc.png',
+                    src: 'assets/img/selo-sbc.webp',
                     alt: 'Selo SBC - Sociedade Brasileira de Cardiologia',
                     label: 'Credenciamento SBC',
                     eyebrow: 'Credenciamento oficial',
@@ -233,7 +233,7 @@
                 comoCredenciar: 'Os discentes são incluídos na relação oficial da SBD para fins de realização da prova para obtenção do Título de Especialista em Dermatologia (TED), observados os requisitos estabelecidos pela SBD/AMB.',
                 image: 'assets/img/especialidades/dermatologia.webp',
                 seal: {
-                    src: 'assets/img/selo-sbd.png',
+                    src: 'assets/img/selo-sbd.webp',
                     alt: 'Selo SBD - Sociedade Brasileira de Dermatologia',
                     label: 'Credenciamento SBD',
                     eyebrow: 'Credenciamento oficial',
@@ -304,7 +304,7 @@
                 comoCredenciar: 'O egresso poderá realizar diretamente a prova de título da FBG, beneficiando-se de pontuação específica em razão do reconhecimento do curso pela entidade, conforme os critérios vigentes.',
                 image: 'assets/img/especialidades/gastroenterologia.webp',
                 seal: {
-                    src: 'assets/img/selo-fbg.png',
+                    src: 'assets/img/selo-fbg.webp',
                     alt: 'Selo FBG - Federação Brasileira de Gastroenterologia',
                     label: 'Reconhecimento FBG',
                     eyebrow: 'Reconhecimento oficial',
@@ -351,7 +351,7 @@
                 comoCredenciar: 'Mediante aprovação na prova de título da SBGG/AMB, observados os requisitos aplicáveis à formação profissional do egresso.',
                 image: 'assets/img/especialidades/gerontologia.webp',
                 seal: {
-                    src: 'assets/img/selo-sbgg.png',
+                    src: 'assets/img/selo-sbgg.webp',
                     alt: 'Selo SBGG - Sociedade Brasileira de Geriatria e Gerontologia',
                     label: 'Credenciamento SBGG',
                     eyebrow: 'Credenciamento oficial',
@@ -447,7 +447,7 @@
                 comoCredenciar: 'Mediante aprovação na prova de título realizada pela ABN, possibilitando a posterior solicitação do Registro de Qualificação de Especialista (RQE).',
                 image: 'assets/img/especialidades/neurologia.webp',
                 seal: {
-                    src: 'assets/img/selo-abn.png',
+                    src: 'assets/img/selo-abn.webp',
                     alt: 'Selo ABN - Academia Brasileira de Neurologia',
                     label: 'Credenciamento ABN',
                     eyebrow: 'Credenciamento oficial',
@@ -498,7 +498,7 @@
                 comoCredenciar: 'Mediante aprovação na prova de título promovida pela ABORL-CCF, observados os requisitos estabelecidos pela entidade.',
                 image: 'assets/img/especialidades/otorrinolaringologia.webp',
                 seal: {
-                    src: 'assets/img/selo-aborl-ccf.png',
+                    src: 'assets/img/selo-aborl-ccf.webp',
                     alt: 'Selo ABORL-CCF - Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial',
                     label: 'Credenciamento ABORL-CCF',
                     eyebrow: 'Credenciamento oficial',
@@ -694,7 +694,7 @@
                 comoCredenciar: 'Mediante aprovação na prova de título promovida pelo CBR, possibilitando a posterior solicitação do Registro de Qualificação de Especialista (RQE).',
                 image: 'assets/img/especialidades/radiologia.webp',
                 seal: {
-                    src: 'assets/img/selo-cbr.png',
+                    src: 'assets/img/selo-cbr.webp',
                     alt: 'Selo CBR - Colégio Brasileiro de Radiologia e Diagnóstico por Imagem',
                     label: 'Credenciamento CBR',
                     eyebrow: 'Credenciamento oficial',

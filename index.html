@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-site-mode="published">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -153,16 +153,21 @@
     }
     </script>
 
-    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk (carregamento não bloqueante) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400&family=Space+Grotesk:wght@500;700&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+    </noscript>
 
     <!-- Tailwind CSS v3 compilado estaticamente em css/bundle.min.css (zero JS de compilação em runtime) -->
 
-    <!-- Preload de Alta Prioridade dos Assets do Hero -->
-    <link rel="preload" as="image" href="assets/img/medicos-cutout.webp" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/img/hero-bg-predio-facmed.webp">
+    <!-- Preload responsivo de Alta Prioridade dos Assets do Hero -->
+    <link rel="preload" as="image" href="assets/img/medicos-cutout-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/medicos-cutout.webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/hero-bg-predio-facmed-mobile.webp" media="(max-width: 767px)">
+    <link rel="preload" as="image" href="assets/img/hero-bg-predio-facmed.webp" media="(min-width: 768px)">
 
     <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll (non-blocking defer + SRI) -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -172,17 +177,33 @@
     <!-- Bundle CSS Único (1 request para toda a arquitetura modular + Lenis CSS) -->
     <link rel="stylesheet" href="css/bundle.min.css">
 
-    <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal -->
-    <script src="js/site-config.js"></script>
-    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <!-- Interruptor Único de Modo (editalPublicado: false <-> true) + Config OneSignal (executado antes do bundle.min.js via ordem defer) -->
+    <script defer src="js/site-config.js"></script>
 
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
+    <!-- Microsoft Clarity (fila imediata + injeção adiada após load/interação para zero impacto em TBT/LCP) -->
+    <script>
+        (function(c,l,a,r,i){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "zj8j2nwiff");
+            var loaded=false;
+            function inject(){
+                if(loaded)return;loaded=true;
+                var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            }
+            function onInteract(){
+                c.removeEventListener('scroll',onInteract);
+                c.removeEventListener('pointerdown',onInteract);
+                c.removeEventListener('keydown',onInteract);
+                inject();
+            }
+            c.addEventListener('scroll',onInteract,{passive:true,once:true});
+            c.addEventListener('pointerdown',onInteract,{passive:true,once:true});
+            c.addEventListener('keydown',onInteract,{once:true});
+            c.addEventListener('load',function(){
+                if('requestIdleCallback' in c){c.requestIdleCallback(inject,{timeout:3500});}
+                else{c.setTimeout(inject,2500);}
+            },{once:true});
+        })(window,document,"clarity","script","zj8j2nwiff");
     </script>
 </head>
 <body class="selection:bg-brand-emerald selection:text-white">
@@ -239,13 +260,16 @@
 
         <!-- CAMADA 3 (Frente - z-20): Médicos Brasileiros Recortados em WebP Transparente (Sobrepostos ao Texto!) -->
         <div id="hero-doctors-layer" class="hero-layer-doctors">
-            <img src="assets/img/medicos-cutout.webp" 
-                 width="960"
-                 height="652"
-                 fetchpriority="high"
-                 decoding="async"
-                 alt="Equipe de Médicos Brasileiros da Faculdade de Medicina da UFF" 
-                 class="hero-doctors-img">
+            <picture>
+                <source srcset="assets/img/medicos-cutout-mobile.webp" media="(max-width: 767px)" width="640" height="435" type="image/webp">
+                <img src="assets/img/medicos-cutout.webp"
+                     width="960"
+                     height="652"
+                     fetchpriority="high"
+                     decoding="async"
+                     alt="Equipe de Médicos Brasileiros da Faculdade de Medicina da UFF"
+                     class="hero-doctors-img">
+            </picture>
         </div>
 
         <!-- Vinheta Suave na Base para leitura perfeita dos textos inferiores -->
@@ -560,8 +584,8 @@
                 <form id="course-interest-form" class="course-interest-card" novalidate>
                     <img id="course-interest-bg"
                          src="assets/img/especialidades/cardiologia.webp"
-                         width="800"
-                         height="1000"
+                         width="440"
+                         height="587"
                          alt=""
                          class="course-interest-bg"
                          loading="lazy"
@@ -635,7 +659,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sba.png" width="352" height="265" alt="Selo oficial SBA — Sociedade Brasileira de Anestesiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sba.webp" width="240" height="181" alt="Selo oficial SBA — Sociedade Brasileira de Anestesiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -652,7 +676,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sbc.png" width="252" height="252" alt="Selo oficial SBC — Sociedade Brasileira de Cardiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sbc.webp" width="240" height="240" alt="Selo oficial SBC — Sociedade Brasileira de Cardiologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -669,7 +693,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sbd.png" width="368" height="368" alt="Selo oficial SBD — Sociedade Brasileira de Dermatologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sbd.webp" width="240" height="240" alt="Selo oficial SBD — Sociedade Brasileira de Dermatologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -686,7 +710,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-fbg.png" width="396" height="366" alt="Selo oficial FBG — Federação Brasileira de Gastroenterologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-fbg.webp" width="240" height="222" alt="Selo oficial FBG — Federação Brasileira de Gastroenterologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -703,7 +727,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-sbgg.png" width="222" height="222" alt="Selo oficial SBGG — Sociedade Brasileira de Geriatria e Gerontologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-sbgg.webp" width="222" height="222" alt="Selo oficial SBGG — Sociedade Brasileira de Geriatria e Gerontologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -720,7 +744,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-abn.png" width="374" height="374" alt="Selo oficial ABN — Academia Brasileira de Neurologia" class="holo-medallion-logo" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-abn.webp" width="240" height="240" alt="Selo oficial ABN — Academia Brasileira de Neurologia" class="holo-medallion-logo" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -737,7 +761,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-aborl-ccf.png" width="404" height="125" alt="Selo oficial ABORL-CCF — Otorrinolaringologia e Cirurgia Cérvico-Facial" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-aborl-ccf.webp" width="240" height="74" alt="Selo oficial ABORL-CCF — Otorrinolaringologia e Cirurgia Cérvico-Facial" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -754,7 +778,7 @@
                             <span class="holo-medallion-grooves" aria-hidden="true"></span>
                             <span class="holo-medallion-glare" aria-hidden="true"></span>
                             <span class="holo-medallion-ring" aria-hidden="true"></span>
-                            <img src="assets/img/selo-cbr.png" width="395" height="184" alt="Selo oficial CBR — Colégio Brasileiro de Radiologia e Diagnóstico por Imagem" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
+                            <img src="assets/img/selo-cbr.webp" width="240" height="112" alt="Selo oficial CBR — Colégio Brasileiro de Radiologia e Diagnóstico por Imagem" class="holo-medallion-logo holo-medallion-logo--wide" loading="lazy" decoding="async">
                         </span>
                     </span>
                     <span class="holo-medallion-meta">
@@ -799,19 +823,19 @@
                         <div class="grid grid-cols-4 gap-2 sm:gap-4 text-center">
                             <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
                                 <span id="hud-days" class="font-mono font-black text-2xl sm:text-4xl text-white">04</span>
-                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Dias</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mt-1">Dias</span>
                             </div>
                             <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
                                 <span id="hud-hours" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
-                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Horas</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mt-1">Horas</span>
                             </div>
                             <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
                                 <span id="hud-minutes" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
-                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Min</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mt-1">Min</span>
                             </div>
                             <div class="glass-card rounded-2xl px-2 py-3 sm:p-4 min-w-0 sm:min-w-[84px]">
                                 <span id="hud-seconds" class="font-mono font-black text-2xl sm:text-4xl text-white">00</span>
-                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-400 mt-1">Seg</span>
+                                <span class="block text-[10px] uppercase font-bold tracking-widest text-slate-300 mt-1">Seg</span>
                             </div>
                         </div>
 
@@ -1059,7 +1083,7 @@
 
             </div>
 
-            <div class="mt-6 ml-3 sm:ml-8 pl-6 sm:pl-10 text-[11px] sm:text-xs text-slate-400 leading-relaxed max-w-2xl">
+            <div class="mt-6 ml-3 sm:ml-8 pl-6 sm:pl-10 text-[11px] sm:text-xs text-slate-300 leading-relaxed max-w-2xl">
                 <p>
                     * Os cursos são integralmente gratuitos (sem mensalidades); apenas a inscrição para candidatos que não se enquadram na isenção possui taxa única de R$ 400,00.
                 </p>
@@ -1226,35 +1250,35 @@
                 </div>
                 <div class="site-footer-societies-grid">
                     <a href="https://www.sbahq.org/centro_ensino/centros-de-ensino-e-treinamento/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Anestesiologia — Credenciado pela Sociedade Brasileira de Anestesiologia (SBA)">
-                        <img src="assets/img/selo-sba.png" width="352" height="265" alt="Sociedade Brasileira de Anestesiologia (SBA)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sba.webp" width="240" height="181" alt="Sociedade Brasileira de Anestesiologia (SBA)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Anestesiologia · SBA</span>
                     </a>
                     <a href="https://www.portal.cardiol.br/credenciamento?tab=Credenciamento+Provis%C3%B3rio" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Cardiologia — Credenciado pela Sociedade Brasileira de Cardiologia (SBC)">
-                        <img src="assets/img/selo-sbc.png" width="252" height="252" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sbc.webp" width="240" height="240" alt="Sociedade Brasileira de Cardiologia (SBC)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Cardiologia · SBC</span>
                     </a>
                     <a href="https://www.sbd.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Dermatologia — Credenciado pela Sociedade Brasileira de Dermatologia (SBD)">
-                        <img src="assets/img/selo-sbd.png" width="368" height="368" alt="Sociedade Brasileira de Dermatologia (SBD)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sbd.webp" width="240" height="240" alt="Sociedade Brasileira de Dermatologia (SBD)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Dermatologia · SBD</span>
                     </a>
                     <a href="https://www.fbg.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Gastroenterologia — Reconhecido pela Federação Brasileira de Gastroenterologia (FBG)">
-                        <img src="assets/img/selo-fbg.png" width="396" height="366" alt="Federação Brasileira de Gastroenterologia (FBG)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-fbg.webp" width="240" height="222" alt="Federação Brasileira de Gastroenterologia (FBG)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Gastroenterologia · FBG</span>
                     </a>
                     <a href="https://sbgg.org.br/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Gerontologia e Geriatria — Credenciado pela Sociedade Brasileira de Geriatria e Gerontologia (SBGG)">
-                        <img src="assets/img/selo-sbgg.png" width="222" height="222" alt="Sociedade Brasileira de Geriatria e Gerontologia (SBGG)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-sbgg.webp" width="222" height="222" alt="Sociedade Brasileira de Geriatria e Gerontologia (SBGG)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Gerontologia · SBGG</span>
                     </a>
                     <a href="https://abneuro.org.br/institucional/residencias-medicas-e-especializacoes/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Neurologia — Credenciado pela Academia Brasileira de Neurologia (ABN)">
-                        <img src="assets/img/selo-abn.png" width="374" height="374" alt="Academia Brasileira de Neurologia (ABN)" class="site-footer-society-logo" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-abn.webp" width="240" height="240" alt="Academia Brasileira de Neurologia (ABN)" class="site-footer-society-logo" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Neurologia · ABN</span>
                     </a>
                     <a href="https://aborlccf.org.br/residencia-e-treinamento/servicos-credenciados/editais-residencia/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Otorrinolaringologia — Credenciado pela ABORL-CCF">
-                        <img src="assets/img/selo-aborl-ccf.png" width="404" height="125" alt="Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-aborl-ccf.webp" width="240" height="74" alt="Associação Brasileira de Otorrinolaringologia e Cirurgia Cérvico-Facial (ABORL-CCF)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Otorrino · ABORL-CCF</span>
                     </a>
                     <a href="https://cbr.org.br/cbr-formacao/credenciamentos/" target="_blank" rel="noopener noreferrer" class="site-footer-society-item" title="Radiologia — Credenciado pelo Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)">
-                        <img src="assets/img/selo-cbr.png" width="395" height="184" alt="Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
+                        <img src="assets/img/selo-cbr.webp" width="240" height="112" alt="Colégio Brasileiro de Radiologia e Diagnóstico por Imagem (CBR)" class="site-footer-society-logo site-footer-society-logo--wide" loading="lazy" decoding="async">
                         <span class="site-footer-society-ref">Radiologia · CBR</span>
                     </a>
                 </div>

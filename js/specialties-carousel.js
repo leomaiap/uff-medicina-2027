@@ -177,29 +177,20 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         function scheduleSpecialtyPreload() {
-            const kick = () => {
-                if ('requestIdleCallback' in window) {
-                    requestIdleCallback(preloadSpecialtyImagesInBackground, { timeout: 350 });
-                } else {
-                    setTimeout(preloadSpecialtyImagesInBackground, 100);
-                }
-            };
-
-            if (document.readyState === 'complete') {
-                kick();
-            } else {
-                window.addEventListener('load', kick, { once: true });
-            }
-
-            // Garantia caso o usuário role rapidamente antes de window.load finalizar
             if ('IntersectionObserver' in window && specTrack) {
                 const earlyObserver = new IntersectionObserver((entries) => {
                     if (entries.some((e) => e.isIntersecting)) {
                         earlyObserver.disconnect();
                         preloadSpecialtyImagesInBackground();
                     }
-                }, { rootMargin: '1200px 0px' });
+                }, { rootMargin: '900px 0px' });
                 earlyObserver.observe(specTrack);
+            } else {
+                const onScroll = () => {
+                    window.removeEventListener('scroll', onScroll);
+                    preloadSpecialtyImagesInBackground();
+                };
+                window.addEventListener('scroll', onScroll, { passive: true, once: true });
             }
         }
 
@@ -237,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const spec = specialties[realIndex];
                 const numColor = rgbToCardNumColor(spec.rgb);
                 return `
-                    <article class="spec-card"
+                    <div class="spec-card"
                              data-index="${realIndex}"
                              style="--card-rgb: ${spec.rgb}; --card-rgb-dark: ${spec.rgbDark}; --card-num-color: ${numColor};"
                              role="button"
@@ -247,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${spec.seal ? `
                         <div class="spec-card-seal" title="${spec.seal.label}">
                             <span class="holo-seal-wrap spec-card-seal-wrap">
-                                <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="spec-card-seal-img holo-seal-img" loading="eager" decoding="async">
+                                <img src="${spec.seal.src}" width="64" height="64" alt="${spec.seal.alt}" class="spec-card-seal-img holo-seal-img" loading="lazy" decoding="async">
                                 <span class="holo-seal-foil" style="-webkit-mask-image:url('${spec.seal.src}');mask-image:url('${spec.seal.src}')" aria-hidden="true"></span>
                             </span>
                         </div>` : ''}
@@ -271,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                 </svg>
                             </div>
                         </div>
-                    </article>
+                    </div>
                 `;
             }).join('');
 
@@ -1024,7 +1015,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="spec-modal-layout">
                     <div class="spec-modal-media">
                         ${specNum ? `<span class="spec-modal-number" aria-hidden="true">${specNum}</span>` : ''}
-                        <img src="${spec.image}" alt="${spec.title} - Faculdade de Medicina da UFF" class="spec-modal-hero-img">
+                        <img src="${spec.image}" width="440" height="587" alt="${spec.title} - Faculdade de Medicina da UFF" class="spec-modal-hero-img">
                         <div class="spec-modal-hero-gradient" aria-hidden="true"></div>
                     </div>
                     <div class="spec-modal-hero-content">
@@ -1057,7 +1048,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <a href="${spec.seal.url}" target="_blank" rel="noopener noreferrer" class="modal-seal-banner holo-card" data-holo-tilt>
                             <span class="holo-card-sheen" aria-hidden="true"></span>
                             <span class="holo-seal-wrap modal-seal-wrap">
-                                <img src="${spec.seal.src}" alt="${spec.seal.alt}" class="modal-seal-img holo-seal-img">
+                                <img src="${spec.seal.src}" width="64" height="64" alt="${spec.seal.alt}" class="modal-seal-img holo-seal-img">
                                 <span class="holo-seal-foil" style="-webkit-mask-image:url('${spec.seal.src}');mask-image:url('${spec.seal.src}')" aria-hidden="true"></span>
                             </span>
                             <div class="modal-seal-text">

@@ -617,16 +617,67 @@ document.addEventListener('DOMContentLoaded', () => {
                     window.addEventListener('resize', resizeDoctorCanvas, { passive: true });
                     resizeDoctorCanvas();
 
-                    // Sheet 0 exclusivo primeiro (0% -> 100% em 1 request), depois 1, depois 2 e 3 em paralelo
-                    (async () => {
-                        try {
-                            await loadSheet(0);
-                            await loadSheet(1);
-                            await Promise.all([loadSheet(2), loadSheet(3)]);
-                        } catch (_) {
-                            // Silencioso caso algum request seja interrompido em navegação
+                    // Carregamento sob demanda: baixa o Sheet 0 apenas quando o visitante se aproxima
+                    // do #scrolly-stage ou após o carregamento inicial ficar ocioso; os Sheets 1..3 só
+                    // iniciam quando o usuário está prestes a interagir com a animação.
+                    let sheet0Started = false;
+                    let remainingSheetsStarted = false;
+                    let sheet0Promise = null;
+
+                    const startSheet0 = () => {
+                        if (sheet0Started) return sheet0Promise;
+                        sheet0Started = true;
+                        sheet0Promise = loadSheet(0).catch(() => {});
+                        return sheet0Promise;
+                    };
+
+                    const startAllSheets = () => {
+                        if (remainingSheetsStarted) return;
+                        remainingSheetsStarted = true;
+                        (async () => {
+                            try {
+                                await startSheet0();
+                                await loadSheet(1);
+                                await Promise.all([loadSheet(2), loadSheet(3)]);
+                            } catch (_) {
+                                // Silencioso caso algum request seja interrompido em navegação
+                            }
+                        })();
+                    };
+
+                    const onFirstScrollKick = () => {
+                        window.removeEventListener('scroll', onFirstScrollKick);
+                        window.removeEventListener('pointerdown', onFirstScrollKick);
+                        startAllSheets();
+                    };
+                    window.addEventListener('scroll', onFirstScrollKick, { passive: true, once: true });
+                    window.addEventListener('pointerdown', onFirstScrollKick, { passive: true, once: true });
+
+                    if ('IntersectionObserver' in window) {
+                        const sheetIo = new IntersectionObserver((entries) => {
+                            if (entries.some((e) => e.isIntersecting)) {
+                                sheetIo.disconnect();
+                                startAllSheets();
+                            }
+                        }, { rootMargin: '0px', threshold: 0.01 });
+                        sheetIo.observe(scrollyStage);
+                    }
+
+                    const scheduleIdleSheet0 = () => {
+                        const run = () => {
+                            if ('requestIdleCallback' in window) {
+                                requestIdleCallback(startSheet0, { timeout: 2500 });
+                            } else {
+                                setTimeout(startSheet0, 1200);
+                            }
+                        };
+                        if (document.readyState === 'complete') {
+                            setTimeout(run, 1500);
+                        } else {
+                            window.addEventListener('load', () => setTimeout(run, 1500), { once: true });
                         }
-                    })();
+                    };
+                    scheduleIdleSheet0();
 
                     const frameProxy = { frame: 0 };
 
