@@ -145,7 +145,7 @@ def collect_referenced_assets():
     ]
     assets = set()
     pattern = re.compile(
-        r'assets/[A-Za-z0-9_./ -]+?\.(?:webp|png|jpg|jpeg|svg|ics|json|webmanifest)'
+        r'assets/[A-Za-z0-9_./ -]+?\.(?:webp|png|jpg|jpeg|svg|ics|json|webmanifest|woff2)'
     )
     for rel in scan_files:
         full = os.path.join(BASE_DIR, rel)
