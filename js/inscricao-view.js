@@ -143,13 +143,12 @@
                            data-inscricao-gerontologia
                            data-course-id="${course.specialtyId}"
                            style="${styleAttr}">
-                            <span class="ins-card-accent-bar" aria-hidden="true"></span>
                             <div class="ins-card-top">
                                 <span class="ins-card-num" aria-hidden="true">${num}</span>
-                                <span class="ins-card-action">Escolher categoria ${nextStepIcon}</span>
+                                <span class="ins-card-action">Categorias ${nextStepIcon}</span>
                             </div>
                             <h2 class="ins-card-title">${course.name}</h2>
-                            <p class="ins-card-sub">10 categorias profissionais disponíveis</p>
+                            <p class="ins-card-sub">10 categorias profissionais</p>
                         </a>
                     `;
                 }
@@ -165,13 +164,12 @@
                        data-course-id="${course.specialtyId}"
                        data-course-name="${course.name}"
                        style="${styleAttr}">
-                        <span class="ins-card-accent-bar" aria-hidden="true"></span>
                         <div class="ins-card-top">
                             <span class="ins-card-num" aria-hidden="true">${num}</span>
-                            <span class="ins-card-action">Ir ao PASUFF ${externalIcon}</span>
+                            <span class="ins-card-action">PASUFF ${externalIcon}</span>
                         </div>
                         <h2 class="ins-card-title">${course.name}</h2>
-                        <p class="ins-card-sub">Taxa única: R$ 400,00 · PagTesouro</p>
+                        <p class="ins-card-sub">R$ 400,00 · PagTesouro</p>
                     </a>
                 `;
             }).join('');
@@ -196,13 +194,12 @@
                        data-course-id="gerontologia"
                        data-course-name="Gerontologia — ${cat.name}"
                        style="${gerontoStyleAttr}">
-                        <span class="ins-card-accent-bar" aria-hidden="true"></span>
                         <div class="ins-card-top">
                             <span class="ins-card-num" aria-hidden="true">${num}</span>
-                            <span class="ins-card-action">Ir ao PASUFF ${externalIcon}</span>
+                            <span class="ins-card-action">PASUFF ${externalIcon}</span>
                         </div>
                         <h3 class="ins-card-title">${cat.name}</h3>
-                        <p class="ins-card-sub">Taxa única: R$ 400,00 · PagTesouro</p>
+                        <p class="ins-card-sub">R$ 400,00 · PagTesouro</p>
                     </a>
                 `;
             }).join('');

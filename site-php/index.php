@@ -38,9 +38,9 @@ $uffAssetVer = static function (string $relPath, string $fallbackHash = ''): str
     }
     return $fallbackHash !== '' ? $fallbackHash : '1';
 };
-$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', 'b2bf3bf8'), ENT_QUOTES, 'UTF-8');
+$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', '07798cba'), ENT_QUOTES, 'UTF-8');
 $uffCfgVer = htmlspecialchars($uffAssetVer('js/site-config.js', 'eb04718c'), ENT_QUOTES, 'UTF-8');
-$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', '6e647dc7'), ENT_QUOTES, 'UTF-8');
+$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', 'f646c7c4'), ENT_QUOTES, 'UTF-8');
 $uffManifestVer = htmlspecialchars($uffAssetVer('manifest.webmanifest', '278407d3'), ENT_QUOTES, 'UTF-8');
 
 // Preview dinâmico (WhatsApp / Telegram / Open Graph) quando compartilhado com ?curso=<slug>
@@ -1479,7 +1479,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
             </div>
 
             <div class="site-footer-metrics-line">
-                <span>Última atualização: 01/01/2027 13:30 · Versão v2.6.0</span>
+                <span>Última atualização: 01/01/2027 13:30 · Versão v2.6.1</span>
             </div>
 
         </div>
