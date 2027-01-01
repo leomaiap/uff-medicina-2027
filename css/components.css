@@ -3729,3 +3729,481 @@
                 transition: none !important;
             }
         }
+
+        /* ==============================================================
+           VIEW INTERMEDIÁRIA DE INSCRIÇÃO (SPA — #inscricao)
+           Segue 100% a identidade visual da landing (Plus Jakarta Sans,
+           Space Grotesk, #08382b, glass-card e cores oficiais por curso)
+           ============================================================== */
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem 1rem;
+        }
+        .hero-secondary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.7rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #E2E8F0;
+            background: rgba(255, 255, 255, 0.09);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .hero-secondary-link:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+        }
+        .hero-secondary-link:focus-visible {
+            outline: 3px solid #6EE7B7;
+            outline-offset: 3px;
+        }
+        .hero-top-link-inscricao {
+            display: none;
+            color: #6EE7B7;
+            font-weight: 700;
+        }
+        .hero-top-link-inscricao:hover {
+            color: #FFFFFF;
+        }
+        @media (min-width: 640px) {
+            .hero-top-link-inscricao {
+                display: inline-flex;
+            }
+        }
+        html.is-inscricao-view .pin-spacer,
+        html.is-inscricao-view #hero,
+        html.is-inscricao-view #scrolly-stage,
+        html.is-inscricao-view #main-content,
+        html.is-inscricao-view footer.site-footer,
+        html.is-inscricao-view #floating-share-btn {
+            display: none !important;
+        }
+
+        .ins-view {
+            position: relative;
+            z-index: 20;
+            min-height: 100svh;
+            padding-bottom: max(4rem, env(safe-area-inset-bottom, 24px));
+            background:
+                radial-gradient(ellipse 85% 45% at 50% 0%, rgba(0, 104, 67, 0.34) 0%, transparent 72%),
+                rgba(8, 56, 43, 0.82);
+        }
+        .ins-view[hidden] {
+            display: none !important;
+        }
+        .ins-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(4, 30, 23, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: max(0.85rem, env(safe-area-inset-top)) 1.25rem 0.85rem;
+        }
+        .ins-topbar-inner {
+            max-width: 72rem;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .ins-topbar-logos {
+            pointer-events: none;
+        }
+        .ins-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0.55rem 1.05rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.09);
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .ins-back-btn:hover {
+            background: rgba(255, 255, 255, 0.17);
+            color: #FFFFFF;
+        }
+        .ins-back-btn:focus-visible {
+            outline: 3px solid #6EE7B7;
+            outline-offset: 3px;
+        }
+
+        .ins-container {
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 0;
+        }
+        @media (min-width: 640px) {
+            .ins-topbar { padding: 1rem 2rem; }
+            .ins-container { padding: 2.75rem 2rem 0; }
+        }
+        @media (min-width: 1024px) {
+            .ins-topbar { padding: 1.05rem 3rem; }
+            .ins-container { padding: 3.25rem 3rem 0; }
+        }
+
+        .ins-stage[hidden] {
+            display: none !important;
+        }
+        .ins-substage-nav {
+            margin-bottom: 1.25rem;
+        }
+        .ins-header {
+            max-width: 48rem;
+            margin-bottom: 1.5rem;
+        }
+        .ins-eyebrow {
+            font-family: 'Space Grotesk', 'Space Grotesk Fallback', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #6EE7B7;
+            margin-bottom: 0.55rem;
+        }
+        .ins-eyebrow--accent {
+            color: var(--ins-accent, #6EE7B7);
+        }
+        .ins-title {
+            font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.75rem, 4.2vw, 2.9rem);
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            color: #FFFFFF;
+            outline: none;
+        }
+        .ins-title:focus-visible {
+            outline: 2px dashed rgba(110, 231, 183, 0.7);
+            outline-offset: 6px;
+            border-radius: 8px;
+        }
+
+        .ins-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 1.05rem 1.25rem;
+            border-radius: 18px;
+            margin-bottom: 1.75rem;
+            border-left: 4px solid #34D399 !important;
+        }
+        .ins-notice-icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: #6EE7B7;
+        }
+        .ins-notice-text {
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: #E2E8F0;
+        }
+        .ins-notice-text strong {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .ins-courses-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.95rem;
+        }
+        @media (min-width: 640px) {
+            .ins-courses-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .ins-courses-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.15rem;
+            }
+        }
+
+        .ins-course-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 124px;
+            padding: 1.25rem 1.3rem 1.15rem;
+            border-radius: 22px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #FFFFFF;
+            background:
+                linear-gradient(155deg,
+                    rgba(var(--ins-rgb, 0, 104, 67), 0.34) 0%,
+                    rgba(var(--ins-rgb-dark, 8, 56, 43), 0.92) 62%,
+                    rgba(4, 24, 19, 0.97) 100%);
+            border: 1px solid rgba(var(--ins-rgb, 0, 104, 67), 0.62);
+            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.48);
+            transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        border-color 0.22s ease,
+                        box-shadow 0.22s ease,
+                        background-color 0.22s ease;
+        }
+        .ins-card-accent-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--ins-accent, #34D399);
+            opacity: 0.92;
+        }
+        .ins-course-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--ins-accent, #6EE7B7);
+            box-shadow: 0 20px 38px -12px rgba(0, 0, 0, 0.62),
+                        0 0 0 1px rgba(var(--ins-rgb, 52, 211, 153), 0.45);
+        }
+        .ins-course-card:active {
+            transform: translateY(0) scale(0.99);
+        }
+        .ins-course-card:focus-visible {
+            outline: 3px solid #FFFFFF;
+            outline-offset: 3px;
+            border-color: var(--ins-accent, #6EE7B7);
+        }
+        .ins-course-card.is-highlighted {
+            border-color: var(--ins-accent, #6EE7B7);
+            box-shadow: 0 0 0 2px var(--ins-accent, #6EE7B7), 0 18px 38px -10px rgba(0, 0, 0, 0.6);
+        }
+        .ins-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .ins-card-num {
+            font-family: 'Space Grotesk', 'Space Grotesk Fallback', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--ins-accent, #6EE7B7);
+            letter-spacing: 0.04em;
+        }
+        .ins-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ins-accent, #6EE7B7);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .ins-course-card:hover .ins-card-action {
+            color: #FFFFFF;
+            transform: translateX(2px);
+        }
+        .ins-card-icon {
+            flex-shrink: 0;
+        }
+        .ins-card-title {
+            font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            line-height: 1.28;
+            letter-spacing: -0.015em;
+            color: #FFFFFF;
+            margin: 0 0 0.45rem;
+        }
+        .ins-card-sub {
+            font-size: 0.82rem;
+            line-height: 1.4;
+            color: rgba(226, 232, 240, 0.86);
+            margin: 0;
+        }
+
+        .ins-fallback-row {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #CBD5E1;
+        }
+        .ins-fallback-link {
+            color: #6EE7B7;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            margin-left: 0.25rem;
+            transition: color 0.18s ease;
+        }
+        .ins-fallback-link:hover {
+            color: #FFFFFF;
+        }
+        .ins-fallback-link:focus-visible {
+            outline: 3px solid #6EE7B7;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* Tutorial "Como se inscrever" */
+        .ins-tutorial {
+            margin-top: 3rem;
+            padding: 1.6rem 1.35rem;
+            border-radius: 26px;
+        }
+        @media (min-width: 640px) {
+            .ins-tutorial {
+                padding: 2.25rem 2.25rem;
+                border-radius: 30px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .ins-tutorial {
+                padding: 2.75rem 3rem;
+            }
+        }
+        .ins-tutorial-head {
+            max-width: 50rem;
+            margin-bottom: 2rem;
+        }
+        .ins-tutorial-title {
+            font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 0.75rem;
+        }
+        .ins-tutorial-intro {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #CBD5E1;
+        }
+        .ins-tutorial-intro strong {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .ins-steps-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+        .ins-step {
+            display: grid;
+            grid-template-columns: 2.25rem minmax(0, 1fr);
+            gap: 0.9rem;
+            align-items: start;
+            padding-bottom: 1.65rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ins-step:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .ins-step-marker {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 9999px;
+            background: #006843;
+            border: 1px solid rgba(110, 231, 183, 0.48);
+            color: #FFFFFF;
+            font-family: 'Space Grotesk', 'Space Grotesk Fallback', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ins-step-title {
+            font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+            font-weight: 700;
+            font-size: 1.08rem;
+            line-height: 1.3;
+            color: #FFFFFF;
+            margin: 0.15rem 0 0.45rem;
+        }
+        .ins-step-text {
+            font-size: 0.93rem;
+            line-height: 1.65;
+            color: #E2E8F0;
+            margin: 0;
+        }
+        .ins-step-text strong {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+        .ins-step-figure {
+            margin: 1rem 0 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(2, 20, 15, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .ins-step-img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .ins-step-caption {
+            padding: 0.75rem 1rem;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #CBD5E1;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .ins-mistakes {
+            margin-top: 2.25rem;
+            padding: 1.35rem 1.4rem;
+            border-radius: 18px;
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            border-left: 4px solid #FBBF24;
+        }
+        .ins-mistakes-title {
+            font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #FDE68A;
+            margin: 0 0 0.75rem;
+        }
+        .ins-mistakes-list {
+            margin: 0;
+            padding-left: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.9rem;
+            line-height: 1.58;
+            color: #E2E8F0;
+        }
+        .ins-mistakes-list strong {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ins-course-card,
+            .ins-card-action,
+            .ins-back-btn {
+                transition: none !important;
+            }
+            .ins-course-card:hover {
+                transform: none;
+            }
+        }

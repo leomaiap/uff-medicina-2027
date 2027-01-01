@@ -20,6 +20,7 @@ JS_MODULES = [
     'js/hero-parallax.js',
     'js/scrolly-jaleco.js',
     'js/specialties-carousel.js',
+    'js/inscricao-view.js',
     'js/faq-grid.js',
     'js/kinetic-typography.js',
     'js/ui-interactions.js',

@@ -38,9 +38,9 @@ $uffAssetVer = static function (string $relPath, string $fallbackHash = ''): str
     }
     return $fallbackHash !== '' ? $fallbackHash : '1';
 };
-$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', 'e7846fd6'), ENT_QUOTES, 'UTF-8');
+$uffCssVer = htmlspecialchars($uffAssetVer('css/bundle.min.css', 'b2bf3bf8'), ENT_QUOTES, 'UTF-8');
 $uffCfgVer = htmlspecialchars($uffAssetVer('js/site-config.js', 'eb04718c'), ENT_QUOTES, 'UTF-8');
-$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', '195d7182'), ENT_QUOTES, 'UTF-8');
+$uffJsVer = htmlspecialchars($uffAssetVer('js/bundle.min.js', '6e647dc7'), ENT_QUOTES, 'UTF-8');
 $uffManifestVer = htmlspecialchars($uffAssetVer('manifest.webmanifest', '278407d3'), ENT_QUOTES, 'UTF-8');
 
 // Preview dinâmico (WhatsApp / Telegram / Open Graph) quando compartilhado com ?curso=<slug>
@@ -345,7 +345,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
     <link rel="preload" as="image" href="assets/img/hero-bg-predio-facmed.webp" media="(min-width: 768px)">
 
     <!-- CSS Crítico da 1ª dobra inline (zero bloqueio de renderização e zero FOUC/FOUT) -->
-    <style id="critical-css">@font-face{font-family:Plus Jakarta Sans;font-style:normal;font-weight:400 800;font-display:block;src:url(assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Plus Jakarta Sans;font-style:italic;font-weight:400;font-display:block;src:url(assets/fonts/plus-jakarta-sans-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Space Grotesk;font-style:normal;font-weight:400 700;font-display:block;src:url(assets/fonts/space-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}body{margin:0;line-height:inherit}h1,h2,h3,h4,p{margin:0}a{color:inherit;text-decoration:inherit}img,svg{display:block;vertical-align:middle}[hidden],html[data-site-mode=published] [data-mode-only=waiting],html[data-site-mode=waiting] [data-mode-only=published]{display:none!important}.flex{display:flex}.inline-flex{display:inline-flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.relative{position:relative}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.w-full{width:100%}.w-5{width:1.25rem}.h-5{height:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.max-w-7xl{max-width:80rem}.max-w-3xl{max-width:48rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.floating-share-btn{position:fixed;bottom:1.25rem;right:1.25rem;opacity:0;pointer-events:none}.mt-1{margin-top:.25rem}.mt-6{margin-top:1.5rem}.mt-3\.5{margin-top:.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.pt-\[max\(1rem\,env\(safe-area-inset-top\)\)\]{padding-top:max(1rem,env(safe-area-inset-top))}.pt-24{padding-top:6rem}.pb-\[max\(2\.5rem\,env\(safe-area-inset-bottom\)\)\]{padding-bottom:max(2.5rem,env(safe-area-inset-bottom))}.text-center{text-align:center}.text-white{color:#fff}.font-sans{font-family:Plus Jakarta Sans,Plus Jakarta Sans Fallback,system-ui,sans-serif}.font-bold{font-weight:700}.text-sm{font-size:.875rem;line-height:1.25rem}.text-\[1\.85rem\]{font-size:1.85rem}.leading-\[1\.1\]{line-height:1.1}.tracking-tight{letter-spacing:-.025em}.drop-shadow-2xl{filter:drop-shadow(0 25px 25px rgb(0 0 0 / .15))}.aurora-container{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.aurora-canvas{width:100%;height:100%;display:block}@media(min-width:640px){.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:pt-\[max\(1\.25rem\,env\(safe-area-inset-top\)\)\]{padding-top:max(1.25rem,env(safe-area-inset-top))}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:mt-4{margin-top:1rem}}@media(min-width:768px){.md\:px-12{padding-left:3rem;padding-right:3rem}.md\:pt-7{padding-top:1.75rem}.md\:mt-4{margin-top:1rem}.md\:mt-7{margin-top:1.75rem}.md\:mt-8{margin-top:2rem}.md\:pb-12{padding-bottom:3rem}.md\:pt-44{padding-top:11rem}.md\:text-\[3\.25rem\]{font-size:3.25rem}}.leading-\[1\.1\]{line-height:1.1}@media(min-width:1024px){.lg\:px-16{padding-left:4rem;padding-right:4rem}.lg\:max-w-4xl{max-width:56rem}}@font-face{font-family:Plus Jakarta Sans Fallback;src:local("Arial"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");font-weight:100 500;size-adjust:104%;ascent-override:93%;descent-override:24%;line-gap-override:0%}@font-face{font-family:Plus Jakarta Sans Fallback;src:local("Arial Bold"),local("Roboto Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:104%;ascent-override:93%;descent-override:24%;line-gap-override:0%}@font-face{font-family:Space Grotesk Fallback;src:local("Arial"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");font-weight:100 500;size-adjust:101%;ascent-override:95%;descent-override:25%;line-gap-override:0%}@font-face{font-family:Space Grotesk Fallback;src:local("Arial Bold"),local("Roboto Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:101%;ascent-override:95%;descent-override:25%;line-gap-override:0%}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}html{--scrollbar-thumb: #006843;--scrollbar-track: #08382b;scroll-behavior:auto;width:100%;max-width:100vw;overflow-x:clip;overscroll-behavior-y:none;overscroll-behavior-x:none;background-color:#08382b;color:#f8fafc;scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);scrollbar-width:thin}body{width:100%;max-width:100vw;overflow-x:clip;overscroll-behavior-y:none;overscroll-behavior-x:none;background-color:#08382b;font-family:Plus Jakarta Sans,Plus Jakarta Sans Fallback,system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}h1:not(.hero-title),h2,h3{text-wrap:balance}p,.faq-answer,.spec-modal-desc{text-wrap:pretty}@supports not (scrollbar-color: auto){html{scrollbar-width:auto}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--scrollbar-track)}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#10b981}}.word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}.word-inner{display:inline-block;transform-origin:0% 100%}.scroll-lit-word{display:inline;transition:color .15s ease,opacity .15s ease}.kinetic-card-3d{transform-style:preserve-3d}.home-hero-area{position:relative;width:100%;max-width:100vw;height:100svh;z-index:10;background-color:#08382b;overflow:hidden;will-change:opacity,transform;touch-action:pan-y}#scrolly-stage{position:relative;width:100%;max-width:100vw;height:100svh;z-index:20;overflow:hidden;background-color:transparent;touch-action:pan-y}#main-content{position:relative;z-index:10}.hero-layer-bg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(180deg,#006843a6,#00684340 35%,#08382b73 75%,#08382b),url(assets/img/hero-bg-predio-facmed.webp);background-position:0 0,50% 22%;background-repeat:no-repeat,no-repeat;background-size:100% 100%,cover;will-change:transform}@media(max-width:767px){.hero-layer-bg{background-image:linear-gradient(180deg,#006843a6,#00684340 35%,#08382b73 75%,#08382b),url(assets/img/hero-bg-predio-facmed-mobile.webp)}}.hero-color-glow{position:absolute;top:0;left:0;right:0;height:36rem;background:radial-gradient(ellipse 90% 70% at 65% 0%,rgba(52,211,153,.5) 0%,rgba(0,104,67,.55) 50%,transparent 100%);pointer-events:none;z-index:2}.home-hero-area:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:url(assets/img/bg-noise.png);background-repeat:repeat;background-size:128px 128px;opacity:.028}.hero-top-logos{display:inline-flex;align-items:center;gap:.55rem;flex-shrink:0;min-width:0;opacity:.95;transition:opacity .2s ease}.hero-top-logos:hover{opacity:1}.hero-top-logo-facmed{height:1.35rem;width:auto}.hero-top-divider{height:.95rem;width:1px;background:#ffffff40;flex-shrink:0}.hero-top-logo-uff{height:.95rem;width:auto;opacity:.95}.hero-top-links{display:flex;align-items:center;gap:1.25rem;flex-shrink:0}.hero-top-link{display:inline-flex;align-items:center;gap:.35rem;font-size:.8125rem;font-weight:500;color:#ffffffd6;white-space:nowrap;transition:color .15s ease}.hero-top-link:hover{color:#fff}.hero-top-link-faq{display:none}.hero-top-link-icon{width:.85rem;height:.85rem;opacity:.78;flex-shrink:0}@media(min-width:640px){.hero-top-logos{gap:.85rem}.hero-top-logo-facmed{height:1.75rem}.hero-top-divider,.hero-top-logo-uff{height:1.25rem}.hero-top-links{gap:1.75rem}.hero-top-link{font-size:.875rem}.hero-top-link-faq{display:inline-flex}}@media(min-width:768px){.hero-top-logos{gap:1rem}.hero-top-logo-facmed{height:2.25rem}.hero-top-divider{height:1.5rem}.hero-top-logo-uff{height:1.75rem}}.hero-layer-text{position:relative;z-index:10;width:100%;text-align:center;padding-top:1rem;user-select:none;pointer-events:none;will-change:transform}.hero-title{font-family:Plus Jakarta Sans,Plus Jakarta Sans Fallback,system-ui,sans-serif;font-weight:800;font-size:clamp(2.2rem,6.8vw,10.5rem);line-height:.88;letter-spacing:-.04em;margin:0 auto;padding-bottom:.08em;padding-left:1rem;padding-right:1rem;-webkit-text-fill-color:transparent;background-image:linear-gradient(180deg,#fff 55%,#ffffff26 95%);-webkit-background-clip:text;background-clip:text;display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:.28em;text-align:center;white-space:nowrap;width:100%;max-width:100%;box-sizing:border-box;filter:drop-shadow(0 12px 30px rgba(0,40,25,.35))}.hero-title-line-1,.hero-title-line-2{display:inline;font-size:inherit;line-height:inherit;letter-spacing:inherit}.hero-title-space{display:none}.hero-layer-doctors{position:absolute;inset:0;z-index:20;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;will-change:transform}.hero-doctors-img{width:auto;max-width:92vw;height:min(76vh,680px);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 -8px 25px rgba(0,0,0,.38))}.hero-bottom-vignette{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,transparent 0%,rgba(8,56,43,.4) 28%,rgba(8,56,43,.88) 60%,#08382b 100%);z-index:25;pointer-events:none}.hero-bottom-ui{margin-top:auto}.hero-urgency-line{display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem .4rem;min-height:2.85rem;font-size:.8rem;line-height:1.35;color:#e2e8f0e6;text-decoration:none;text-shadow:0 2px 10px rgba(0,0,0,.55);transition:color .2s ease}.hero-urgency-line:hover{color:#fff}.hero-urgency-stage{flex-basis:100%;font-weight:700;color:#6ee7b7}.hero-urgency-line[data-timer-state=ending] .hero-urgency-stage{color:#fde68a}.hero-urgency-sep{display:none;opacity:.55}.hero-urgency-time{font-family:Space Grotesk,Space Grotesk Fallback,monospace;font-variant-numeric:tabular-nums;font-weight:600;color:#f8fafc}.hero-urgency-arrow{color:#6ee7b7;transition:transform .2s ease}.hero-urgency-line:hover .hero-urgency-arrow{transform:translate(3px)}@media(min-width:640px){.hero-urgency-line{min-height:1.5rem;gap:.35rem .5rem;font-size:.88rem}.hero-urgency-stage{flex-basis:auto}.hero-urgency-sep{display:inline}}@media(max-width:767px){#hero{height:100svh;min-height:100svh}.hero-layer-bg{background-position:0 0,50% 18%}.hero-layer-text{position:relative;width:100%;padding-top:clamp(.2rem,1.8svh,1rem);margin-top:.25rem!important;text-align:center;z-index:10;pointer-events:none;flex-shrink:0}.hero-title{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0 .5rem;font-size:inherit;line-height:1;letter-spacing:normal;white-space:normal;background-image:none!important;-webkit-text-fill-color:initial!important;filter:none}.hero-title-space{display:none}.hero-title-line-1,.hero-title-line-2{display:block;width:100%;text-align:center;margin-left:auto;margin-right:auto;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(180deg,#fff 56%,#ffffff42 95%);filter:drop-shadow(0 10px 25px rgba(0,30,20,.45))}.hero-title-line-1{font-size:clamp(1.85rem,11.5vw,3.2rem);line-height:.9;letter-spacing:-.03em}.hero-title-line-2{font-size:clamp(1.75rem,10.7vw,3rem);line-height:.9;letter-spacing:-.035em;margin-top:.06em}.hero-layer-doctors{position:absolute;top:var(--hero-doctors-top, clamp(7.2rem, 18.5svh, 9.8rem));left:0;right:0;bottom:0;width:100%;z-index:20;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}.hero-doctors-img{width:174%;max-width:none;height:auto;object-fit:contain;object-position:50% 0%;filter:drop-shadow(0 -8px 25px rgba(0,0,0,.38))}.hero-bottom-vignette{height:65%;background:linear-gradient(180deg,transparent 0%,rgba(8,56,43,.55) 20%,rgba(8,56,43,.96) 35%,#08382b 42%,#08382b 100%)}.hero-bottom-ui{margin-top:auto;padding-top:0!important;padding-bottom:max(clamp(1.25rem,6.5svh,3.75rem),env(safe-area-inset-bottom,16px))!important}.avenora-btn{padding-left:1.4rem;gap:1rem}}@media(max-width:767px)and (max-height:680px){.hero-title-line-1{font-size:clamp(1.65rem,9.8vw,2.3rem)}.hero-title-line-2{font-size:clamp(1.55rem,9.2vw,2.15rem)}.hero-doctors-img{width:162%}.hero-bottom-ui h2{font-size:1.45rem!important;line-height:1.15!important}.hero-bottom-ui{padding-bottom:max(1rem,env(safe-area-inset-bottom,12px))!important}}.avenora-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:1.25rem;background-color:#fff;color:#021813;padding:.5rem .5rem .5rem 1.75rem;border-radius:9999px;font-weight:700;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .25s ease,box-shadow .3s ease;box-shadow:0 15px 35px -5px #00000073}.avenora-btn:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:36%;pointer-events:none;background:linear-gradient(105deg,#fff0,#a7f3d07a,#fff0);transform:translate(-120%) skew(-22deg);animation:avenoraBtnSheen 5.6s cubic-bezier(.25,.8,.25,1) 1.6s infinite}@keyframes avenoraBtnSheen{0%,74%{transform:translate(-120%) skew(-22deg)}to{transform:translate(480%) skew(-22deg)}}@media(prefers-reduced-motion:reduce){.avenora-btn:after{animation:none;display:none}}.avenora-btn:hover{transform:translateY(-3px);background-color:#f8fafc;box-shadow:0 20px 40px -5px #009e5e73}.avenora-btn:hover:after{animation:none;transform:translate(480%) skew(-22deg);transition:transform .72s cubic-bezier(.16,1,.3,1)}.avenora-btn:active{transform:translateY(0) scale(.98)}#counter-vagas,#counter-especialidades,#counter-gratuito{font-variant-numeric:tabular-nums;display:inline-block}.avenora-btn-circle{width:2.75rem;height:2.75rem;border-radius:9999px;background-color:#006843;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .35s ease,background-color .35s ease}.avenora-btn:hover .avenora-btn-circle{background-color:#009e5e;transform:translate(2px)}</style>
+    <style id="critical-css">@font-face{font-family:Plus Jakarta Sans;font-style:normal;font-weight:400 800;font-display:block;src:url(assets/fonts/plus-jakarta-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Plus Jakarta Sans;font-style:italic;font-weight:400;font-display:block;src:url(assets/fonts/plus-jakarta-sans-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Space Grotesk;font-style:normal;font-weight:400 700;font-display:block;src:url(assets/fonts/space-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}body{margin:0;line-height:inherit}h1,h2,h3,h4,p{margin:0}a{color:inherit;text-decoration:inherit}img,svg{display:block;vertical-align:middle}[hidden],html[data-site-mode=published] [data-mode-only=waiting],html[data-site-mode=waiting] [data-mode-only=published]{display:none!important}.flex{display:flex}.inline-flex{display:inline-flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.relative{position:relative}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.w-full{width:100%}.w-5{width:1.25rem}.h-5{height:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.max-w-7xl{max-width:80rem}.max-w-3xl{max-width:48rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.floating-share-btn{position:fixed;bottom:1.25rem;right:1.25rem;opacity:0;pointer-events:none}.mt-1{margin-top:.25rem}.mt-6{margin-top:1.5rem}.mt-3\.5{margin-top:.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.pt-\[max\(1rem\,env\(safe-area-inset-top\)\)\]{padding-top:max(1rem,env(safe-area-inset-top))}.pt-24{padding-top:6rem}.pb-\[max\(2\.5rem\,env\(safe-area-inset-bottom\)\)\]{padding-bottom:max(2.5rem,env(safe-area-inset-bottom))}.text-center{text-align:center}.text-white{color:#fff}.font-sans{font-family:Plus Jakarta Sans,Plus Jakarta Sans Fallback,system-ui,sans-serif}.font-bold{font-weight:700}.text-sm{font-size:.875rem;line-height:1.25rem}.text-\[1\.85rem\]{font-size:1.85rem}.leading-\[1\.1\]{line-height:1.1}.tracking-tight{letter-spacing:-.025em}.drop-shadow-2xl{filter:drop-shadow(0 25px 25px rgb(0 0 0 / .15))}.aurora-container{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}.aurora-canvas{width:100%;height:100%;display:block}@media(min-width:640px){.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:pt-\[max\(1\.25rem\,env\(safe-area-inset-top\)\)\]{padding-top:max(1.25rem,env(safe-area-inset-top))}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:mt-4{margin-top:1rem}}@media(min-width:768px){.md\:px-12{padding-left:3rem;padding-right:3rem}.md\:pt-7{padding-top:1.75rem}.md\:mt-4{margin-top:1rem}.md\:mt-7{margin-top:1.75rem}.md\:mt-8{margin-top:2rem}.md\:pb-12{padding-bottom:3rem}.md\:pt-44{padding-top:11rem}.md\:text-\[3\.25rem\]{font-size:3.25rem}}.leading-\[1\.1\]{line-height:1.1}@media(min-width:1024px){.lg\:px-16{padding-left:4rem;padding-right:4rem}.lg\:max-w-4xl{max-width:56rem}}@font-face{font-family:Plus Jakarta Sans Fallback;src:local("Arial"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");font-weight:100 500;size-adjust:104%;ascent-override:93%;descent-override:24%;line-gap-override:0%}@font-face{font-family:Plus Jakarta Sans Fallback;src:local("Arial Bold"),local("Roboto Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:104%;ascent-override:93%;descent-override:24%;line-gap-override:0%}@font-face{font-family:Space Grotesk Fallback;src:local("Arial"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");font-weight:100 500;size-adjust:101%;ascent-override:95%;descent-override:25%;line-gap-override:0%}@font-face{font-family:Space Grotesk Fallback;src:local("Arial Bold"),local("Roboto Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");font-weight:600 900;size-adjust:101%;ascent-override:95%;descent-override:25%;line-gap-override:0%}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}html{--scrollbar-thumb: #006843;--scrollbar-track: #08382b;scroll-behavior:auto;width:100%;max-width:100vw;overflow-x:clip;overscroll-behavior-y:none;overscroll-behavior-x:none;background-color:#08382b;color:#f8fafc;scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);scrollbar-width:thin}body{width:100%;max-width:100vw;overflow-x:clip;overscroll-behavior-y:none;overscroll-behavior-x:none;background-color:#08382b;font-family:Plus Jakarta Sans,Plus Jakarta Sans Fallback,system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}h1:not(.hero-title),h2,h3{text-wrap:balance}p,.faq-answer,.spec-modal-desc{text-wrap:pretty}@supports not (scrollbar-color: auto){html{scrollbar-width:auto}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--scrollbar-track)}::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#10b981}}.word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}.word-inner{display:inline-block;transform-origin:0% 100%}.scroll-lit-word{display:inline;transition:color .15s ease,opacity .15s ease}.kinetic-card-3d{transform-style:preserve-3d}.home-hero-area{position:relative;width:100%;max-width:100vw;height:100svh;z-index:10;background-color:#08382b;overflow:hidden;will-change:opacity,transform;touch-action:pan-y}#scrolly-stage{position:relative;width:100%;max-width:100vw;height:100svh;z-index:20;overflow:hidden;background-color:transparent;touch-action:pan-y}#main-content{position:relative;z-index:10}.hero-layer-bg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(180deg,#006843a6,#00684340 35%,#08382b73 75%,#08382b),url(assets/img/hero-bg-predio-facmed.webp);background-position:0 0,50% 22%;background-repeat:no-repeat,no-repeat;background-size:100% 100%,cover;will-change:transform}@media(max-width:767px){.hero-layer-bg{background-image:linear-gradient(180deg,#006843a6,#00684340 35%,#08382b73 75%,#08382b),url(assets/img/hero-bg-predio-facmed-mobile.webp)}}.hero-color-glow{position:absolute;top:0;left:0;right:0;height:36rem;background:radial-gradient(ellipse 90% 70% at 65% 0%,rgba(52,211,153,.5) 0%,rgba(0,104,67,.55) 50%,transparent 100%);pointer-events:none;z-index:2}.home-hero-area:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background-image:url(assets/img/bg-noise.png);background-repeat:repeat;background-size:128px 128px;opacity:.028}.hero-top-logos{display:inline-flex;align-items:center;gap:.55rem;flex-shrink:0;min-width:0;opacity:.95;transition:opacity .2s ease}.hero-top-logos:hover{opacity:1}.hero-top-logo-facmed{height:1.35rem;width:auto}.hero-top-divider{height:.95rem;width:1px;background:#ffffff40;flex-shrink:0}.hero-top-logo-uff{height:.95rem;width:auto;opacity:.95}.hero-top-links{display:flex;align-items:center;gap:1.25rem;flex-shrink:0}.hero-top-link{display:inline-flex;align-items:center;gap:.35rem;font-size:.8125rem;font-weight:500;color:#ffffffd6;white-space:nowrap;transition:color .15s ease}.hero-top-link:hover{color:#fff}.hero-top-link-faq{display:none}.hero-top-link-icon{width:.85rem;height:.85rem;opacity:.78;flex-shrink:0}@media(min-width:640px){.hero-top-logos{gap:.85rem}.hero-top-logo-facmed{height:1.75rem}.hero-top-divider,.hero-top-logo-uff{height:1.25rem}.hero-top-links{gap:1.75rem}.hero-top-link{font-size:.875rem}.hero-top-link-faq{display:inline-flex}}@media(min-width:768px){.hero-top-logos{gap:1rem}.hero-top-logo-facmed{height:2.25rem}.hero-top-divider{height:1.5rem}.hero-top-logo-uff{height:1.75rem}}.hero-layer-text{position:relative;z-index:10;width:100%;text-align:center;padding-top:1rem;user-select:none;pointer-events:none;will-change:transform}.hero-title{font-family:Plus Jakarta Sans,Plus Jakarta Sans Fallback,system-ui,sans-serif;font-weight:800;font-size:clamp(2.2rem,6.8vw,10.5rem);line-height:.88;letter-spacing:-.04em;margin:0 auto;padding-bottom:.08em;padding-left:1rem;padding-right:1rem;-webkit-text-fill-color:transparent;background-image:linear-gradient(180deg,#fff 55%,#ffffff26 95%);-webkit-background-clip:text;background-clip:text;display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:.28em;text-align:center;white-space:nowrap;width:100%;max-width:100%;box-sizing:border-box;filter:drop-shadow(0 12px 30px rgba(0,40,25,.35))}.hero-title-line-1,.hero-title-line-2{display:inline;font-size:inherit;line-height:inherit;letter-spacing:inherit}.hero-title-space{display:none}.hero-layer-doctors{position:absolute;inset:0;z-index:20;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;will-change:transform}.hero-doctors-img{width:auto;max-width:92vw;height:min(76vh,680px);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 -8px 25px rgba(0,0,0,.38))}.hero-bottom-vignette{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,transparent 0%,rgba(8,56,43,.4) 28%,rgba(8,56,43,.88) 60%,#08382b 100%);z-index:25;pointer-events:none}.hero-bottom-ui{margin-top:auto}.hero-urgency-line{display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:.15rem .4rem;min-height:2.85rem;font-size:.8rem;line-height:1.35;color:#e2e8f0e6;text-decoration:none;text-shadow:0 2px 10px rgba(0,0,0,.55);transition:color .2s ease}.hero-urgency-line:hover{color:#fff}.hero-urgency-stage{flex-basis:100%;font-weight:700;color:#6ee7b7}.hero-urgency-line[data-timer-state=ending] .hero-urgency-stage{color:#fde68a}.hero-urgency-sep{display:none;opacity:.55}.hero-urgency-time{font-family:Space Grotesk,Space Grotesk Fallback,monospace;font-variant-numeric:tabular-nums;font-weight:600;color:#f8fafc}.hero-urgency-arrow{color:#6ee7b7;transition:transform .2s ease}.hero-urgency-line:hover .hero-urgency-arrow{transform:translate(3px)}@media(min-width:640px){.hero-urgency-line{min-height:1.5rem;gap:.35rem .5rem;font-size:.88rem}.hero-urgency-stage{flex-basis:auto}.hero-urgency-sep{display:inline}}@media(max-width:767px){#hero{height:100svh;min-height:100svh}.hero-layer-bg{background-position:0 0,50% 18%}.hero-layer-text{position:relative;width:100%;padding-top:clamp(.2rem,1.8svh,1rem);margin-top:.25rem!important;text-align:center;z-index:10;pointer-events:none;flex-shrink:0}.hero-title{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0 .5rem;font-size:inherit;line-height:1;letter-spacing:normal;white-space:normal;background-image:none!important;-webkit-text-fill-color:initial!important;filter:none}.hero-title-space{display:none}.hero-title-line-1,.hero-title-line-2{display:block;width:100%;text-align:center;margin-left:auto;margin-right:auto;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(180deg,#fff 56%,#ffffff42 95%);filter:drop-shadow(0 10px 25px rgba(0,30,20,.45))}.hero-title-line-1{font-size:clamp(1.85rem,11.5vw,3.2rem);line-height:.9;letter-spacing:-.03em}.hero-title-line-2{font-size:clamp(1.75rem,10.7vw,3rem);line-height:.9;letter-spacing:-.035em;margin-top:.06em}.hero-layer-doctors{position:absolute;top:var(--hero-doctors-top, clamp(7.2rem, 18.5svh, 9.8rem));left:0;right:0;bottom:0;width:100%;z-index:20;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}.hero-doctors-img{width:174%;max-width:none;height:auto;object-fit:contain;object-position:50% 0%;filter:drop-shadow(0 -8px 25px rgba(0,0,0,.38))}.hero-bottom-vignette{height:65%;background:linear-gradient(180deg,transparent 0%,rgba(8,56,43,.55) 20%,rgba(8,56,43,.96) 35%,#08382b 42%,#08382b 100%)}.hero-bottom-ui{margin-top:auto;padding-top:0!important;padding-bottom:max(clamp(1.25rem,6.5svh,3.75rem),env(safe-area-inset-bottom,16px))!important}.avenora-btn{padding-left:1.4rem;gap:1rem}}@media(max-width:767px)and (max-height:680px){.hero-title-line-1{font-size:clamp(1.65rem,9.8vw,2.3rem)}.hero-title-line-2{font-size:clamp(1.55rem,9.2vw,2.15rem)}.hero-doctors-img{width:162%}.hero-bottom-ui h2{font-size:1.45rem!important;line-height:1.15!important}.hero-bottom-ui{padding-bottom:max(1rem,env(safe-area-inset-bottom,12px))!important}}.avenora-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:1.25rem;background-color:#fff;color:#021813;padding:.5rem .5rem .5rem 1.75rem;border-radius:9999px;font-weight:700;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .25s ease,box-shadow .3s ease;box-shadow:0 15px 35px -5px #00000073}.avenora-btn:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:36%;pointer-events:none;background:linear-gradient(105deg,#fff0,#a7f3d07a,#fff0);transform:translate(-120%) skew(-22deg);animation:avenoraBtnSheen 5.6s cubic-bezier(.25,.8,.25,1) 1.6s infinite}@keyframes avenoraBtnSheen{0%,74%{transform:translate(-120%) skew(-22deg)}to{transform:translate(480%) skew(-22deg)}}@media(prefers-reduced-motion:reduce){.avenora-btn:after{animation:none;display:none}}.avenora-btn:hover{transform:translateY(-3px);background-color:#f8fafc;box-shadow:0 20px 40px -5px #009e5e73}.avenora-btn:hover:after{animation:none;transform:translate(480%) skew(-22deg);transition:transform .72s cubic-bezier(.16,1,.3,1)}.avenora-btn:active{transform:translateY(0) scale(.98)}#counter-vagas,#counter-especialidades,#counter-gratuito{font-variant-numeric:tabular-nums;display:inline-block}.avenora-btn-circle{width:2.75rem;height:2.75rem;border-radius:9999px;background-color:#006843;color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .35s ease,background-color .35s ease}.avenora-btn:hover .avenora-btn-circle{background-color:#009e5e;transform:translate(2px)}.hero-cta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem 1rem}.hero-secondary-link{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.25rem;border-radius:9999px;font-size:.875rem;font-weight:600;color:#e2e8f0;background:rgba(255,255,255,.09);transition:background-color .2s ease,color .2s ease}.hero-secondary-link:hover{background:rgba(255,255,255,.16);color:#fff}.hero-top-link-inscricao{display:none;color:#6ee7b7;font-weight:700}.hero-top-link-inscricao:hover{color:#fff}@media(min-width:640px){.hero-top-link-inscricao{display:inline-flex}}#inscricao-view[hidden]{display:none!important}</style>
 
     <!-- Bundle CSS completo carregado de forma assíncrona (não bloqueante) -->
     <link rel="preload" as="style" href="css/bundle.min.css?v=<?= $uffCssVer ?>" onload="this.onload=null;this.rel='stylesheet'">
@@ -412,6 +412,9 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                     <a href="#lista-espera" class="hero-top-link" data-mode-only="waiting">
                         Lista de Espera
                     </a>
+                    <a href="#inscricao" data-open-inscricao class="hero-top-link hero-top-link-inscricao" data-mode-only="published">
+                        Inscrever-se
+                    </a>
                     <a href="#cronograma" class="hero-top-link" data-mode-only="published">
                         Cronograma
                     </a>
@@ -469,12 +472,17 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
 
                 <!-- CTA Modo Edital Publicado (editalPublicado: true) -->
                 <div class="mt-6 md:mt-7 flex flex-col items-center justify-center gap-3" data-mode-only="published">
-                    <a href="#especialidades" class="avenora-btn text-sm sm:text-base">
-                        <span>Explorar 14 Cursos</span>
-                        <span class="avenora-btn-circle">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </span>
-                    </a>
+                    <div class="hero-cta-row">
+                        <a href="#inscricao" data-open-inscricao class="avenora-btn text-sm sm:text-base">
+                            <span>Inscrever-se agora</span>
+                            <span class="avenora-btn-circle">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </span>
+                        </a>
+                        <a href="#especialidades" class="hero-secondary-link">
+                            <span>Explorar 14 Cursos</span>
+                        </a>
+                    </div>
                     <a href="#cronograma" id="hero-urgency-line" class="hero-urgency-line">
                         <span id="hero-urgency-stage" class="hero-urgency-stage">Cronograma oficial</span>
                         <span class="hero-urgency-sep" aria-hidden="true">·</span>
@@ -1095,7 +1103,7 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                         </div>
                         <h4 class="font-bold text-lg sm:text-xl text-white mt-1">Período de Inscrições e Pagamento (PASUFF)</h4>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-                            Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16:00h de 22/01/2027 pelo portal <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>.
+                            Escolha do curso e pagamento da taxa de <strong class="text-white">R$ 400,00</strong> até as 16:00h de 22/01/2027 pelo portal <a href="#inscricao" data-open-inscricao class="text-brand-glow underline decoration-brand-glow/50 hover:text-white transition-colors font-semibold">PASUFF — Escolher curso e se inscrever →</a>.
                         </p>
                         <div class="cal-wrap" data-cal-event="inscricoes"></div>
                     </div>
@@ -1368,10 +1376,10 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" data-mode-only="published">
-                    <a href="#cronograma" class="avenora-btn text-xs sm:text-lg whitespace-nowrap">
-                        <span>Ver Cronograma 2027</span>
+                    <a href="#inscricao" data-open-inscricao class="avenora-btn text-xs sm:text-lg whitespace-nowrap">
+                        <span>Inscrever-se no Edital</span>
                         <span class="avenora-btn-circle">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </span>
                     </a>
                     <a href="https://editais.uff.br/11855" data-edital-link target="_blank" rel="noopener noreferrer" 
@@ -1471,11 +1479,221 @@ $uffOgImageAltEsc = htmlspecialchars($uffOgImageAlt, ENT_QUOTES, 'UTF-8');
             </div>
 
             <div class="site-footer-metrics-line">
-                <span>Última atualização: 09/12/2026 20:18 · Versão v2.5.1</span>
+                <span>Última atualização: 01/01/2027 13:30 · Versão v2.6.0</span>
             </div>
 
         </div>
     </footer>
+
+    <!-- ============================================================== -->
+    <!-- VIEW INTERMEDIÁRIA DE INSCRIÇÃO (SPA — #inscricao)             -->
+    <!-- ============================================================== -->
+    <section id="inscricao-view" class="ins-view" hidden aria-label="Inscrição no Edital Unificado Medicina UFF 2027">
+        <header class="ins-topbar">
+            <div class="ins-topbar-inner">
+                <button type="button" id="inscricao-back-landing" class="ins-back-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Voltar ao site</span>
+                </button>
+                <div class="hero-top-logos ins-topbar-logos">
+                    <img src="assets/img/logo facmedwhite.svg" width="824" height="197" alt="Faculdade de Medicina da UFF" class="hero-top-logo-facmed" loading="lazy" decoding="async">
+                    <span class="hero-top-divider" aria-hidden="true"></span>
+                    <img src="assets/img/logo-uff-white.webp" width="120" height="61" alt="Universidade Federal Fluminense" class="hero-top-logo-uff" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </header>
+
+        <div class="ins-container">
+
+            <!-- ETAPA 1: GRID DOS 14 CURSOS (ORDEM ALFABÉTICA OFICIAL) -->
+            <div id="inscricao-stage-courses" class="ins-stage">
+                <div class="ins-header">
+                    <p class="ins-eyebrow">Edital Unificado CMM nº 01/2026 · Inscrições de 01 a 22/01/2027</p>
+                    <h1 id="inscricao-heading" class="ins-title" tabindex="-1">Em qual curso você deseja se inscrever?</h1>
+                </div>
+
+                <div class="ins-notice glass-card" role="note">
+                    <svg class="ins-notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <p class="ins-notice-text">
+                        Confira o curso antes de pagar. A taxa de inscrição é de <strong>R$ 400,00</strong> e o pagamento é feito pelo PagTesouro, na página oficial da UFF (PASUFF).
+                    </p>
+                </div>
+
+                <div id="inscricao-courses-grid" class="ins-courses-grid"></div>
+
+                <p class="ins-fallback-row">
+                    Não encontrou seu curso?
+                    <a href="https://app.uff.br/pasuff/servicos/por_area?area=23"
+                       data-pasuff-fallback
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="ins-fallback-link">
+                        Veja a lista completa no PASUFF ↗
+                    </a>
+                </p>
+            </div>
+
+            <!-- ETAPA 2: CATEGORIAS PROFISSIONAIS DA GERONTOLOGIA -->
+            <div id="inscricao-stage-gerontologia" class="ins-stage" hidden inert>
+                <div class="ins-substage-nav">
+                    <button type="button" id="inscricao-back-courses" class="ins-back-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Voltar para os 14 cursos</span>
+                    </button>
+                </div>
+
+                <div class="ins-header">
+                    <p class="ins-eyebrow ins-eyebrow--accent">Gerontologia e Geriatria Interdisciplinar</p>
+                    <h1 id="inscricao-geronto-heading" class="ins-title" tabindex="-1">Qual é a sua categoria profissional?</h1>
+                </div>
+
+                <div class="ins-notice glass-card" role="note">
+                    <svg class="ins-notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <p class="ins-notice-text">
+                        Escolha a opção correspondente à sua formação de graduação. A taxa de inscrição é de <strong>R$ 400,00</strong> e o pagamento é feito pelo PagTesouro, na página oficial da UFF (PASUFF).
+                    </p>
+                </div>
+
+                <div id="inscricao-gerontologia-grid" class="ins-courses-grid ins-courses-grid--cats"></div>
+
+                <p class="ins-fallback-row">
+                    Não encontrou seu curso?
+                    <a href="https://app.uff.br/pasuff/servicos/por_area?area=23"
+                       data-pasuff-fallback
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="ins-fallback-link">
+                        Veja a lista completa no PASUFF ↗
+                    </a>
+                </p>
+            </div>
+
+            <!-- TUTORIAL PASSO A PASSO PARA INICIANTES -->
+            <section id="inscricao-tutorial" class="ins-tutorial glass-card" aria-labelledby="ins-tutorial-heading">
+                <div class="ins-tutorial-head">
+                    <p class="ins-eyebrow">Guia completo para iniciantes</p>
+                    <h2 id="ins-tutorial-heading" class="ins-tutorial-title">Como se inscrever</h2>
+                    <p class="ins-tutorial-intro">
+                        O pagamento da taxa de inscrição é feito em dois sistemas oficiais integrados: o <strong>PASUFF</strong> (site oficial de serviços da UFF, onde você informa seus dados) e o <strong>PagTesouro</strong> (plataforma oficial de pagamentos do Governo Federal, onde você paga por Pix, cartão ou boleto/GRU). Nenhum dado pessoal é coletado aqui nesta página — tudo é preenchido apenas no site oficial da UFF.
+                    </p>
+                </div>
+
+                <ol class="ins-steps-list">
+                    <li class="ins-step">
+                        <div class="ins-step-marker" aria-hidden="true">1</div>
+                        <div class="ins-step-body">
+                            <h3 class="ins-step-title">Escolha seu curso no grid acima</h3>
+                            <p class="ins-step-text">
+                                Clique no cartão do curso desejado no grid acima (ou, se abrir a lista geral do PASUFF, clique no cartão do seu curso). Se escolher <strong>Gerontologia e Geriatria Interdisciplinar</strong>, uma tela seguinte pedirá também que você clique na sua <strong>categoria profissional</strong>. Ao clicar, uma nova aba será aberta diretamente na página oficial de pagamento da UFF (PASUFF) para o curso escolhido.
+                            </p>
+                            <figure class="ins-step-figure">
+                                <img src="assets/img/pasuff-lista-cursos-anotado.webp"
+                                     width="1160"
+                                     height="772"
+                                     loading="lazy"
+                                     decoding="async"
+                                     alt="Tela oficial da lista de serviços disponíveis no PASUFF com o passo 1 destacado em verde ao redor do cartão do curso de especialização, mostrando onde clicar caso você acesse a lista completa do PASUFF."
+                                     class="ins-step-img">
+                                <figcaption class="ins-step-caption">
+                                    Passo 1 — Caso acesse a lista completa do PASUFF, clique no cartão do seu curso (pelo grid acima, você já vai direto para a tela de pagamento do curso escolhido).
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </li>
+
+                    <li class="ins-step">
+                        <div class="ins-step-marker" aria-hidden="true">2</div>
+                        <div class="ins-step-body">
+                            <h3 class="ins-step-title">Confira o nome do curso e o valor de R$ 400,00</h3>
+                            <p class="ins-step-text">
+                                Você verá a página <strong>"Novo Pagamento"</strong> do PASUFF com dois quadros principais. No primeiro quadro (<strong>"Dados do Serviço"</strong>), confirme se o campo <strong>Serviço</strong> mostra exatamente o curso (e a categoria, no caso de Gerontologia) em que você quer se inscrever; mais abaixo, confira se o campo <strong>Valor principal</strong> exibe <strong>R$ 400,00</strong>. Só avance se as duas informações estiverem corretas.
+                            </p>
+                            <figure class="ins-step-figure">
+                                <img src="assets/img/pasuff-pagamento-anotado.webp"
+                                     width="1160"
+                                     height="983"
+                                     loading="lazy"
+                                     decoding="async"
+                                     alt="Tela oficial Novo Pagamento no PASUFF com marcações numeradas: número 2 em dourado destacando os campos Serviço e Valor principal (R$ 400,00); número 3 em verde destacando a opção CPF, o campo CPF, Nome completo e E-mail em Dados do Pagador; e número 4 em verde destacando a caixa Não sou um robô e o botão azul Ir para o pagamento."
+                                     class="ins-step-img">
+                                <figcaption class="ins-step-caption">
+                                    Passos 2, 3 e 4 — Confira Serviço e Valor (2), marque CPF e preencha seus dados pessoais (3), marque "Não sou um robô" e clique em "Ir para o pagamento" (4).
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </li>
+
+                    <li class="ins-step">
+                        <div class="ins-step-marker" aria-hidden="true">3</div>
+                        <div class="ins-step-body">
+                            <h3 class="ins-step-title">Preencha os "Dados do Pagador" com os dados do candidato</h3>
+                            <p class="ins-step-text">
+                                No quadro <strong>"Dados do Pagador"</strong>, selecione a opção <strong>CPF</strong> e digite o <strong>CPF do próprio candidato</strong> (não use o CPF de outra pessoa, mesmo que outra pessoa faça o pagamento), o <strong>nome completo</strong> e um <strong>e-mail que você acessa com frequência</strong>. Preencha com calma e revise antes de avançar: são esses dados que identificam e vinculam o pagamento à sua inscrição na UFF.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="ins-step">
+                        <div class="ins-step-marker" aria-hidden="true">4</div>
+                        <div class="ins-step-body">
+                            <h3 class="ins-step-title">Marque "Não sou um robô" e clique em "Ir para o pagamento"</h3>
+                            <p class="ins-step-text">
+                                Logo abaixo do campo de e-mail, clique na caixinha <strong>"Não sou um robô"</strong> (se aparecer uma verificação de imagens, basta concluí-la) e depois clique no botão azul <strong>"Ir para o pagamento"</strong>. Em seguida, o site exibirá a tela oficial do <strong>PagTesouro</strong> já preenchida com o valor de R$ 400,00.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="ins-step">
+                        <div class="ins-step-marker" aria-hidden="true">5</div>
+                        <div class="ins-step-body">
+                            <h3 class="ins-step-title">Pague pelo PagTesouro e guarde o comprovante</h3>
+                            <p class="ins-step-text">
+                                Na tela do <strong>PagTesouro</strong>, escolha a forma de pagamento desejada entre as opções exibidas (<strong>Pix</strong>, <strong>cartão de crédito</strong> ou <strong>boleto/GRU</strong>) e finalize a operação. Ao concluir, salve ou imprima o <strong>comprovante de pagamento</strong> (ou tire print da tela) e guarde-o até o fim do processo seletivo.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="ins-step">
+                        <div class="ins-step-marker" aria-hidden="true">6</div>
+                        <div class="ins-step-body">
+                            <h3 class="ins-step-title">Atenção: acompanhe as demais etapas e prazos do edital</h3>
+                            <p class="ins-step-text">
+                                Pagar a taxa não conclui sozinho todas as obrigações do concurso — confira no edital oficial os documentos exigidos, a homologação das inscrições e as datas das provas. O período de inscrições vai de <strong>01 a 22/01/2027</strong> (até as 16:00h).
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+
+                <!-- CAIXINHA DE ERROS COMUNS -->
+                <aside class="ins-mistakes" aria-labelledby="ins-mistakes-heading">
+                    <h3 id="ins-mistakes-heading" class="ins-mistakes-title">Erros comuns — leia antes de pagar</h3>
+                    <ul class="ins-mistakes-list">
+                        <li>
+                            <strong>Pagou no curso errado?</strong> Não pague de novo — procure a secretaria/coordenação do curso antes de qualquer novo pagamento.
+                        </li>
+                        <li>
+                            <strong>O nome do curso na página de pagamento está diferente do que você escolheu?</strong> Volte e escolha de novo no grid, não pague.
+                        </li>
+                        <li>
+                            <strong>Gerontologia:</strong> confira se escolheu a categoria da sua formação.
+                        </li>
+                        <li>
+                            <strong>Pagar a taxa não é a inscrição completa:</strong> cumpra as demais etapas e o prazo do edital (inscrições de 01 a 22/01/2027).
+                        </li>
+                    </ul>
+                </aside>
+            </section>
+
+        </div>
+    </section>
 
     <!-- Modal de Detalhes da Especialidade (Tela Cheia, Nativo <dialog>) -->
     <dialog id="specialty-modal"

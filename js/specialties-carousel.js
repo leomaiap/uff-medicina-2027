@@ -981,11 +981,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
                 </svg>`;
 
+            const inscricaoHref = safeSpecId === 'gerontologia' ? '#inscricao/gerontologia' : '#inscricao';
             const modalActionsHtml = isPublished
                 ? `
-                    <a href="${editalUrl}" target="_blank" rel="noopener noreferrer" class="spec-modal-cta-primary">
-                        <span>Consultar Edital Oficial</span>
+                    <a href="${inscricaoHref}" data-open-inscricao data-inscricao-course="${safeSpecId}" class="spec-modal-cta-primary">
+                        <span>Inscrever-se neste curso</span>
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="${editalUrl}" target="_blank" rel="noopener noreferrer" class="spec-modal-cta-secondary">
+                        <span>Consultar Edital Oficial</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 17L17 7M9 7h8v8"/>
                         </svg>
                     </a>

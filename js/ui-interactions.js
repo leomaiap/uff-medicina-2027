@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 timerSuffix: 'para iniciar',
                 eyebrow: 'Próxima etapa · Edital Unificado CMM Nº 1/2026',
                 title: 'Período de Inscrições (PASUFF)',
-                desc: 'Exclusivamente via <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>, de <strong class="text-white">01/01/2027 (11:00h)</strong> a <strong class="text-white">22/01/2027 (16:00h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
+                desc: 'Exclusivamente via <a href="#inscricao" data-open-inscricao class="text-brand-glow underline hover:text-white font-semibold">PASUFF — Escolher curso e se inscrever →</a>, de <strong class="text-white">01/01/2027 (11:00h)</strong> a <strong class="text-white">22/01/2027 (16:00h)</strong>. Taxa de <strong class="text-white">R$ 400,00</strong>.'
             },
             {
                 until: '2027-01-22T16:00:00-03:00',
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 timerSuffix: 'para finalizar',
                 eyebrow: 'Etapa em andamento · Encerra em',
                 title: 'Período de Inscrições e Pagamento',
-                desc: 'Inscrições abertas no <a href="https://app.uff.br/pasuff" target="_blank" rel="noopener noreferrer" class="text-brand-glow underline hover:text-white font-semibold">PASUFF (app.uff.br/pasuff) ↗</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16:00h)</strong>.'
+                desc: 'Inscrições abertas — <a href="#inscricao" data-open-inscricao class="text-brand-glow underline hover:text-white font-semibold">Escolher curso e pagar no PASUFF →</a>. Taxa de <strong class="text-white">R$ 400,00</strong> até <strong class="text-white">22/01/2027 (16:00h)</strong>.'
             },
             {
                 until: '2027-01-26T17:00:00-03:00',
