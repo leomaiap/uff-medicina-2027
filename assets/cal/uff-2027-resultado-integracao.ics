@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Faculdade de Medicina UFF//Concurso Unificado 2027//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:uff-med-2027-integracao@facmed.uff.br
+DTSTAMP:20261119T110000Z
+DTSTART:20270305T120000Z
+DTEND:20270305T150000Z
+SUMMARY:UFF Medicina 2027 - Curso de Integração Obrigatório
+LOCATION:Faculdade de Medicina da UFF\, Niterói/RJ
+DESCRIPTION:Edital Unificado CMM nº 1/2026 (https://editais.uff.br/11855): Resultado final em 01/03 (13:00h)\, pré-matrícula no CANDIDATURAPOS de 01/03 a 04/03 (RG ou CIN\; CNH não aceita)\, Curso de Integração obrigatório em 05/03/2027 e início das aulas a partir de 05/03/2027.
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Lembrete: UFF Medicina 2027 - Curso de Integração Obrigatór
+ io
+END:VALARM
+END:VEVENT
+END:VCALENDAR
